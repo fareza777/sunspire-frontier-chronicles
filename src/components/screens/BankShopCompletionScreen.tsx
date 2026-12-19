@@ -203,58 +203,80 @@ export const ShopScreen: React.FC<{
   onTriggerRemoveAds: () => void;
 }> = ({ state, onBuyShopItem, onTriggerRewardedBoost, onTriggerRemoveAds }) => {
   const boostActive = state.boostExpiresAt > Date.now();
+  const getShopIconSrc = (icon: string): string => {
+    switch (icon) {
+      case 'vault': return './icons/ui_bank.png';
+      case 'pickaxe': return './icons/skill_mining.png';
+      case 'axe': return './icons/skill_woodcutting.png';
+      case 'anchor': return './icons/skill_fishing.png';
+      case 'shield': return './icons/item_damascus_shield.png';
+      case 'book': return './icons/ui_quests.png';
+      case 'hammer': return './icons/skill_smithing.png';
+      case 'food': return './icons/item_roasted_sardine.png';
+      default: return './icons/ui_shop.png';
+    }
+  };
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      <div className="m-panel" style={{ padding: '12px 16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
-        <div>
-          <div className="font-display" style={{ fontSize: 17, fontWeight: 700 }}>Sunspire Guild Outfitter</div>
-          <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
-            Invest your Gold Pieces into permanent tools, vault capacity, and Caravan Auto-Eat.
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <div className="m-panel ornate-panel" style={{ padding: '14px 18px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <img src="./icons/ui_shop.png" alt="Shop" width={46} height={46} style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.4))' }} />
+          <div>
+            <div className="font-display" style={{ fontSize: 20, fontWeight: 700 }}>Sunspire Guild Outfitter</div>
+            <div style={{ fontSize: 13.5, color: 'var(--text-secondary)', marginTop: 2 }}>
+              Invest Gold Pieces into permanent tools, vault capacity, and Caravan Auto-Eat.
+            </div>
           </div>
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-          <span className="telemetry-chip gold" style={{ fontSize: 13, padding: '5px 12px' }}>
-            <Coins size={14} /> {state.gp.toLocaleString()} GP
+          <span className="telemetry-chip gold" style={{ fontSize: 14, padding: '6px 14px' }}>
+            <Coins size={15} /> {state.gp.toLocaleString()} GP
           </span>
-          <button className="btn btn-green btn-sm" onClick={onTriggerRewardedBoost}>
-            <Tv size={13} /> {boostActive ? 'Extend +20% XP Boost' : 'Rewarded Boost (+20% XP / 10m)'}
+          <button className="btn btn-green" onClick={onTriggerRewardedBoost}>
+            <Tv size={14} /> {boostActive ? 'Extend +20% XP Boost' : 'Rewarded Boost (+20% XP)'}
           </button>
           <button
-            className={`btn btn-sm ${state.adsRemoved ? 'btn-neutral' : 'btn-gold'}`}
+            className={`btn ${state.adsRemoved ? 'btn-neutral' : 'btn-gold'}`}
             disabled={state.adsRemoved}
             onClick={onTriggerRemoveAds}
           >
-            <ShieldCheck size={13} /> {state.adsRemoved ? 'Ads Removed ✓' : 'Remove Ads ($4.99)'}
+            <ShieldCheck size={14} /> {state.adsRemoved ? 'Ads Removed ✓' : 'Remove Ads ($4.99)'}
           </button>
         </div>
       </div>
 
-      <div className="mining-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(245px, 1fr))' }}>
+      <div className="mining-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(265px, 1fr))', gap: 12 }}>
         {SHOP_ITEMS.map((item) => {
           const owned = state.shopPurchases[item.id] ?? 0;
           const maxed = owned >= item.maxPurchases;
           const cost = item.id === 'bank_slot_20' ? item.costGp + owned * 350 : item.costGp;
           const canAfford = state.gp >= cost && !maxed;
           return (
-            <div key={item.id} className="m-card" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div key={item.id} className="m-card ornate-panel" style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: 14 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span className="telemetry-chip" style={{ textTransform: 'uppercase' }}>{item.category}</span>
                 <span className="telemetry-chip positive">{item.effectText}</span>
               </div>
-              <div style={{ fontWeight: 800, fontSize: 14 }}>{item.name}</div>
-              <p className="narrative-text" style={{ fontSize: 11.5, color: 'var(--text-secondary)', margin: 0, flex: 1 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div style={{ width: 54, height: 54, borderRadius: 12, background: 'var(--bg-inset-deep)', border: '1.5px solid var(--border-strong)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <img src={getShopIconSrc(item.icon)} alt={item.name} width={44} height={44} style={{ objectFit: 'contain' }} />
+                </div>
+                <div style={{ fontWeight: 800, fontSize: 15.5, lineHeight: 1.25 }}>{item.name}</div>
+              </div>
+              <p className="narrative-text" style={{ fontSize: 13, color: 'var(--text-secondary)', margin: 0, flex: 1 }}>
                 {item.description}
               </p>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: 'var(--text-muted)' }}>
-                <span>Owned: {owned} / {item.maxPurchases}</span>
-                <strong style={{ color: 'var(--accent-gold)' }}>{cost.toLocaleString()} GP</strong>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, color: 'var(--text-secondary)' }}>
+                <span>Owned: <strong>{owned} / {item.maxPurchases}</strong></span>
+                <strong style={{ color: 'var(--accent-gold)', fontSize: 13.5 }}>{cost.toLocaleString()} GP</strong>
               </div>
               <button
-                className={`btn btn-sm btn-full ${maxed ? 'btn-neutral' : 'btn-green'}`}
+                className={`btn btn-full ${maxed ? 'btn-neutral' : 'btn-green'}`}
                 disabled={!canAfford}
                 onClick={() => onBuyShopItem(item.id)}
               >
-                {maxed ? <><Check size={13} /> Maxed</> : <><ShoppingBag size={13} /> Purchase ({cost.toLocaleString()} GP)</>}
+                {maxed ? <><Check size={14} /> Maxed</> : <><ShoppingBag size={14} /> Purchase ({cost.toLocaleString()} GP)</>}
               </button>
             </div>
           );

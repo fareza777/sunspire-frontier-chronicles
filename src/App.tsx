@@ -93,6 +93,7 @@ export const App: React.FC = () => {
   const [mineStrikeNonce, setMineStrikeNonce] = useState(0);
   const [lastMineBreak, setLastMineBreak] = useState(false);
   const [enemyHitNonce, setEnemyHitNonce] = useState(0);
+  const [playerHitNonce, setPlayerHitNonce] = useState(0);
   const [lastHitCrit, setLastHitCrit] = useState(false);
   const [levelUpBanner, setLevelUpBanner] = useState<{ skill: SkillId; level: number } | null>(null);
   const [clockMinutes, setClockMinutes] = useState(12 * 60 + 35); // Starts 12:35 PM sunlit
@@ -155,6 +156,8 @@ export const App: React.FC = () => {
       if (ev.combatStrike?.target === 'enemy') {
         setEnemyHitNonce((n) => n + 1);
         setLastHitCrit(ev.combatStrike.crit);
+      } else if (ev.combatStrike?.target === 'player') {
+        setPlayerHitNonce((n) => n + 1);
       }
       if (ev.levelUps.length > 0) {
         crazyGames.happytime();
@@ -188,8 +191,9 @@ export const App: React.FC = () => {
         setClockMinutes((m) => (m + 1) % (24 * 60));
       }
 
-      // Sync UI smoothly ~30fps when active, or immediately on events
-      if (uiAccum >= 33 || ev.toasts.length > 0 || ev.hitsplats.length > 0 || ev.levelUps.length > 0) {
+      // Sync UI at true 60fps during active Combat or ~30fps for skilling so attack bars ALWAYS hit 100% smoothly
+      const syncThreshold = stateRef.current.activeAction?.skill === 'combat' ? 14 : 28;
+      if (uiAccum >= syncThreshold || ev.toasts.length > 0 || ev.hitsplats.length > 0 || ev.levelUps.length > 0) {
         uiAccum = 0;
         setState({ ...stateRef.current });
       }
@@ -809,6 +813,7 @@ export const App: React.FC = () => {
             state={state}
             hitsplats={hitsplats}
             enemyHitNonce={enemyHitNonce}
+            playerHitNonce={playerHitNonce}
             lastHitCrit={lastHitCrit}
             onSelectAreaEnemy={(aId, eId) =>
               commitState((s) => {

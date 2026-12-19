@@ -37,7 +37,7 @@ import {
   SkillId,
   TelemetrySample
 } from '../../types/game';
-import { ItemIconSvg, SkillIconSvg } from '../ui/ItemArtwork';
+import { ItemIconSvg, SkillIconSvg, UiEmblemIcon } from '../ui/ItemArtwork';
 
 interface GameShellProps {
   state: GameState;
@@ -150,7 +150,7 @@ export const GameShell: React.FC<GameShellProps> = ({
             onClick={() => onSelectScreen('bank')}
             title="Vault & Inventory"
           >
-            <Archive size={16} color="#d49a3a" />
+            <UiEmblemIcon kind="bank" size={22} />
             <span className="btn-label">Bank</span>
             <span className="btn-sub">{bankUsed}/{state.bankMaxSlots}</span>
           </button>
@@ -160,7 +160,7 @@ export const GameShell: React.FC<GameShellProps> = ({
             onClick={() => onSelectScreen('shop')}
             title="Guild Shop & Upgrades"
           >
-            <ShoppingBag size={16} color="#e0a832" />
+            <UiEmblemIcon kind="shop" size={22} />
             <span className="btn-label">Shop</span>
             <span className="btn-sub">{formatNumber(state.gp)} GP</span>
           </button>
@@ -170,7 +170,7 @@ export const GameShell: React.FC<GameShellProps> = ({
             onClick={() => onSelectScreen('combat')}
             title="Frontier Combat"
           >
-            <Swords size={16} color="#d4483b" />
+            <SkillIconSvg skill="combat" size={22} />
             <span className="btn-label">Combat</span>
             <span className="btn-sub">Lv {state.skills.combat.level}</span>
           </button>
@@ -180,7 +180,7 @@ export const GameShell: React.FC<GameShellProps> = ({
             onClick={() => onSelectScreen('quests')}
             title="Story Quests"
           >
-            <ScrollText size={16} color="#b57b3d" />
+            <UiEmblemIcon kind="quests" size={22} />
             <span className="btn-label">Quests</span>
             <span className="btn-sub">Act 1</span>
           </button>
@@ -190,7 +190,7 @@ export const GameShell: React.FC<GameShellProps> = ({
             onClick={() => onSelectScreen('completion')}
             title="Completion Log"
           >
-            <Award size={16} color="#289488" />
+            <UiEmblemIcon kind="trophy" size={22} />
             <span className="btn-label">Log</span>
             <span className="btn-sub">{Object.keys(state.discoveredItems).length}</span>
           </button>
@@ -199,8 +199,8 @@ export const GameShell: React.FC<GameShellProps> = ({
         {/* Center Beveled Skill Header Pill */}
         <div className="center-skill-pill">
           <div className="center-skill-title-wrap">
-            <div className="center-skill-icon" style={{ background: skillMeta.ringColor }}>
-              <SkillIconSvg skill={headerSkill} size={16} color="#ffffff" />
+            <div className="center-skill-icon" style={{ background: `radial-gradient(circle, ${skillMeta.ringColor}44, #14181f)` }}>
+              <SkillIconSvg skill={headerSkill} size={26} />
             </div>
             <div>
               <div className="center-skill-name">
@@ -294,7 +294,7 @@ export const GameShell: React.FC<GameShellProps> = ({
               aria-label={`${meta.name} Level ${state.skills[id].level}`}
               title={`${meta.name} (Lv ${state.skills[id].level}/99)${isRunning ? ' — Active' : ''}`}
             >
-              <SkillIconSvg skill={id} size={16} color={meta.ringColor} />
+              <SkillIconSvg skill={id} size={26} />
               <span className="rail-lvl-tag">{state.skills[id].level}</span>
             </button>
           );

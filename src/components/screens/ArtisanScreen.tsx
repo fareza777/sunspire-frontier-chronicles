@@ -300,9 +300,9 @@ export const ArtisanScreen: React.FC<ArtisanScreenProps> = ({
               Value: {ITEMS[activeRecipe.outputItemId]?.value ?? 0} • +{activeRecipe.xp} XP
             </div>
 
-            {/* Smooth 60fps Radial Progress Ring */}
+            {/* Smooth 60fps Radial Progress Ring + Live Skill Workstation Tool Animation */}
             <div className="radial-ring-wrap">
-              <svg className="radial-ring-svg" width="132" height="132" viewBox="0 0 132 132">
+              <svg className="radial-ring-svg" width="142" height="142" viewBox="0 0 132 132">
                 <circle
                   cx="66"
                   cy="66"
@@ -323,7 +323,15 @@ export const ArtisanScreen: React.FC<ArtisanScreenProps> = ({
                   strokeDashoffset={dashOffset}
                 />
               </svg>
-              <ItemIconSvg itemId={activeRecipe.outputItemId} size={56} />
+              <div className="artisan-pulse-item">
+                <ItemIconSvg itemId={activeRecipe.outputItemId} size={62} />
+              </div>
+              <img
+                src={`./icons/skill_${skill}.png`}
+                alt=""
+                aria-hidden="true"
+                className="artisan-tool-bob"
+              />
             </div>
 
             <div className="telemetry-chip" style={{ marginBottom: 8 }}>

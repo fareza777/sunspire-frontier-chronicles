@@ -149,9 +149,26 @@ export const ExpeditionScreen: React.FC<{
             </div>
           </div>
 
-          {/* Active 3-Stage Vertical Node Pipeline */}
-          <div className={`m-card ${active ? 'active-teal' : ''}`} style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
+          {/* Active 3-Stage Vertical Node Pipeline + Animated Expedition Compass */}
+          <div className={`m-card ${active ? 'active-teal' : ''}`} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div style={{ textAlign: 'center' }}><span className="m-pill-header">Field Pipeline</span></div>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, padding: '6px 0' }}>
+              <img
+                src="./icons/skill_cartography.png"
+                alt=""
+                aria-hidden="true"
+                className={active ? 'expedition-compass-scan' : ''}
+                style={{ width: 46, height: 46, filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.4))' }}
+              />
+              <div>
+                <div style={{ fontSize: 13.5, fontWeight: 800 }}>
+                  {active ? `Active: ${phase.charAt(0).toUpperCase() + phase.slice(1)}...` : 'Expedition Ready'}
+                </div>
+                <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+                  {active ? 'Scanning oasis trail markers' : 'Begin Expedition to start 3-stage cycle'}
+                </div>
+              </div>
+            </div>
             {(['surveying', 'tracking', 'harvesting'] as const).map((step, idx) => {
               const order = { surveying: 0, tracking: 1, harvesting: 2 };
               const isDone = active && order[phase] > idx;
@@ -216,21 +233,22 @@ export const TradingScreen: React.FC<{
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-      {/* Sub-header with District Selector + Live Stamina/HP Bar + Eat */}
-      <div className="m-panel" style={{ padding: '10px 14px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <span style={{ fontSize: 12, fontWeight: 700 }}>District:</span>
+      {/* Sub-header with District Selector + Live Stamina/HP Bar + Animated Bazaar Crest + Eat */}
+      <div className="m-panel ornate-panel" style={{ padding: '12px 16px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <img
+            src="./icons/skill_trading.png"
+            alt=""
+            aria-hidden="true"
+            className={active ? 'trade-coin-pulse' : ''}
+            style={{ width: 38, height: 38, filter: 'drop-shadow(0 3px 6px rgba(0,0,0,0.4))' }}
+          />
+          <span style={{ fontSize: 13.5, fontWeight: 800 }}>District:</span>
           <select
+            className="rpg-select"
+            style={{ width: 'auto', minWidth: 195 }}
             value={district.id}
             onChange={(e) => onSelectDistrict(e.target.value)}
-            style={{
-              padding: '6px 10px',
-              borderRadius: 7,
-              background: 'var(--bg-card)',
-              color: 'var(--text-primary)',
-              border: '1px solid var(--border-strong)',
-              fontWeight: 700
-            }}
           >
             {TRADING_DISTRICTS.map((d) => (
               <option key={d.id} value={d.id} disabled={lvl < d.levelReq}>

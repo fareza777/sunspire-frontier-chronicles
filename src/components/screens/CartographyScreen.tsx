@@ -177,34 +177,50 @@ export const CartographyScreen: React.FC<CartographyScreenProps> = ({
         preserveAspectRatio="xMidYMid meet"
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', zIndex: 3 }}
       >
-        {/* Subtle Brass Astrolabe Rings */}
+        {/* Animated Rotating Brass Astrolabe Rings */}
         {showCompass && (
-          <g opacity="0.22" stroke={chart.accent} fill="none">
-            <circle cx="52" cy="48" r="34" strokeWidth="0.35" strokeDasharray="1.5 1.2" />
-            <circle cx="52" cy="48" r="24" strokeWidth="0.25" />
-            <circle cx="52" cy="48" r="14" strokeWidth="0.2" />
-            <line x1="52" y1="12" x2="52" y2="84" strokeWidth="0.2" />
-            <line x1="16" y1="48" x2="88" y2="48" strokeWidth="0.2" />
+          <g opacity="0.34" stroke={chart.accent} fill="none">
+            <g className={isStudyingHere ? 'astrolabe-spin-fast' : 'astrolabe-spin-slow'} style={{ transformOrigin: '52px 48px' }}>
+              <circle cx="52" cy="48" r="34" strokeWidth="0.45" strokeDasharray="2.2 1.4" />
+              <circle cx="52" cy="48" r="31" strokeWidth="0.22" />
+              <polygon points="52,13 53.5,16.5 50.5,16.5" fill={chart.accent} />
+            </g>
+            <g className={isStudyingHere ? 'astrolabe-spin-rev' : 'astrolabe-spin-slow'} style={{ transformOrigin: '52px 48px' }}>
+              <circle cx="52" cy="48" r="24" strokeWidth="0.35" strokeDasharray="4 2" />
+              <circle cx="52" cy="48" r="14" strokeWidth="0.25" />
+            </g>
+            <line x1="52" y1="12" x2="52" y2="84" strokeWidth="0.22" />
+            <line x1="16" y1="48" x2="88" y2="48" strokeWidth="0.22" />
           </g>
         )}
 
-        {/* Route Edges */}
+        {/* Route Edges + Animated Light Pulses when Studying */}
         {showRoutes &&
           chart.edges.map(([a, b], idx) => {
             const na = chart.nodes[a];
             const nb = chart.nodes[b];
             if (!na || !nb) return null;
             return (
-              <line
-                key={idx}
-                x1={na.x}
-                y1={na.y}
-                x2={nb.x}
-                y2={nb.y}
-                stroke={chart.accent}
-                strokeWidth="0.45"
-                strokeOpacity="0.6"
-              />
+              <g key={idx}>
+                <line
+                  x1={na.x}
+                  y1={na.y}
+                  x2={nb.x}
+                  y2={nb.y}
+                  stroke={chart.accent}
+                  strokeWidth="0.5"
+                  strokeOpacity="0.65"
+                />
+                {isStudyingHere && (
+                  <circle r="0.85" fill="#fff2b8">
+                    <animateMotion
+                      dur={`${1.6 + (idx % 3) * 0.45}s`}
+                      repeatCount="indefinite"
+                      path={`M ${na.x} ${na.y} L ${nb.x} ${nb.y}`}
+                    />
+                  </circle>
+                )}
+              </g>
             );
           })}
 

@@ -378,6 +378,10 @@ export interface ActiveAction {
   enemyMaxHp?: number;
   playerAttackElapsedMs?: number;
   enemyAttackElapsedMs?: number;
+  playerStrikeHoldMs?: number;
+  enemyStrikeHoldMs?: number;
+  enemyRespawnMs?: number;
+  enemyRespawnMaxMs?: number;
   combatPaused?: boolean;
 }
 

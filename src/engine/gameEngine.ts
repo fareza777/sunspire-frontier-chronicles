@@ -353,7 +353,7 @@ export function stepGameTick(state: GameState, dtMs: number, silent = false): Ti
   const mods = computeModifiers(state, act.skill);
   const speedFactor = 1 / Math.max(0.35, 1 - mods.speedPct / 100);
 
-  // === COMBAT LOOP ===
+  // === COMBAT LOOP (Accurate 100% Bar Sync + Strike Hold + Respawn Timer) ===
   if (act.skill === 'combat') {
     if (act.combatPaused) return events;
     const enemy = findEnemyById(act.targetId);
@@ -362,12 +362,44 @@ export function stepGameTick(state: GameState, dtMs: number, silent = false): Ti
       return events;
     }
 
-    act.playerAttackElapsedMs = (act.playerAttackElapsedMs ?? 0) + dtMs;
-    act.enemyAttackElapsedMs = (act.enemyAttackElapsedMs ?? 0) + dtMs;
+    // 1. Enemy Respawn Countdown Phase (prevents premature bar reset!)
+    if ((act.enemyRespawnMs ?? 0) > 0) {
+      act.enemyRespawnMs = Math.max(0, (act.enemyRespawnMs ?? 0) - dtMs);
+      if (act.enemyRespawnMs <= 0) {
+        act.enemyHp = enemy.maxHp;
+        act.enemyMaxHp = enemy.maxHp;
+        act.playerAttackElapsedMs = 0;
+        act.enemyAttackElapsedMs = 0;
+        act.playerStrikeHoldMs = 0;
+        act.enemyStrikeHoldMs = 0;
+      }
+      return events;
+    }
 
-    // Player attacks enemy
-    if (act.playerAttackElapsedMs >= pStats.attackMs) {
-      act.playerAttackElapsedMs -= pStats.attackMs;
+    // 2. Crisp 140ms Strike Hold so attack bars visually hit 100% before resetting
+    if ((act.playerStrikeHoldMs ?? 0) > 0) {
+      act.playerStrikeHoldMs = Math.max(0, (act.playerStrikeHoldMs ?? 0) - dtMs);
+      if (act.playerStrikeHoldMs <= 0) {
+        act.playerAttackElapsedMs = 0;
+      }
+    } else {
+      act.playerAttackElapsedMs = Math.min(pStats.attackMs, (act.playerAttackElapsedMs ?? 0) + dtMs);
+    }
+
+    if ((act.enemyStrikeHoldMs ?? 0) > 0) {
+      act.enemyStrikeHoldMs = Math.max(0, (act.enemyStrikeHoldMs ?? 0) - dtMs);
+      if (act.enemyStrikeHoldMs <= 0) {
+        act.enemyAttackElapsedMs = 0;
+      }
+    } else {
+      act.enemyAttackElapsedMs = Math.min(enemy.attackMs, (act.enemyAttackElapsedMs ?? 0) + dtMs);
+    }
+
+    // 3. Player Attack Fires at exactly 100%
+    if ((act.playerAttackElapsedMs ?? 0) >= pStats.attackMs && (act.playerStrikeHoldMs ?? 0) <= 0) {
+      act.playerAttackElapsedMs = pStats.attackMs;
+      act.playerStrikeHoldMs = 150;
+
       const enemyEvasion =
         state.combatStance === 'stab'
           ? enemy.evasionStab
@@ -380,12 +412,11 @@ export function stepGameTick(state: GameState, dtMs: number, silent = false): Ti
       let isCrit = false;
       if (didHit) {
         const raw = pStats.minHit + Math.random() * (pStats.maxHit - pStats.minHit);
-        isCrit = Math.random() < 0.12;
+        isCrit = Math.random() < 0.14;
         const mitigated = raw * (isCrit ? 1.35 : 1) * (1 - enemy.resistancePct / 100);
         dmg = Math.max(1, Math.round(mitigated));
       }
 
-      // Consume 1 arrow if ranged
       if (pStats.style === 'ranged' && state.equipped.quiver) {
         consumeItemFromBank(state, state.equipped.quiver, 1);
       }
@@ -404,10 +435,10 @@ export function stepGameTick(state: GameState, dtMs: number, silent = false): Ti
         });
       }
 
-      const hitXp = dmg > 0 ? grantSkillXp(state, 'combat', Math.max(2, Math.round(dmg * 0.4)), events, silent) : 0;
+      const hitXp = dmg > 0 ? grantSkillXp(state, 'combat', Math.max(2, Math.round(dmg * 0.42)), events, silent) : 0;
       events.telemetry.push({ timestamp: Date.now(), xp: hitXp, gpValue: 0, items: {}, damageDealt: dmg });
 
-      // Enemy defeated!
+      // Enemy defeated -> Enter clean 1.35s Respawn Phase
       if ((act.enemyHp ?? 0) <= 0) {
         state.totalKills += 1;
         state.totalActions += 1;
@@ -452,13 +483,12 @@ export function stepGameTick(state: GameState, dtMs: number, silent = false): Ti
           events.floatingXps.push({
             id: nextUid('fxp'),
             text: `+${killXp} Combat XP`,
-            color: '#e05a4d',
+            color: '#f26a5c',
             createdAt: Date.now(),
             x: 50
           });
         }
 
-        // Update active contract
         if (state.activeContract && state.activeContract.enemyId === enemy.id) {
           state.activeContract.killed += 1;
           if (state.activeContract.killed >= state.activeContract.target) {
@@ -476,16 +506,23 @@ export function stepGameTick(state: GameState, dtMs: number, silent = false): Ti
         }
 
         events.telemetry.push({ timestamp: Date.now(), xp: killXp, gpValue: lootValue, items: gainedItems });
-        // Respawn fresh enemy cleanly
-        act.enemyHp = enemy.maxHp;
-        act.enemyMaxHp = enemy.maxHp;
-        act.enemyAttackElapsedMs = 0;
+        act.enemyRespawnMaxMs = 1350;
+        act.enemyRespawnMs = silent ? 0 : 1350;
+        if (silent) {
+          act.enemyHp = enemy.maxHp;
+          act.enemyMaxHp = enemy.maxHp;
+          act.playerAttackElapsedMs = 0;
+          act.enemyAttackElapsedMs = 0;
+        }
+        return events;
       }
     }
 
-    // Enemy attacks player
-    if (act.enemyAttackElapsedMs >= enemy.attackMs) {
-      act.enemyAttackElapsedMs -= enemy.attackMs;
+    // 4. Enemy Attack Fires at exactly 100%
+    if ((act.enemyAttackElapsedMs ?? 0) >= enemy.attackMs && (act.enemyStrikeHoldMs ?? 0) <= 0) {
+      act.enemyAttackElapsedMs = enemy.attackMs;
+      act.enemyStrikeHoldMs = 150;
+
       const pEva =
         enemy.stance === 'stab'
           ? pStats.evasionStab
@@ -500,6 +537,7 @@ export function stepGameTick(state: GameState, dtMs: number, silent = false): Ti
       }
       state.playerHp = Math.max(0, state.playerHp - eDmg);
       if (!silent) {
+        audioEngine.playCombatHit(false);
         events.combatStrike = { target: 'player', crit: false };
         events.hitsplats.push({
           id: nextUid('hs'),

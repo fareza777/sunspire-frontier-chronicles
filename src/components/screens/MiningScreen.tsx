@@ -206,6 +206,15 @@ export const MiningScreen: React.FC<MiningScreenProps> = ({
             className={`ore-sprite-img ${animClass !== 'idle' ? animClass : ''}`}
             style={{ filter: spriteCfg.filter !== 'none' ? `${spriteCfg.filter} drop-shadow(0 18px 26px rgba(0,0,0,0.58))` : undefined }}
           />
+          {/* Animated Swinging Blender 3D Pickaxe when Mining */}
+          {active && (
+            <img
+              src="./icons/skill_mining.png"
+              alt=""
+              aria-hidden="true"
+              className={`mining-pickaxe-swing ${animClass !== 'idle' ? 'strike' : ''}`}
+            />
+          )}
           <SpriteFxOverlay
             accentColor={activeNode.rockColors[1]}
             secondaryColor={activeNode.rockColors[2]}

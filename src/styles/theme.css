@@ -73,6 +73,22 @@
   box-sizing: border-box;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 99px;
 }
 
 html,
@@ -102,11 +118,11 @@ body,
   line-height: 1.58;
 }
 
-/* === GLOBAL MELVOR IDLE 2 PERSISTENT SHELL === */
+/* === GLOBAL MELVOR IDLE 2 PERSISTENT SHELL (Readable AAA Scale) === */
 .game-shell {
   display: grid;
-  grid-template-rows: 54px 1fr 38px;
-  grid-template-columns: 52px 1fr;
+  grid-template-rows: 62px 1fr 44px;
+  grid-template-columns: 60px 1fr;
   width: 100vw;
   height: 100vh;
   overflow: hidden;
@@ -168,16 +184,17 @@ body,
 }
 
 .top-quick-btn .btn-label {
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.1;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.15;
   margin-top: 2px;
 }
 
 .top-quick-btn .btn-sub {
-  font-size: 9px;
-  color: var(--text-muted);
+  font-size: 10.5px;
+  color: var(--text-secondary);
   font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
 }
 
 /* Sculpted Center Beveled Melvor 2 Skill Banner */
@@ -206,20 +223,20 @@ body,
 }
 
 .center-skill-icon {
-  width: 32px;
-  height: 32px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #fff;
-  border: 2px solid rgba(255, 255, 255, 0.32);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  border: 2px solid rgba(245, 205, 115, 0.55);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.2);
   flex-shrink: 0;
 }
 
 .center-skill-name {
-  font-size: 13.5px;
+  font-size: 15.5px;
   font-weight: 800;
   letter-spacing: 0.02em;
   line-height: 1.1;
@@ -227,8 +244,8 @@ body,
 }
 
 .center-skill-ver {
-  font-size: 9px;
-  color: #d4b982;
+  font-size: 10.5px;
+  color: #e6c687;
   font-weight: 600;
 }
 
@@ -236,14 +253,15 @@ body,
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
 .center-xp-meta {
   display: flex;
   justify-content: space-between;
-  font-size: 10px;
-  color: #d6cdb9;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #ece3d1;
   font-family: 'JetBrains Mono', monospace;
 }
 
@@ -340,11 +358,11 @@ body,
 }
 
 .rail-skill-btn {
-  width: 37px;
-  height: 37px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 2px solid var(--ring-color, #4da8d6);
-  background: var(--bg-panel-solid);
+  background: radial-gradient(circle at 35% 30%, var(--bg-card-hover), var(--bg-panel-solid));
   color: var(--text-primary);
   display: flex;
   align-items: center;
@@ -352,7 +370,7 @@ body,
   cursor: pointer;
   position: relative;
   flex-shrink: 0;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.15s ease;
 }
 
@@ -383,11 +401,11 @@ body,
 
 .rail-lvl-tag {
   position: absolute;
-  bottom: -3px;
-  right: -3px;
-  font-size: 8.5px;
+  bottom: -4px;
+  right: -4px;
+  font-size: 10px;
   font-weight: 800;
-  padding: 1px 3.5px;
+  padding: 1px 4px;
   border-radius: 5px;
   background: var(--bg-ribbon);
   border: 1px solid var(--border-gold);
@@ -537,15 +555,15 @@ body,
 .telemetry-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2.5px 8px;
+  gap: 5px;
+  padding: 3.5px 9px;
   border-radius: 6px;
   background: var(--bg-inset);
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -687,11 +705,11 @@ body,
   align-items: center;
   justify-content: center;
   gap: 5px;
-  padding: 4px 16px;
+  padding: 5px 18px;
   border-radius: 7px;
   background: var(--bg-ribbon);
   border: 1.5px solid var(--border-gold);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -705,10 +723,10 @@ body,
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 7px 14px;
+  padding: 8px 15px;
   border-radius: 8px;
   border: 1px solid transparent;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.01em;
   cursor: pointer;
@@ -775,8 +793,190 @@ body,
 }
 
 .btn-sm {
-  padding: 5px 10px;
-  font-size: 11px;
+  padding: 6px 11px;
+  font-size: 12px;
+}
+
+/* Ornate Non-Generic RPG Panel Corner Filigree & Custom Select */
+.ornate-panel {
+  position: relative;
+  border-color: var(--border-strong);
+}
+
+.ornate-panel::before,
+.ornate-panel::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--border-gold);
+  border-style: solid;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.ornate-panel::before {
+  top: 4px;
+  left: 4px;
+  border-width: 2px 0 0 2px;
+  border-radius: 3px 0 0 0;
+}
+
+.ornate-panel::after {
+  bottom: 4px;
+  right: 4px;
+  border-width: 0 2px 2px 0;
+  border-radius: 0 0 3px 0;
+}
+
+.rpg-select {
+  width: 100%;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-strong);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+.rpg-select:focus {
+  outline: none;
+  border-color: var(--border-gold);
+}
+
+/* === BESPOKE ALL-13-SKILL LIVE ANIMATIONS === */
+.mining-pickaxe-swing {
+  position: absolute;
+  right: 12%;
+  top: 12%;
+  width: 84px;
+  height: 84px;
+  z-index: 5;
+  pointer-events: none;
+  transform-origin: bottom right;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+  animation: pickSwingIdle 1.5s ease-in-out infinite;
+}
+
+.mining-pickaxe-swing.strike {
+  animation: pickStrikeSnap 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pickSwingIdle {
+  0%, 100% { transform: rotate(16deg) translate(0, 0); }
+  50% { transform: rotate(-28deg) translate(-12px, 10px); }
+}
+
+@keyframes pickStrikeSnap {
+  0% { transform: rotate(22deg); }
+  40% { transform: rotate(-52deg) translate(-24px, 18px) scale(1.08); }
+  100% { transform: rotate(14deg); }
+}
+
+.artisan-pulse-item {
+  animation: artisanBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes artisanBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.artisan-tool-bob {
+  position: absolute;
+  right: -6px;
+  bottom: -2px;
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+  transform-origin: bottom right;
+  animation: artisanHammerSwing 0.9s ease-in-out infinite;
+}
+
+@keyframes artisanHammerSwing {
+  0%, 100% { transform: rotate(10deg) translateY(0); }
+  45% { transform: rotate(-26deg) translateY(4px); }
+}
+
+.astrolabe-spin-slow {
+  animation: spin360 48s linear infinite;
+}
+
+.astrolabe-spin-fast {
+  animation: spin360 12s linear infinite;
+}
+
+.astrolabe-spin-rev {
+  animation: spin360 18s linear infinite reverse;
+}
+
+@keyframes spin360 {
+  to { transform: rotate(360deg); }
+}
+
+.expedition-compass-scan {
+  animation: compassScan 2.2s ease-in-out infinite;
+}
+
+@keyframes compassScan {
+  0%, 100% { transform: rotate(-18deg) scale(1); }
+  50% { transform: rotate(22deg) scale(1.08); }
+}
+
+.trade-coin-pulse {
+  animation: coinRock 1.3s ease-in-out infinite;
+}
+
+@keyframes coinRock {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-5px) rotate(8deg) scale(1.08); }
+}
+
+.enemy-sprite-img.lunge {
+  animation: enemyLungeAtk 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes enemyLungeAtk {
+  0% { transform: translateX(0) scale(1); }
+  40% { transform: translateX(-34px) scale(1.12) rotate(-4deg); filter: brightness(1.35) drop-shadow(0 0 28px #ff4f42); }
+  100% { transform: translateX(0) scale(1); }
+}
+
+.enemy-sprite-img.respawning {
+  opacity: 0.14;
+  transform: scale(0.84) translateY(16px);
+  filter: grayscale(0.85) blur(2px);
+  transition: all 0.25s ease;
+}
+
+.respawn-badge {
+  position: absolute;
+  z-index: 12;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(28, 22, 16, 0.94), rgba(16, 13, 10, 0.96));
+  border: 1.5px solid #e5b244;
+  color: #fff6e0;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.weapon-swing-fx {
+  position: absolute;
+  left: 22%;
+  top: 28%;
+  z-index: 8;
+  pointer-events: none;
+  animation: weaponSweepIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes weaponSweepIn {
+  0% { opacity: 0; transform: translate(-45px, 24px) rotate(-55deg) scale(0.75); }
+  45% { opacity: 1; transform: translate(35px, -12px) rotate(32deg) scale(1.18); }
+  100% { opacity: 0; transform: translate(65px, -28px) rotate(68deg) scale(0.9); }
 }
 
 .btn-full {
@@ -1200,7 +1400,7 @@ body,
 
 .paperdoll-grid {
   display: grid;
-  grid-template-columns: repeat(3, 45px);
+  grid-template-columns: repeat(3, 50px);
   gap: 5px;
   justify-content: center;
   padding: 7px;
@@ -1211,8 +1411,8 @@ body,
 }
 
 .equip-slot-box {
-  width: 45px;
-  height: 45px;
+  width: 50px;
+  height: 50px;
   border-radius: 8px;
   border: 1.5px solid var(--border-subtle);
   background: var(--bg-card);
