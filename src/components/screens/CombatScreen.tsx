@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Crosshair,
   Flame,
@@ -15,8 +15,8 @@ import {
   computePlayerCombatStats,
   findEnemyById
 } from '../../engine/formulas';
-import { AttackStance, EquipSlot, GameState, Hitsplat } from '../../types/game';
-import { CombatArena3D } from '../three/CombatArena3D';
+import { AttackStance, EnemyDef, EquipSlot, GameState, Hitsplat } from '../../types/game';
+import { SpriteFxOverlay } from '../three/SpriteFxOverlay';
 import { ItemIconSvg } from '../ui/ItemArtwork';
 
 interface CombatScreenProps {
@@ -45,6 +45,24 @@ const PAPERDOLL_SLOTS: (EquipSlot | null)[] = [
   null, 'boots', null
 ];
 
+function getEnemyArtwork(enemy: EnemyDef): { src: string; filter: string } {
+  switch (enemy.archetype) {
+    case 'scarab':
+      return { src: './art/enemy_drone.png', filter: 'none' };
+    case 'sentinel':
+      return { src: './art/enemy_colossus.png', filter: 'sepia(0.45) saturate(1.15) hue-rotate(-18deg) brightness(1.06)' };
+    case 'raider':
+      return { src: './art/enemy_drone.png', filter: 'hue-rotate(155deg) saturate(1.1) contrast(1.08)' };
+    case 'golem':
+      return { src: './art/enemy_colossus.png', filter: 'saturate(0.45) hue-rotate(-30deg) brightness(0.92) contrast(1.15)' };
+    case 'automaton':
+      return { src: './art/enemy_colossus.png', filter: 'hue-rotate(-140deg) saturate(1.25)' };
+    case 'colossus':
+    default:
+      return { src: './art/enemy_colossus.png', filter: 'none' };
+  }
+}
+
 export const CombatScreen: React.FC<CombatScreenProps> = ({
   state,
   hitsplats,
@@ -62,12 +80,24 @@ export const CombatScreen: React.FC<CombatScreenProps> = ({
   onSwitchLoadout,
   onUnequipSlot
 }) => {
+  const [hitFlash, setHitFlash] = useState(false);
+  const [slashKey, setSlashKey] = useState(0);
+
+  useEffect(() => {
+    if (enemyHitNonce === 0) return;
+    setHitFlash(true);
+    setSlashKey((k) => k + 1);
+    const t = window.setTimeout(() => setHitFlash(false), 280);
+    return () => window.clearTimeout(t);
+  }, [enemyHitNonce]);
+
   const pStats = computePlayerCombatStats(state);
   const active = state.activeAction?.skill === 'combat' ? state.activeAction : null;
   const currentArea =
     COMBAT_AREAS.find((a) => a.id === state.selectedCombatAreaId) ?? COMBAT_AREAS[0];
   const enemy =
     findEnemyById(active?.targetId ?? state.selectedEnemyId) ?? currentArea.enemies[0];
+  const enemyArt = getEnemyArtwork(enemy);
 
   const isFighting = Boolean(active);
   const enemyHp = isFighting ? active?.enemyHp ?? enemy.maxHp : enemy.maxHp;
@@ -102,15 +132,13 @@ export const CombatScreen: React.FC<CombatScreenProps> = ({
   const tonicsInBank = Object.keys(state.bank).filter((id) => ITEMS[id]?.isTonic && (state.bank[id] ?? 0) > 0);
   const selectedFood = ITEMS[state.selectedFoodId];
   const selectedFoodQty = state.bank[state.selectedFoodId] ?? 0;
-
   const contractEnemy = state.activeContract ? findEnemyById(state.activeContract.enemyId) : null;
 
   return (
     <div className="combat-screen">
-      {/* === TOP MIRRORED UNIT BARS (Melvor Idle 2 Combat Signature) === */}
+      {/* === TOP MIRRORED UNIT BARS WITH DELAYED HP DRAIN TRAIL === */}
       <div className="combat-top-bars">
-        {/* Player HP & Speed */}
-        <div className="m-panel" style={{ padding: '8px 12px', position: 'relative' }}>
+        <div className="m-panel" style={{ padding: '8px 13px', position: 'relative' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <span className="telemetry-chip" style={{ fontWeight: 800 }}>Lv {pStats.combatLevel}</span>
@@ -120,11 +148,12 @@ export const CombatScreen: React.FC<CombatScreenProps> = ({
               {Math.ceil(state.playerHp)} / {state.playerMaxHp} HP
             </span>
           </div>
-          <div className="bar-track" style={{ height: 11 }}>
+          <div className="bar-track" style={{ height: 12 }}>
+            <div className="bar-fill hp-trail" style={{ width: `${pHpPct}%` }} />
             <div className="bar-fill hp" style={{ width: `${pHpPct}%` }} />
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 5 }}>
-            <span className="font-mono" style={{ fontSize: 10.5, color: 'var(--text-secondary)', minWidth: 96 }}>
+            <span className="font-mono" style={{ fontSize: 10.5, color: 'var(--text-secondary)', minWidth: 98 }}>
               {(pStats.attackMs / 1000).toFixed(2)}s {pStats.style === 'ranged' ? 'Bow Shot' : 'Blade Strike'}
             </span>
             <div className="bar-track" style={{ height: 6, flex: 1 }}>
@@ -132,20 +161,14 @@ export const CombatScreen: React.FC<CombatScreenProps> = ({
             </div>
           </div>
 
-          {/* Player Hitsplats */}
           {hitsplats.filter((h) => h.target === 'player').map((h) => (
-            <div
-              key={h.id}
-              className={`hitsplat ${h.kind}`}
-              style={{ left: `calc(50% + ${h.xOffset}px)`, top: '30%' }}
-            >
+            <div key={h.id} className={`hitsplat ${h.kind}`} style={{ left: `calc(50% + ${h.xOffset}px)`, top: '30%' }}>
               {h.kind === 'heal' ? `+${h.amount}` : h.amount}
             </div>
           ))}
         </div>
 
-        {/* Enemy HP & Speed */}
-        <div className="m-panel" style={{ padding: '8px 12px' }}>
+        <div className="m-panel" style={{ padding: '8px 13px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <span className="telemetry-chip" style={{ fontWeight: 800, color: '#e05a4d' }}>Lv {enemy.combatLevel}</span>
@@ -160,11 +183,12 @@ export const CombatScreen: React.FC<CombatScreenProps> = ({
               </span>
             </div>
           </div>
-          <div className="bar-track" style={{ height: 11 }}>
+          <div className="bar-track" style={{ height: 12 }}>
+            <div className="bar-fill hp-trail" style={{ width: `${eHpPct}%` }} />
             <div className="bar-fill hp" style={{ width: `${eHpPct}%` }} />
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 5 }}>
-            <span className="font-mono" style={{ fontSize: 10.5, color: 'var(--text-secondary)', minWidth: 105 }}>
+            <span className="font-mono" style={{ fontSize: 10.5, color: 'var(--text-secondary)', minWidth: 108 }}>
               {(enemy.attackMs / 1000).toFixed(2)}s {enemy.attackName}
             </span>
             <div className="bar-track" style={{ height: 6, flex: 1 }}>
@@ -176,9 +200,8 @@ export const CombatScreen: React.FC<CombatScreenProps> = ({
 
       {/* === MAIN 3-COLUMN COMBAT ARENA === */}
       <div className="combat-main-grid">
-        {/* LEFT CARD: Loadout, Paperdoll, Stance, Stats & Warden Contract */}
+        {/* LEFT CARD: Loadout, Paperdoll, Stance, Stats & Contract */}
         <div className="m-panel" style={{ padding: 10, display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 'calc(100vh - 245px)', overflowY: 'auto' }}>
-          {/* Loadouts */}
           <div style={{ display: 'flex', gap: 4 }}>
             {[0, 1, 2].map((idx) => (
               <button
@@ -192,8 +215,7 @@ export const CombatScreen: React.FC<CombatScreenProps> = ({
             ))}
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '152px 1fr', gap: 8 }}>
-            {/* Equipment Paperdoll */}
+          <div style={{ display: 'grid', gridTemplateColumns: '154px 1fr', gap: 8 }}>
             <div>
               <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', textAlign: 'center', marginBottom: 4 }}>
                 Equipment (Click to Unequip)
@@ -210,7 +232,7 @@ export const CombatScreen: React.FC<CombatScreenProps> = ({
                       onClick={() => itemId && onUnequipSlot(slot)}
                     >
                       {itemId ? (
-                        <ItemIconSvg itemId={itemId} size={30} />
+                        <ItemIconSvg itemId={itemId} size={32} />
                       ) : (
                         <span style={{ fontSize: 8.5, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                           {slot.slice(0, 4)}
@@ -221,7 +243,6 @@ export const CombatScreen: React.FC<CombatScreenProps> = ({
                 })}
               </div>
 
-              {/* Toolbelt Tonic Selector */}
               <div style={{ marginTop: 6 }}>
                 <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 3 }}>Toolbelt Tonic</div>
                 <select
@@ -247,7 +268,6 @@ export const CombatScreen: React.FC<CombatScreenProps> = ({
               </div>
             </div>
 
-            {/* Player Offensive & Evasion Stats */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 11 }}>
               <div style={{ fontWeight: 800, color: 'var(--accent-gold)', borderBottom: '1px solid var(--border-subtle)', paddingBottom: 3 }}>
                 Offensive Stats
@@ -287,7 +307,6 @@ export const CombatScreen: React.FC<CombatScreenProps> = ({
             </div>
           </div>
 
-          {/* Attack Stance & Tactical Resolve */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 5 }}>
             {(['stab', 'slash', 'block'] as const).map((st) => (
               <button
@@ -305,10 +324,9 @@ export const CombatScreen: React.FC<CombatScreenProps> = ({
             className={`btn btn-sm btn-full ${state.resolveFocusActive ? 'btn-gold' : 'btn-neutral'}`}
             onClick={onToggleResolve}
           >
-            <Flame size={13} /> Tactical Resolve {state.resolveFocusActive ? 'ACTIVE (+10% Acc/Dmg)' : '(Toggle Focus)'}
+            <Flame size={13} /> Tactical Resolve {state.resolveFocusActive ? 'ACTIVE (+10%)' : '(Toggle Focus)'}
           </button>
 
-          {/* Warden Contract Widget */}
           {state.activeContract && contractEnemy && (
             <div style={{ padding: 8, borderRadius: 8, background: 'var(--bg-inset)', border: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
               <div>
@@ -328,24 +346,58 @@ export const CombatScreen: React.FC<CombatScreenProps> = ({
           )}
         </div>
 
-        {/* CENTER STAGE: Three.js 3D Faceless Construct Showcase + Floating Hitsplats */}
+        {/* CENTER STAGE: AAA Hand-Painted Faceless Construct Sprite + Three.js Hit Spark FX + Slash Arc */}
         <div className="combat-center-stage">
-          <CombatArena3D
-            enemy={enemy}
-            hitNonce={enemyHitNonce}
-            lastHitCrit={lastHitCrit}
-            isFighting={isFighting && !active?.combatPaused}
-          />
-          {hitsplats.filter((h) => h.target === 'enemy').map((h) => (
+          <div className="enemy-stage-wrap">
+            <div className="enemy-ground-shadow" />
             <div
-              key={h.id}
-              className={`hitsplat ${h.kind}`}
-              style={{ left: `calc(50% + ${h.xOffset}px)` }}
-            >
-              {h.amount}
-            </div>
-          ))}
-          <div className="m-panel" style={{ padding: '4px 12px', fontSize: 11.5, fontWeight: 700 }}>
+              className="ore-aura-glow"
+              style={{
+                width: 240,
+                height: 240,
+                background: `radial-gradient(circle, ${enemy.colors[2]}66 0%, transparent 72%)`
+              }}
+            />
+            <img
+              src={enemyArt.src}
+              alt={enemy.name}
+              className={`enemy-sprite-img ${hitFlash ? 'hit' : ''}`}
+              style={{
+                filter:
+                  !hitFlash && enemyArt.filter !== 'none'
+                    ? `${enemyArt.filter} drop-shadow(0 18px 26px rgba(0,0,0,0.58))`
+                    : undefined
+              }}
+            />
+            {/* Three.js Spark & Shockwave Layer */}
+            <SpriteFxOverlay
+              accentColor={enemy.colors[2]}
+              secondaryColor={lastHitCrit ? '#ffd666' : '#ff7b5c'}
+              burstNonce={enemyHitNonce}
+              bigBurst={lastHitCrit}
+              ambientActive={isFighting && !active?.combatPaused}
+            />
+
+            {/* Animated Weapon Slash Arc on Strike */}
+            {slashKey > 0 && (
+              <svg key={slashKey} className="combat-slash-arc" viewBox="0 0 120 120" fill="none">
+                <path
+                  d="M16,96 Q58,34 106,18 Q68,54 24,104 Z"
+                  fill={lastHitCrit ? '#ffe17a' : '#fff7e6'}
+                  opacity="0.92"
+                />
+              </svg>
+            )}
+
+            {/* Spiky Hitsplats */}
+            {hitsplats.filter((h) => h.target === 'enemy').map((h) => (
+              <div key={h.id} className={`hitsplat ${h.kind}`} style={{ left: `calc(50% + ${h.xOffset}px)` }}>
+                {h.amount}
+              </div>
+            ))}
+          </div>
+
+          <div className="m-pill-header" style={{ marginTop: 2 }}>
             {currentArea.name} • {currentArea.biome}
           </div>
         </div>
@@ -398,7 +450,7 @@ export const CombatScreen: React.FC<CombatScreenProps> = ({
                 }}
               >
                 <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <ItemIconSvg itemId={d.itemId} size={18} />
+                  <ItemIconSvg itemId={d.itemId} size={20} />
                   {ITEMS[d.itemId]?.name}
                 </span>
                 <span className="font-mono">{d.chancePct}%</span>

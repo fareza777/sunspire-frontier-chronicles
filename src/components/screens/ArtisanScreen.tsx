@@ -69,7 +69,8 @@ export const ArtisanScreen: React.FC<ArtisanScreenProps> = ({
         {categories.map((cat) => {
           const list = recipes.filter((r) => r.category === cat);
           const unlockedCount = list.filter(isRecipeUnlocked).length;
-          const gate = list.find((r) => r.cartographyGate)?.cartographyGate;
+          const allGated = list.length > 0 && list.every((r) => Boolean(r.cartographyGate));
+          const gate = allGated ? list[0].cartographyGate : undefined;
           const gateLocked =
             gate && (state.cartography[gate.chartId]?.majorUnlocked ?? 0) < gate.majorRequired;
           const sample = list[0];

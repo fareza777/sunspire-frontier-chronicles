@@ -13,10 +13,13 @@ interface FishSilhouette {
   vx: number;
   size: number;
   color: string;
+  finColor: string;
   phase: number;
+  depth: number;
 }
 
-// Melvor Idle 2 Underwater Reef Diorama (stylized geometric fish silhouettes — ZERO eyes/faces)
+// Live 60fps Transparent Overlay Canvas on top of our AAA Nano Banana Painted Underwater Reef (`bg_fishing_reef.jpg`)
+// Features a richly shaded wooden Silk-Road fishing skiff + glowing lantern, dynamic rod flex, surface ripples, caustics, bubbles, and graceful eye-less fish silhouettes!
 export const FishingDioramaCanvas: React.FC<FishingDioramaCanvasProps> = ({
   location,
   isFishing,
@@ -32,24 +35,34 @@ export const FishingDioramaCanvas: React.FC<FishingDioramaCanvasProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const fishColors = ['#e0b052', '#70c4d4', '#d97e54', '#98d9c2', '#e8d8a8'];
+    const palettes: [string, string][] = [
+      ['#f2c464', '#b87c24'],
+      ['#7de0e6', '#2c8a99'],
+      ['#f09665', '#b04e2a'],
+      ['#a6ebcc', '#389672'],
+      ['#f7e6b7', '#ab9055']
+    ];
+
     const fishes: FishSilhouette[] = Array.from({ length: 16 }, (_, i) => {
       const dir = i % 2 === 0 ? 1 : -1;
+      const [c, fc] = palettes[i % palettes.length];
       return {
         x: Math.random(),
-        y: 0.48 + Math.random() * 0.42,
-        vx: dir * (0.015 + Math.random() * 0.025),
-        size: 11 + Math.random() * 11,
-        color: fishColors[i % fishColors.length],
-        phase: Math.random() * Math.PI * 2
+        y: 0.50 + Math.random() * 0.36,
+        vx: dir * (0.014 + Math.random() * 0.022),
+        size: 13 + Math.random() * 11,
+        color: c,
+        finColor: fc,
+        phase: Math.random() * Math.PI * 2,
+        depth: 0.6 + Math.random() * 0.4
       };
     });
 
-    const bubbles = Array.from({ length: 22 }, () => ({
+    const bubbles = Array.from({ length: 26 }, () => ({
       x: Math.random(),
-      y: 0.45 + Math.random() * 0.52,
-      r: 1.5 + Math.random() * 3.2,
-      vy: 0.02 + Math.random() * 0.03
+      y: 0.48 + Math.random() * 0.48,
+      r: 1.5 + Math.random() * 3.4,
+      vy: 0.018 + Math.random() * 0.028
     }));
 
     let rafId = 0;
@@ -72,204 +85,205 @@ export const FishingDioramaCanvas: React.FC<FishingDioramaCanvasProps> = ({
       last = now;
       t += dt;
 
-      const { location: loc, isFishing: active, progressRatio: prog } = stateRef.current;
+      const { isFishing: active, progressRatio: prog } = stateRef.current;
       const w = canvas.getBoundingClientRect().width || 800;
       const h = canvas.getBoundingClientRect().height || 500;
-      const waterline = h * 0.42;
+      ctx.clearRect(0, 0, w, h);
 
-      // Sky gradient
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, waterline);
-      skyGrad.addColorStop(0, loc.skyTop);
-      skyGrad.addColorStop(1, loc.skyHorizon);
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, w, waterline);
+      // Waterline aligns cleanly with bg_fishing_reef.jpg split (~45%)
+      const waterline = h * 0.445;
 
-      // Soft glowing sun disc
-      const sunX = w * 0.22;
-      const sunY = waterline * 0.62;
-      const sunGrad = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, 120);
-      sunGrad.addColorStop(0, 'rgba(255, 244, 200, 0.85)');
-      sunGrad.addColorStop(0.4, 'rgba(255, 210, 130, 0.35)');
-      sunGrad.addColorStop(1, 'rgba(255, 200, 120, 0)');
-      ctx.fillStyle = sunGrad;
-      ctx.beginPath();
-      ctx.arc(sunX, sunY, 120, 0, Math.PI * 2);
-      ctx.fill();
+      // Subtle animated golden sun shimmer on the water surface
+      const shimmerGrad = ctx.createRadialGradient(w * 0.52, waterline, 12, w * 0.52, waterline, w * 0.32);
+      shimmerGrad.addColorStop(0, `rgba(255, 232, 168, ${0.22 + Math.sin(t * 2) * 0.05})`);
+      shimmerGrad.addColorStop(1, 'rgba(255, 232, 168, 0)');
+      ctx.fillStyle = shimmerGrad;
+      ctx.fillRect(0, waterline - 24, w, 48);
 
-      // Distant layered sandstone headland silhouettes
-      ctx.fillStyle = 'rgba(72, 52, 42, 0.28)';
-      ctx.beginPath();
-      ctx.moveTo(0, waterline);
-      ctx.lineTo(w * 0.14, waterline - 46);
-      ctx.lineTo(w * 0.32, waterline - 24);
-      ctx.lineTo(w * 0.55, waterline - 54);
-      ctx.lineTo(w * 0.78, waterline - 18);
-      ctx.lineTo(w, waterline - 38);
-      ctx.lineTo(w, waterline);
-      ctx.closePath();
-      ctx.fill();
+      // Detailed Hand-Crafted Wooden Silk-Road Fishing Skiff + Stern Lantern + Flexing Rod
+      const boatX = w * 0.27;
+      const boatBob = Math.sin(t * 2.0) * 4;
+      const boatTilt = Math.cos(t * 1.65) * 0.032;
+      const biteActive = active && prog > 0.8;
+      const biteDip = biteActive ? Math.sin(t * 26) * 5.5 : 0;
 
-      // Underwater gradient
-      const waterGrad = ctx.createLinearGradient(0, waterline, 0, h);
-      waterGrad.addColorStop(0, loc.waterTop);
-      waterGrad.addColorStop(1, loc.waterDeep);
-      ctx.fillStyle = waterGrad;
-      ctx.fillRect(0, waterline, w, h - waterline);
-
-      // Volumetric sunbeams underwater
       ctx.save();
-      for (let i = 0; i < 4; i++) {
-        const bx = w * (0.12 + i * 0.22) + Math.sin(t * 0.4 + i) * 18;
-        const beamGrad = ctx.createLinearGradient(bx, waterline, bx + 60, h);
-        beamGrad.addColorStop(0, 'rgba(255, 245, 210, 0.13)');
-        beamGrad.addColorStop(1, 'rgba(255, 245, 210, 0)');
-        ctx.fillStyle = beamGrad;
-        ctx.beginPath();
-        ctx.moveTo(bx, waterline);
-        ctx.lineTo(bx + 54, waterline);
-        ctx.lineTo(bx + 130, h);
-        ctx.lineTo(bx + 26, h);
-        ctx.closePath();
-        ctx.fill();
-      }
-      ctx.restore();
-
-      // Animated wooden fishing skiff + fishing rod
-      const boatX = w * 0.25;
-      const boatBob = Math.sin(t * 2.1) * 3.5;
-      const boatTilt = Math.cos(t * 1.7) * 0.035;
-      ctx.save();
-      ctx.translate(boatX, waterline + boatBob - 2);
+      ctx.translate(boatX, waterline + boatBob - 3);
       ctx.rotate(boatTilt);
-      // Hull
-      ctx.fillStyle = '#c4834b';
+
+      // Underwater hull shadow
+      ctx.fillStyle = 'rgba(8, 30, 42, 0.36)';
       ctx.beginPath();
-      ctx.moveTo(-42, -10);
-      ctx.lineTo(42, -10);
-      ctx.lineTo(28, 8);
-      ctx.lineTo(-28, 8);
+      ctx.ellipse(0, 12, 54, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hull lower planks (deep cedar)
+      const hullGrad = ctx.createLinearGradient(0, -14, 0, 12);
+      hullGrad.addColorStop(0, '#c77e40');
+      hullGrad.addColorStop(0.55, '#8f5022');
+      hullGrad.addColorStop(1, '#542c10');
+      ctx.fillStyle = hullGrad;
+      ctx.strokeStyle = '#241409';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(-54, -14);
+      ctx.quadraticCurveTo(-58, -18, -46, -15);
+      ctx.lineTo(48, -14);
+      ctx.quadraticCurveTo(60, -18, 56, -8);
+      ctx.lineTo(36, 11);
+      ctx.lineTo(-36, 11);
       ctx.closePath();
       ctx.fill();
-      // Trim stripe
-      ctx.fillStyle = '#f5ebd6';
-      ctx.fillRect(-37, -13, 74, 4);
-      // Curved Fishing Rod
-      ctx.strokeStyle = '#6b4222';
+      ctx.stroke();
+
+      // Cream & Teal Sunspire trim band
+      ctx.fillStyle = '#248f85';
+      ctx.fillRect(-46, -12, 92, 5);
+      ctx.fillStyle = '#f5e8cc';
+      ctx.fillRect(-44, -15, 88, 3);
+
+      // Plank seams
+      ctx.strokeStyle = 'rgba(30, 14, 4, 0.45)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(-40, -1); ctx.lineTo(40, -1);
+      ctx.moveTo(-36, 5); ctx.lineTo(36, 5);
+      ctx.stroke();
+
+      // Stern Brass Lantern Post & Warm Glow
+      ctx.strokeStyle = '#3b2412';
       ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.moveTo(26, -10);
-      ctx.quadraticCurveTo(44, -42, 64, -36);
+      ctx.moveTo(-38, -14); ctx.lineTo(-42, -38); ctx.lineTo(-32, -38);
+      ctx.stroke();
+      const lGlow = ctx.createRadialGradient(-32, -31, 2, -32, -31, 24);
+      lGlow.addColorStop(0, 'rgba(255, 224, 128, 0.95)');
+      lGlow.addColorStop(0.5, 'rgba(255, 178, 66, 0.35)');
+      lGlow.addColorStop(1, 'rgba(255, 160, 40, 0)');
+      ctx.fillStyle = lGlow;
+      ctx.beginPath();
+      ctx.arc(-32, -31, 24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffdf85';
+      ctx.strokeStyle = '#241409';
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(-35, -35, 6, 8);
+      ctx.strokeRect(-35, -35, 6, 8);
+
+      // Curved Bamboo Fishing Rod (flexes during bite!)
+      ctx.strokeStyle = '#4f2f15';
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(34, -12);
+      ctx.quadraticCurveTo(58, -54, 82, -44 + biteDip * 0.9);
       ctx.stroke();
       ctx.restore();
 
-      // Fishing line & bobber
-      const tipX = boatX + 64;
-      const tipY = waterline + boatBob - 38;
-      const hookX = boatX + 74 + Math.sin(t * 1.4) * 5;
-      const biteDip = active && prog > 0.82 ? Math.sin(t * 24) * 5 : 0;
-      const hookY = waterline + (active ? 75 + Math.sin(t * 2) * 4 + biteDip : 12);
+      // Fishing Line, Bobber & Ripples
+      const tipX = boatX + 82;
+      const tipY = waterline + boatBob - 46 + biteDip * 0.9;
+      const hookX = boatX + 94 + Math.sin(t * 1.35) * 6;
+      const hookY = waterline + (active ? 115 + Math.sin(t * 2.1) * 5 + biteDip : 14);
 
-      ctx.strokeStyle = 'rgba(240, 246, 250, 0.72)';
+      ctx.strokeStyle = 'rgba(245, 250, 255, 0.8)';
       ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.moveTo(tipX, tipY);
-      ctx.quadraticCurveTo(tipX + 6, waterline + 12, hookX, hookY);
+      ctx.quadraticCurveTo(tipX + 8, waterline + 16, hookX, hookY);
       ctx.stroke();
 
-      // Surface bobber & ripple
-      const rippleR = ((t * 18) % 24) + 5;
-      ctx.strokeStyle = `rgba(255,255,255,${Math.max(0, 0.45 - rippleR / 60)})`;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.ellipse(hookX, waterline + 2, rippleR, rippleR * 0.28, 0, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.fillStyle = '#e0533c';
-      ctx.beginPath();
-      ctx.arc(hookX, waterline + 2 + biteDip * 0.35, 4.5, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Subtle seabed & swaying kelp
-      ctx.fillStyle = '#15303d';
-      ctx.beginPath();
-      ctx.moveTo(0, h);
-      for (let x = 0; x <= w; x += 48) {
-        ctx.lineTo(x, h - 22 - Math.sin(x * 0.025) * 9);
-      }
-      ctx.lineTo(w, h);
-      ctx.closePath();
-      ctx.fill();
-
-      // Swaying kelp strands
-      for (let i = 0; i < 9; i++) {
-        const kx = w * (0.06 + i * 0.11);
-        const kh = 46 + (i % 3) * 24;
-        ctx.strokeStyle = i % 2 === 0 ? '#2b7a5e' : '#3d8f69';
-        ctx.lineWidth = 4;
-        ctx.lineCap = 'round';
+      // Two concentric surface ripples
+      for (let rIdx = 0; rIdx < 2; rIdx++) {
+        const rip = (((t * 22) + rIdx * 16) % 32) + 5;
+        ctx.strokeStyle = `rgba(255, 252, 235, ${Math.max(0, 0.55 - rip / 58)})`;
+        ctx.lineWidth = 1.6;
         ctx.beginPath();
-        ctx.moveTo(kx, h - 14);
-        ctx.quadraticCurveTo(kx + Math.sin(t * 1.8 + i) * 14, h - 14 - kh * 0.5, kx + Math.sin(t * 2.2 + i) * 18, h - 14 - kh);
+        ctx.ellipse(hookX, waterline + 2, rip, rip * 0.25, 0, 0, Math.PI * 2);
         ctx.stroke();
       }
 
-      // Swimming eye-less geometric fish silhouettes
+      // Red & gold painted bobber
+      ctx.fillStyle = '#e64739';
+      ctx.strokeStyle = '#1c1410';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(hookX, waterline + 2 + biteDip * 0.35, 5.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#ffe599';
+      ctx.beginPath();
+      ctx.arc(hookX, waterline + 0.5 + biteDip * 0.35, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Animated Underwater Fish Silhouettes (Zero eyes, multi-fin, rim-lit)
       for (const f of fishes) {
         f.x += f.vx * dt;
-        if (f.x > 1.06) f.x = -0.06;
-        if (f.x < -0.06) f.x = 1.06;
+        if (f.x > 1.07) f.x = -0.07;
+        if (f.x < -0.07) f.x = 1.07;
         const fx = f.x * w;
-        const fy = f.y * h + Math.sin(t * 2.2 + f.phase) * 5;
+        const fy = f.y * h + Math.sin(t * 2.1 + f.phase) * 5.5;
         const dir = f.vx >= 0 ? 1 : -1;
-        const wag = Math.sin(t * 8 + f.phase) * 3;
+        const wag = Math.sin(t * 9 + f.phase) * 3.5;
 
         ctx.save();
         ctx.translate(fx, fy);
-        ctx.scale(dir, 1);
+        ctx.scale(dir * f.depth, f.depth);
+        ctx.globalAlpha = 0.72 + f.depth * 0.22;
+
+        // Tail & dorsal fins
+        ctx.fillStyle = f.finColor;
+        ctx.beginPath();
+        ctx.moveTo(-f.size * 0.85, 0);
+        ctx.lineTo(-f.size * 1.65, -f.size * 0.48 + wag);
+        ctx.lineTo(-f.size * 1.35, 0);
+        ctx.lineTo(-f.size * 1.65, f.size * 0.48 + wag);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(-f.size * 0.1, -f.size * 0.35);
+        ctx.lineTo(f.size * 0.22, -f.size * 0.76);
+        ctx.lineTo(f.size * 0.45, -f.size * 0.32);
+        ctx.closePath();
+        ctx.fill();
+
+        // Main smooth torpedo body (zero eyes!)
         ctx.fillStyle = f.color;
-        ctx.globalAlpha = 0.85;
-        // Clean geometric fish body (no eyes, stylized paper-cut silhouette)
+        ctx.strokeStyle = 'rgba(12, 26, 36, 0.55)';
+        ctx.lineWidth = 1.4;
         ctx.beginPath();
         ctx.ellipse(0, 0, f.size, f.size * 0.42, 0, 0, Math.PI * 2);
         ctx.fill();
-        // Tail fin
+        ctx.stroke();
+
+        // Specular top highlight streak
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
         ctx.beginPath();
-        ctx.moveTo(-f.size * 0.85, 0);
-        ctx.lineTo(-f.size * 1.55, -f.size * 0.42 + wag);
-        ctx.lineTo(-f.size * 1.55, f.size * 0.42 + wag);
-        ctx.closePath();
-        ctx.fill();
-        // Dorsal stripe accent
-        ctx.fillStyle = 'rgba(255,255,255,0.28)';
-        ctx.beginPath();
-        ctx.ellipse(2, -f.size * 0.14, f.size * 0.52, f.size * 0.12, 0, 0, Math.PI * 2);
+        ctx.ellipse(f.size * 0.1, -f.size * 0.16, f.size * 0.55, f.size * 0.11, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
 
-      // Rising bubbles
-      ctx.fillStyle = 'rgba(225, 250, 255, 0.35)';
+      // Sparkling rising bubbles
       for (const b of bubbles) {
         b.y -= b.vy * dt;
-        if (b.y < 0.43) {
+        if (b.y < 0.46) {
           b.y = 0.96;
           b.x = Math.random();
         }
+        const bx = b.x * w + Math.sin(t * 3 + b.r) * 3.5;
+        const by = b.y * h;
+        ctx.strokeStyle = 'rgba(225, 250, 255, 0.48)';
+        ctx.lineWidth = 1.1;
         ctx.beginPath();
-        ctx.arc(b.x * w + Math.sin(t * 3 + b.r) * 3, b.y * h, b.r, 0, Math.PI * 2);
+        ctx.arc(bx, by, b.r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+        ctx.beginPath();
+        ctx.arc(bx - b.r * 0.3, by - b.r * 0.3, b.r * 0.3, 0, Math.PI * 2);
         ctx.fill();
       }
-
-      // Water surface shimmer line
-      ctx.strokeStyle = 'rgba(255, 245, 215, 0.38)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      for (let x = 0; x <= w; x += 24) {
-        const y = waterline + Math.sin(x * 0.03 + t * 2.4) * 2.2;
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
     };
 
     rafId = requestAnimationFrame(draw);

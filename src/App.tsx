@@ -94,6 +94,7 @@ export const App: React.FC = () => {
   const [lastMineBreak, setLastMineBreak] = useState(false);
   const [enemyHitNonce, setEnemyHitNonce] = useState(0);
   const [lastHitCrit, setLastHitCrit] = useState(false);
+  const [levelUpBanner, setLevelUpBanner] = useState<{ skill: SkillId; level: number } | null>(null);
   const [clockMinutes, setClockMinutes] = useState(12 * 60 + 35); // Starts 12:35 PM sunlit
 
   const commitState = useCallback((mutator: (draft: GameState) => void) => {
@@ -157,6 +158,8 @@ export const App: React.FC = () => {
       }
       if (ev.levelUps.length > 0) {
         crazyGames.happytime();
+        const last = ev.levelUps[ev.levelUps.length - 1];
+        setLevelUpBanner({ skill: last.skill, level: last.newLevel });
       }
       if (ev.toasts.length > 0) {
         setToasts((prev) => [...prev.slice(-6), ...ev.toasts]);
@@ -642,7 +645,8 @@ export const App: React.FC = () => {
   // Backdrop art selector per screen
   const getBackdropUrl = (): string | undefined => {
     if (activeScreen === 'fishing' || activeScreen === 'cartography') return undefined;
-    if (activeScreen === 'combat' || activeScreen === 'mining') return './art/bg_canyon.jpg';
+    if (activeScreen === 'mining') return './art/bg_cavern.jpg';
+    if (activeScreen === 'combat') return './art/bg_canyon.jpg';
     if (activeScreen === 'quests' || activeScreen === 'completion' || activeScreen === 'expedition') return './art/bg_archive.jpg';
     return './art/bg_workshop.jpg';
   };
@@ -661,6 +665,15 @@ export const App: React.FC = () => {
   return (
     <>
       {showSplash && <DualSplashScreen onFinished={() => setShowSplash(false)} />}
+
+      {levelUpBanner && (
+        <div className="levelup-banner" onAnimationEnd={() => setTimeout(() => setLevelUpBanner(null), 2600)}>
+          <strong className="font-display" style={{ fontSize: 15, color: '#f5cd73' }}>LEVEL UP!</strong>
+          <span style={{ fontSize: 13.5, fontWeight: 700, textTransform: 'capitalize' }}>
+            {levelUpBanner.skill} reached Level {levelUpBanner.level}
+          </span>
+        </div>
+      )}
 
       <GameShell
         state={state}

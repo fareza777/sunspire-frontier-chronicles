@@ -42,7 +42,9 @@ export const FishingScreen: React.FC<FishingScreenProps> = ({
 
   return (
     <div className="fishing-screen">
-      {/* Live 60fps Underwater Reef Diorama */}
+      {/* AAA Hand-Painted Underwater Reef Backdrop */}
+      <img src="./art/bg_fishing_reef.jpg" alt="" className="fishing-bg-img" aria-hidden="true" />
+      {/* Live 60fps Animated Boat, Bobber, Bubbles & Fish Overlay */}
       <FishingDioramaCanvas
         location={selectedLoc}
         isFishing={Boolean(active)}
