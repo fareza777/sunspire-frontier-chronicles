@@ -89,8 +89,8 @@ export function createInitialState(): GameState {
     onboardingComplete: false,
     adsRemoved: false,
     boostExpiresAt: 0,
-    gp: 250,
-    bankMaxSlots: 80,
+    gp: 120,
+    bankMaxSlots: 64,
     bank: {
       roasted_sardine: 18,
       copper_ore: 6,
@@ -152,7 +152,7 @@ export function createInitialState(): GameState {
     selectedEnemyId: 'clockwork_scarab',
     totalActions: 0,
     totalKills: 0,
-    totalGpEarned: 250
+    totalGpEarned: 120
   };
 }
 
@@ -277,7 +277,8 @@ function maybeAutoEat(state: GameState, events: TickEvents, silent = false) {
   const foodId = state.selectedFoodId;
   const food = ITEMS[foodId];
   if (!food?.healAmount || (state.bank[foodId] ?? 0) <= 0) return;
-  while (state.playerHp < state.playerMaxHp * 0.75 && (state.bank[foodId] ?? 0) > 0) {
+  const healGoal = Math.min(0.88, Math.max(0.72, mods.autoEatThreshold + 0.16));
+  while (state.playerHp < state.playerMaxHp * healGoal && (state.bank[foodId] ?? 0) > 0) {
     consumeItemFromBank(state, foodId, 1);
     state.playerHp = Math.min(state.playerMaxHp, state.playerHp + food.healAmount);
     if (!silent) {
@@ -372,6 +373,7 @@ export function stepGameTick(state: GameState, dtMs: number, silent = false): Ti
         act.enemyAttackElapsedMs = 0;
         act.playerStrikeHoldMs = 0;
         act.enemyStrikeHoldMs = 0;
+        act.enemyAttackCount = 0;
       }
       return events;
     }
@@ -492,7 +494,7 @@ export function stepGameTick(state: GameState, dtMs: number, silent = false): Ti
         if (state.activeContract && state.activeContract.enemyId === enemy.id) {
           state.activeContract.killed += 1;
           if (state.activeContract.killed >= state.activeContract.target) {
-            const bonusGp = 450 + enemy.combatLevel * 18;
+            const bonusGp = 120 + enemy.combatLevel * 22;
             state.gp += bonusGp;
             state.totalGpEarned += bonusGp;
             events.logs.push({
@@ -506,47 +508,61 @@ export function stepGameTick(state: GameState, dtMs: number, silent = false): Ti
         }
 
         events.telemetry.push({ timestamp: Date.now(), xp: killXp, gpValue: lootValue, items: gainedItems });
-        act.enemyRespawnMaxMs = 1350;
-        act.enemyRespawnMs = silent ? 0 : 1350;
+        act.enemyRespawnMaxMs = enemy.isBoss ? 1800 : 1350;
+        act.enemyRespawnMs = silent ? 0 : act.enemyRespawnMaxMs;
         if (silent) {
           act.enemyHp = enemy.maxHp;
           act.enemyMaxHp = enemy.maxHp;
           act.playerAttackElapsedMs = 0;
           act.enemyAttackElapsedMs = 0;
+          act.enemyAttackCount = 0;
         }
         return events;
       }
     }
 
-    // 4. Enemy Attack Fires at exactly 100%
+    // 4. Enemy Attack Fires at exactly 100% (with Boss Special Attack every 3rd strike!)
     if ((act.enemyAttackElapsedMs ?? 0) >= enemy.attackMs && (act.enemyStrikeHoldMs ?? 0) <= 0) {
       act.enemyAttackElapsedMs = enemy.attackMs;
       act.enemyStrikeHoldMs = 150;
+      act.enemyAttackCount = (act.enemyAttackCount ?? 0) + 1;
 
+      const isBossSpecial = Boolean(enemy.isBoss && act.enemyAttackCount % 3 === 0);
       const pEva =
         enemy.stance === 'stab'
           ? pStats.evasionStab
           : enemy.stance === 'slash'
             ? pStats.evasionSlash
             : pStats.evasionBlock;
-      const eHit = Math.random() < calcHitChance(enemy.accuracyRating, pEva);
+      const eHit = isBossSpecial
+        ? Math.random() < Math.min(0.96, calcHitChance(enemy.accuracyRating * 1.25, pEva))
+        : Math.random() < calcHitChance(enemy.accuracyRating, pEva);
       let eDmg = 0;
       if (eHit) {
         const raw = enemy.minHit + Math.random() * (enemy.maxHit - enemy.minHit);
-        eDmg = Math.max(1, Math.round(raw * (1 - pStats.resistancePct / 100)));
+        const mult = isBossSpecial ? (enemy.specialDamageMult ?? 1.65) : 1;
+        eDmg = Math.max(1, Math.round(raw * mult * (1 - pStats.resistancePct / 100)));
       }
       state.playerHp = Math.max(0, state.playerHp - eDmg);
       if (!silent) {
-        audioEngine.playCombatHit(false);
-        events.combatStrike = { target: 'player', crit: false };
+        audioEngine.playCombatHit(isBossSpecial);
+        events.combatStrike = { target: 'player', crit: isBossSpecial };
         events.hitsplats.push({
           id: nextUid('hs'),
           target: 'player',
           amount: eDmg,
-          kind: eHit ? 'hit' : 'miss',
+          kind: !eHit ? 'miss' : isBossSpecial ? 'crit' : 'hit',
           createdAt: Date.now(),
           xOffset: (Math.random() - 0.5) * 32
         });
+        if (isBossSpecial && eHit) {
+          events.logs.push({
+            id: nextUid('log'),
+            timestamp: Date.now(),
+            category: 'combat',
+            text: `BOSS SPECIAL! ${enemy.name} unleashed ${enemy.specialAttackName ?? 'Heavy Strike'} for ${eDmg} damage!`
+          });
+        }
       }
 
       maybeAutoEat(state, events, silent);

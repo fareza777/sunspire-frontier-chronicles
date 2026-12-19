@@ -14,6 +14,7 @@ import { SHOP_ITEMS, SKILL_ORDER, SKILLS } from '../../data/skills';
 import {
   formatNumber,
   getBankSlotsUsed,
+  getShopItemCost,
   getTotalBankValue,
   getTotalSkillLevel
 } from '../../engine/formulas';
@@ -21,9 +22,9 @@ import { GameState } from '../../types/game';
 import { ItemIconSvg, SkillIconSvg, UiEmblemIcon } from '../ui/ItemArtwork';
 
 function getRarityClass(value: number): string {
-  if (value >= 300) return 'rarity-epic';
-  if (value >= 100) return 'rarity-rare';
-  if (value >= 35) return 'rarity-uncommon';
+  if (value >= 1200) return 'rarity-epic';
+  if (value >= 280) return 'rarity-rare';
+  if (value >= 65) return 'rarity-uncommon';
   return 'rarity-common';
 }
 
@@ -217,6 +218,7 @@ export const ShopScreen: React.FC<{
   onTriggerRewardedBoost: () => void;
   onTriggerRemoveAds: () => void;
 }> = ({ state, onBuyShopItem, onTriggerRewardedBoost, onTriggerRemoveAds }) => {
+  const [catFilter, setCatFilter] = useState<'all' | 'bank' | 'tools' | 'upgrades' | 'supplies'>('all');
   const boostActive = state.boostExpiresAt > Date.now();
   const getShopIconSrc = (icon: string): string => {
     switch (icon) {
@@ -231,6 +233,7 @@ export const ShopScreen: React.FC<{
       default: return './icons/ui_shop.png';
     }
   };
+  const visibleShopItems = SHOP_ITEMS.filter((item) => catFilter === 'all' || item.category === catFilter);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -240,7 +243,7 @@ export const ShopScreen: React.FC<{
           <div>
             <div className="font-display" style={{ fontSize: 20, fontWeight: 700 }}>Sunspire Guild Outfitter</div>
             <div style={{ fontSize: 13.5, color: 'var(--text-secondary)', marginTop: 2 }}>
-              Invest Gold Pieces into permanent tools, vault capacity, and Caravan Auto-Eat.
+              Invest hard-earned Gold Pieces into progressive Vault slots, Masterwork Tools, Auto-Eat Tiers, and Sanctum Charters.
             </div>
           </div>
         </div>
@@ -261,11 +264,24 @@ export const ShopScreen: React.FC<{
         </div>
       </div>
 
+      <div className="filter-bar" style={{ marginBottom: 0 }}>
+        {(['all', 'bank', 'tools', 'upgrades', 'supplies'] as const).map((cat) => (
+          <button
+            key={cat}
+            className={`filter-pill ${catFilter === cat ? 'active' : ''}`}
+            onClick={() => setCatFilter(cat)}
+            style={{ textTransform: 'capitalize' }}
+          >
+            {cat === 'all' ? `All Outfitter Goods (${SHOP_ITEMS.length})` : cat}
+          </button>
+        ))}
+      </div>
+
       <div className="mining-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(265px, 1fr))', gap: 12 }}>
-        {SHOP_ITEMS.map((item) => {
+        {visibleShopItems.map((item) => {
           const owned = state.shopPurchases[item.id] ?? 0;
           const maxed = owned >= item.maxPurchases;
-          const cost = item.id === 'bank_slot_20' ? item.costGp + owned * 350 : item.costGp;
+          const cost = getShopItemCost(item.id, item.costGp, owned);
           const canAfford = state.gp >= cost && !maxed;
           return (
             <div key={item.id} className="m-card ornate-panel" style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: 14 }}>

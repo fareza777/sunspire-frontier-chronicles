@@ -1501,11 +1501,13 @@ body,
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
+  position: relative;
+  z-index: 12;
 }
 
 .combat-main-grid {
   display: grid;
-  grid-template-columns: minmax(270px, 330px) minmax(220px, 1fr) minmax(215px, 275px);
+  grid-template-columns: minmax(256px, 304px) minmax(320px, 1fr) minmax(212px, 256px);
   gap: 10px;
   flex: 1;
   min-height: 0;
@@ -1514,10 +1516,10 @@ body,
 
 .paperdoll-grid {
   display: grid;
-  grid-template-columns: repeat(3, 50px);
+  grid-template-columns: repeat(3, 48px);
   gap: 5px;
   justify-content: center;
-  padding: 7px;
+  padding: 6px;
   background: var(--bg-inset-deep);
   border-radius: 9px;
   border: 1px solid var(--border-subtle);
@@ -1525,8 +1527,8 @@ body,
 }
 
 .equip-slot-box {
-  width: 50px;
-  height: 50px;
+  width: 48px;
+  height: 48px;
   border-radius: 8px;
   border: 1.5px solid var(--border-subtle);
   background: var(--bg-card);
@@ -1550,40 +1552,115 @@ body,
 
 .combat-center-stage {
   position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 360px;
+  min-height: 350px;
+  overflow: visible;
 }
 
 .enemy-stage-wrap {
   position: relative;
   width: 100%;
-  height: 335px;
+  height: 345px;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.enemy-stage-wrap.is-boss {
+  height: 355px;
 }
 
 .enemy-ground-shadow {
   position: absolute;
-  bottom: 22px;
-  width: 190px;
-  height: 36px;
+  bottom: 10px;
+  width: 235px;
+  height: 38px;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0) 72%);
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0) 72%);
   pointer-events: none;
+}
+
+.enemy-ground-shadow.boss {
+  width: 280px;
+  height: 44px;
+  background: radial-gradient(ellipse, rgba(80, 12, 8, 0.78) 0%, rgba(0, 0, 0, 0) 74%);
+}
+
+.enemy-boss-halo {
+  position: absolute;
+  width: 315px;
+  height: 315px;
+  border-radius: 50%;
+  border: 2.5px dashed rgba(242, 186, 62, 0.72);
+  pointer-events: none;
+  z-index: 1;
+  animation: bossHaloSpin 18s linear infinite;
+}
+
+.enemy-boss-halo.enraged {
+  animation: bossHaloSpin 4.5s linear infinite, bossHaloPulse 0.65s ease-in-out infinite;
+}
+
+@keyframes bossHaloSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bossHaloPulse {
+  0%, 100% { transform: scale(0.96); opacity: 0.75; }
+  50% { transform: scale(1.06); opacity: 1; }
 }
 
 .enemy-sprite-img {
   position: relative;
   z-index: 2;
-  width: 285px;
-  height: 285px;
+  width: 350px;
+  height: 350px;
+  max-width: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.55));
-  animation: spriteFloat 2.9s ease-in-out infinite;
+  pointer-events: none;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.62));
+  animation: enemyBreathe 2.8s ease-in-out infinite;
+}
+
+.enemy-sprite-img.boss {
+  width: 385px;
+  height: 385px;
+  animation: enemyBossBreathe 2.5s ease-in-out infinite;
+}
+
+@keyframes enemyBreathe {
+  0%, 100% { transform: translateY(0px) scale(1.02); }
+  50% { transform: translateY(-8px) scale(1.08) rotate(0.9deg); }
+}
+
+@keyframes enemyBossBreathe {
+  0%, 100% { transform: translateY(0px) scale(1.03); }
+  50% { transform: translateY(-9px) scale(1.1) rotate(-1deg); }
+}
+
+.enemy-sprite-img.boss-charging {
+  animation: enemyBossCharge 0.45s ease-in-out infinite;
+}
+
+@keyframes enemyBossCharge {
+  0%, 100% { transform: scale(1.05) translateX(-3px); filter: brightness(1.3) drop-shadow(0 0 28px #ff4f42); }
+  50% { transform: scale(1.12) translateX(3px); filter: brightness(1.55) drop-shadow(0 0 42px #ff8242); }
+}
+
+.enemy-sprite-img.boss-special-lunge {
+  animation: enemyBossSpecialLunge 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes enemyBossSpecialLunge {
+  0% { transform: translateX(0) scale(1.06); }
+  38% { transform: translateX(-44px) scale(1.22) rotate(-6deg); filter: brightness(1.75) drop-shadow(0 0 44px #ff3e30); }
+  100% { transform: translateX(0) scale(1.04); }
 }
 
 .enemy-sprite-img.hit {
@@ -1591,9 +1668,142 @@ body,
 }
 
 @keyframes enemyHitKnock {
-  0% { transform: translateX(0) scale(1); filter: brightness(2.0) drop-shadow(0 0 28px #ff5c4d); }
-  30% { transform: translateX(14px) scale(0.93, 1.05) rotate(3deg); }
-  100% { transform: translateX(0) scale(1); filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.55)); }
+  0% { transform: translateX(0) scale(1.08); filter: brightness(2.05) drop-shadow(0 0 32px #ff5c4d); }
+  30% { transform: translateX(18px) scale(0.98, 1.14) rotate(3.5deg); }
+  100% { transform: translateX(0) scale(1.08); filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.62)); }
+}
+
+.boss-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #e84b3c 0%, #9c1d14 100%);
+  border: 1px solid #ffd466;
+  color: #fff6db;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.boss-warning-banner {
+  position: absolute;
+  top: 4px;
+  z-index: 14;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, rgba(168, 24, 18, 0.94), rgba(217, 74, 38, 0.94));
+  border: 1.5px solid #ffd56b;
+  color: #fff8e6;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  box-shadow: 0 6px 22px rgba(217, 46, 36, 0.55);
+  animation: bossBannerPulse 0.7s ease-in-out infinite;
+}
+
+@keyframes bossBannerPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.zone-selector-bar {
+  position: relative;
+  z-index: 15;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.zone-pills-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.zone-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.zone-pill:hover {
+  border-color: var(--border-strong);
+}
+
+.zone-pill.active {
+  background: linear-gradient(180deg, #25a396 0%, #16736a 100%);
+  border-color: #5ee3d5;
+  color: #ffffff;
+}
+
+.zone-pill.locked {
+  opacity: 0.72;
+  border-style: dashed;
+}
+
+.zone-lv {
+  font-size: 10.5px;
+  opacity: 0.85;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.zone-enemies-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.enemy-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-inset);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.enemy-chip-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.enemy-chip-btn.selected {
+  border-color: var(--border-teal);
+  background: var(--bg-active-tint);
+  box-shadow: 0 0 0 1px var(--border-teal);
+}
+
+.enemy-chip-btn.boss {
+  border-color: rgba(229, 178, 68, 0.72);
+  background: linear-gradient(180deg, rgba(217, 68, 48, 0.16), rgba(229, 178, 68, 0.12));
+}
+
+.enemy-chip-btn.boss.selected {
+  border-color: #f5c342;
+  box-shadow: 0 0 12px rgba(245, 195, 66, 0.35);
 }
 
 .combat-slash-arc {

@@ -182,12 +182,23 @@ export function computeModifiers(state: GameState, skill: SkillId): ComputedModi
     }
   }
 
-  // 4. Shop upgrades
-  if ((state.shopPurchases.pickaxe_bronze ?? 0) > 0 && skill === 'mining') speedPct += 12;
-  if ((state.shopPurchases.axe_cedar ?? 0) > 0 && skill === 'woodcutting') speedPct += 12;
-  if ((state.shopPurchases.rod_brass ?? 0) > 0 && skill === 'fishing') speedPct += 12;
+  // 4. Shop upgrades (Tiered Gold Sinks)
+  if ((state.shopPurchases.pickaxe_bronze ?? 0) > 0 && skill === 'mining') speedPct += 10;
+  if ((state.shopPurchases.pickaxe_damascus ?? 0) > 0 && skill === 'mining') speedPct += 14;
+  if ((state.shopPurchases.axe_cedar ?? 0) > 0 && skill === 'woodcutting') speedPct += 10;
+  if ((state.shopPurchases.axe_damascus ?? 0) > 0 && skill === 'woodcutting') speedPct += 14;
+  if ((state.shopPurchases.rod_brass ?? 0) > 0 && skill === 'fishing') speedPct += 10;
+  if ((state.shopPurchases.rod_cobalt ?? 0) > 0 && skill === 'fishing') speedPct += 14;
   if ((state.shopPurchases.double_loot_charm ?? 0) > 0) doublingPct += 8;
   if ((state.shopPurchases.preservation_bench ?? 0) > 0) preservationPct += 10;
+  if ((state.shopPurchases.combat_tactics_manual ?? 0) > 0) {
+    combatDamagePct += 12;
+    combatAccuracyPct += 12;
+  }
+  if ((state.shopPurchases.sunspire_grand_seal ?? 0) > 0) {
+    xpPct += 15;
+    doublingPct += 10;
+  }
 
   // 5. Active Herbal Tonic in Toolbelt
   if (state.selectedTonicId && (state.bank[state.selectedTonicId] ?? 0) > 0) {
@@ -205,7 +216,14 @@ export function computeModifiers(state: GameState, skill: SkillId): ComputedModi
     speedPct += 15;
   }
 
-  const autoEatThreshold = (state.shopPurchases.auto_eat_t1 ?? 0) > 0 ? 0.4 : 0;
+  const autoEatThreshold =
+    (state.shopPurchases.auto_eat_t3 ?? 0) > 0
+      ? 0.68
+      : (state.shopPurchases.auto_eat_t2 ?? 0) > 0
+        ? 0.48
+        : (state.shopPurchases.auto_eat_t1 ?? 0) > 0
+          ? 0.28
+          : 0;
 
   return {
     xpPct,
@@ -216,6 +234,13 @@ export function computeModifiers(state: GameState, skill: SkillId): ComputedModi
     combatAccuracyPct,
     autoEatThreshold
   };
+}
+
+export function getShopItemCost(shopId: string, baseCostGp: number, owned: number): number {
+  if (shopId === 'bank_slot_20') {
+    return Math.round(baseCostGp * Math.pow(1.65, owned));
+  }
+  return baseCostGp;
 }
 
 export interface PlayerCombatStats {

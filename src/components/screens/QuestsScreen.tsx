@@ -25,7 +25,8 @@ const QUEST_BANNERS: Record<string, string> = {
   act1_saffron_trail: './art/splash_hero.jpg',
   act1_damascus_horizon: './art/bg_workshop.jpg',
   act1_bazaar_charter: './art/splash_hero.jpg',
-  act1_colossus_trial: './art/bg_canyon.jpg'
+  act1_colossus_trial: './art/bg_canyon.jpg',
+  act1_sanctum_sovereign: './art/bg_cavern.jpg'
 };
 
 const SPEAKER_META: Record<string, { role: string; c1: string; c2: string }> = {
@@ -55,7 +56,7 @@ function inferTargetScreen(step: (typeof QUESTS)[number]['steps'][number]): Scre
   if (step.kind === 'kill') return 'combat';
   if (step.kind === 'level') return step.targetId as SkillId;
   if (step.targetId === 'sandstone' || step.targetId === 'iron_ore' || step.targetId === 'copper_ore') return 'mining';
-  if (step.targetId === 'bronze_bar' || step.targetId === 'iron_bar' || step.targetId === 'steel_bar') return 'smithing';
+  if (step.targetId === 'bronze_bar' || step.targetId === 'iron_bar' || step.targetId === 'steel_bar' || step.targetId === 'orichalcum_bar') return 'smithing';
   if (step.targetId === 'roasted_sardine' || step.targetId === 'grilled_mullet') return 'cooking';
   if (step.targetId === 'charcoal') return 'firemaking';
   if (step.targetId === 'wild_mint' || step.targetId === 'saffron_thread') return 'expedition';

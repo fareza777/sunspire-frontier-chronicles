@@ -182,23 +182,42 @@ export const MINING_NODES: MiningNodeDef[] = [
   },
   {
     id: 'lapis_vein', name: 'Lapis Crystal', type: 'gem', levelReq: 58,
-    intervalMs: 2500, maxHp: 15, xpPerHit: 70, xpPerBreak: 220,
-    onHitItemId: 'lapis_gem', onHitChance: 0.16, onBreakItemId: 'lapis_gem', onBreakQty: 1,
+    intervalMs: 2600, maxHp: 15, xpPerHit: 54, xpPerBreak: 175,
+    onHitItemId: 'lapis_gem', onHitChance: 0.12, onBreakItemId: 'lapis_gem', onBreakQty: 1,
     rockColors: ['#262d47', '#2f65e3', '#8cb5ff']
+  },
+  {
+    id: 'emerald_vein', name: 'Emerald Seam', type: 'gem', levelReq: 46,
+    intervalMs: 2400, maxHp: 13, xpPerHit: 38, xpPerBreak: 120,
+    onHitItemId: 'emerald_gem', onHitChance: 0.12, onBreakItemId: 'emerald_gem', onBreakQty: 1,
+    rockColors: ['#223d30', '#24c76e', '#94ffc4']
+  },
+  {
+    id: 'obsidian_vein', name: 'Obsidian Rift', type: 'ore', levelReq: 76,
+    intervalMs: 3100, maxHp: 20, xpPerHit: 95, xpPerBreak: 310,
+    onHitItemId: 'ruby_gem', onHitChance: 0.1, onBreakItemId: 'obsidian_ore', onBreakQty: 2,
+    rockColors: ['#201633', '#7a45d6', '#d2b3ff']
+  },
+  {
+    id: 'orichalcum_vein', name: 'Sun-Steel Vein', type: 'ore', levelReq: 86,
+    intervalMs: 3400, maxHp: 24, xpPerHit: 132, xpPerBreak: 430,
+    onHitItemId: 'ruby_gem', onHitChance: 0.14, onBreakItemId: 'orichalcum_ore', onBreakQty: 2,
+    rockColors: ['#4a2912', '#ffa624', '#ffe699']
   }
 ];
 
-// === WOODCUTTING TREES ===
+// === WOODCUTTING TREES (Balanced 1-99 Progression) ===
 export const WOODCUTTING_TREES: WoodcuttingTreeDef[] = [
-  { id: 'palm_tree', name: 'Oasis Palm', levelReq: 1, intervalMs: 2200, xp: 14, logItemId: 'palm_log', bonusItemId: 'wild_mint', bonusChance: 0.08, foliageColor: '#4fa35b', trunkColor: '#a67b4d', biome: 'Sunspire Oasis' },
-  { id: 'olive_tree', name: 'Ancient Olive', levelReq: 10, intervalMs: 2800, xp: 28, logItemId: 'olive_log', bonusItemId: 'linen_twine', bonusChance: 0.1, foliageColor: '#6f8f54', trunkColor: '#876b44', biome: 'Terraced Hills' },
-  { id: 'cedar_tree', name: 'Highland Cedar', levelReq: 22, intervalMs: 3400, xp: 52, logItemId: 'cedar_log', bonusItemId: 'amber_nectar', bonusChance: 0.06, foliageColor: '#367554', trunkColor: '#9e5332', biome: 'Cedar Ridge' },
-  { id: 'cypress_tree', name: 'Harbor Cypress', levelReq: 35, intervalMs: 4100, xp: 84, logItemId: 'cypress_log', bonusItemId: 'feather_plume', bonusChance: 0.12, foliageColor: '#436e4a', trunkColor: '#6b533b', biome: 'Windward Bluff' },
-  { id: 'sandalwood_tree', name: 'Royal Sandalwood', levelReq: 50, intervalMs: 4900, xp: 138, logItemId: 'sandalwood_log', bonusItemId: 'myrrh_resin', bonusChance: 0.1, foliageColor: '#858f43', trunkColor: '#b56338', biome: 'Saffron Grove' },
-  { id: 'ironwood_tree', name: 'Crag Ironwood', levelReq: 65, intervalMs: 5800, xp: 215, logItemId: 'ironwood_log', bonusItemId: 'amber_gem', bonusChance: 0.05, foliageColor: '#465e52', trunkColor: '#544a44', biome: 'Basalt Peaks' }
+  { id: 'palm_tree', name: 'Oasis Palm', levelReq: 1, intervalMs: 2600, xp: 12, logItemId: 'palm_log', bonusItemId: 'wild_mint', bonusChance: 0.08, foliageColor: '#4fa35b', trunkColor: '#a67b4d', biome: 'Sunspire Oasis' },
+  { id: 'olive_tree', name: 'Ancient Olive', levelReq: 12, intervalMs: 3200, xp: 24, logItemId: 'olive_log', bonusItemId: 'linen_twine', bonusChance: 0.1, foliageColor: '#6f8f54', trunkColor: '#876b44', biome: 'Terraced Hills' },
+  { id: 'cedar_tree', name: 'Highland Cedar', levelReq: 25, intervalMs: 3900, xp: 46, logItemId: 'cedar_log', bonusItemId: 'amber_nectar', bonusChance: 0.06, foliageColor: '#367554', trunkColor: '#9e5332', biome: 'Cedar Ridge' },
+  { id: 'cypress_tree', name: 'Harbor Cypress', levelReq: 40, intervalMs: 4600, xp: 76, logItemId: 'cypress_log', bonusItemId: 'feather_plume', bonusChance: 0.12, foliageColor: '#436e4a', trunkColor: '#6b533b', biome: 'Windward Bluff' },
+  { id: 'sandalwood_tree', name: 'Royal Sandalwood', levelReq: 56, intervalMs: 5500, xp: 125, logItemId: 'sandalwood_log', bonusItemId: 'myrrh_resin', bonusChance: 0.1, foliageColor: '#858f43', trunkColor: '#b56338', biome: 'Saffron Grove' },
+  { id: 'ironwood_tree', name: 'Crag Ironwood', levelReq: 72, intervalMs: 6500, xp: 198, logItemId: 'ironwood_log', bonusItemId: 'amber_gem', bonusChance: 0.06, foliageColor: '#465e52', trunkColor: '#544a44', biome: 'Basalt Peaks' },
+  { id: 'ebony_tree', name: 'Sanctum Ebony', levelReq: 85, intervalMs: 7600, xp: 310, logItemId: 'ebony_log', bonusItemId: 'emerald_gem', bonusChance: 0.06, foliageColor: '#3b4a42', trunkColor: '#292233', biome: 'Sanctum Terrace' }
 ];
 
-// === FISHING LOCATIONS (Melvor Idle 2 Diorama Layout) ===
+// === FISHING LOCATIONS (Rebalanced Pearl/XP Economy + Endgame Catches) ===
 export const FISHING_LOCATIONS: FishingLocationDef[] = [
   {
     id: 'shallow_cove', name: 'Shallow Cove', levelReq: 1,
@@ -206,74 +225,75 @@ export const FISHING_LOCATIONS: FishingLocationDef[] = [
     spots: [
       {
         id: 'coral_shallows', name: 'Coral Shallows', levelReq: 1,
-        minMs: 3200, maxMs: 5400, fishChancePct: 92, specialChancePct: 8, baseXp: 18,
+        minMs: 3800, maxMs: 6200, fishChancePct: 95, specialChancePct: 5, baseXp: 13,
         catches: [
-          { itemId: 'raw_sardine', weight: 65, xp: 16 },
-          { itemId: 'raw_mullet', weight: 35, xp: 24 }
+          { itemId: 'raw_sardine', weight: 70, xp: 12 },
+          { itemId: 'raw_mullet', weight: 30, xp: 19 }
         ],
-        specialItemId: 'pearl_shell', specialRatePct: 2.5
+        specialItemId: 'pearl_shell', specialRatePct: 0.75
       },
       {
-        id: 'tidepool_bar', name: 'Tidepool Sandbar', levelReq: 10,
-        minMs: 3800, maxMs: 6200, fishChancePct: 90, specialChancePct: 10, baseXp: 28,
+        id: 'tidepool_bar', name: 'Tidepool Sandbar', levelReq: 12,
+        minMs: 4400, maxMs: 7000, fishChancePct: 94, specialChancePct: 6, baseXp: 23,
         catches: [
-          { itemId: 'raw_mullet', weight: 60, xp: 26 },
-          { itemId: 'raw_bream', weight: 40, xp: 38 }
+          { itemId: 'raw_mullet', weight: 62, xp: 22 },
+          { itemId: 'raw_bream', weight: 38, xp: 32 }
         ],
-        specialItemId: 'pearl_shell', specialRatePct: 4.0
+        specialItemId: 'pearl_shell', specialRatePct: 1.1
       }
     ]
   },
   {
-    id: 'turquoise_channel', name: 'Turquoise Channel', levelReq: 18,
+    id: 'turquoise_channel', name: 'Turquoise Channel', levelReq: 22,
     skyTop: '#cc6f45', skyHorizon: '#edb26b', waterTop: '#1d8a91', waterDeep: '#0d3f4d',
     spots: [
       {
-        id: 'pebble_drift', name: 'Pebble Drift', levelReq: 18,
-        minMs: 4400, maxMs: 7000, fishChancePct: 90, specialChancePct: 10, baseXp: 44,
+        id: 'pebble_drift', name: 'Pebble Drift', levelReq: 22,
+        minMs: 5000, maxMs: 7800, fishChancePct: 93, specialChancePct: 7, baseXp: 38,
         catches: [
-          { itemId: 'raw_mullet', weight: 44, xp: 34 },
-          { itemId: 'raw_bream', weight: 56, xp: 52 }
+          { itemId: 'raw_mullet', weight: 42, xp: 28 },
+          { itemId: 'raw_bream', weight: 58, xp: 45 }
         ],
-        specialItemId: 'sunken_astrolabe', specialRatePct: 1.4
+        specialItemId: 'sunken_astrolabe', specialRatePct: 0.65
       },
       {
-        id: 'reef_arch', name: 'Sunlit Reef Arch', levelReq: 30,
-        minMs: 5000, maxMs: 7800, fishChancePct: 88, specialChancePct: 12, baseXp: 68,
+        id: 'reef_arch', name: 'Sunlit Reef Arch', levelReq: 35,
+        minMs: 5600, maxMs: 8600, fishChancePct: 92, specialChancePct: 8, baseXp: 62,
         catches: [
-          { itemId: 'raw_bream', weight: 45, xp: 54 },
-          { itemId: 'raw_snapper', weight: 55, xp: 82 }
+          { itemId: 'raw_bream', weight: 45, xp: 48 },
+          { itemId: 'raw_snapper', weight: 55, xp: 74 }
         ],
-        specialItemId: 'sunken_astrolabe', specialRatePct: 2.2
+        specialItemId: 'sunken_astrolabe', specialRatePct: 0.9
       }
     ]
   },
   {
-    id: 'sunspire_pier', name: 'Sunspire Pier', levelReq: 42,
+    id: 'sunspire_pier', name: 'Sunspire Pier', levelReq: 48,
     skyTop: '#596b94', skyHorizon: '#e09a63', waterTop: '#246685', waterDeep: '#102c42',
     spots: [
       {
-        id: 'deep_breakwater', name: 'Deep Breakwater', levelReq: 42,
-        minMs: 5400, maxMs: 8400, fishChancePct: 88, specialChancePct: 12, baseXp: 98,
+        id: 'deep_breakwater', name: 'Deep Breakwater', levelReq: 48,
+        minMs: 6000, maxMs: 9200, fishChancePct: 91, specialChancePct: 9, baseXp: 96,
         catches: [
-          { itemId: 'raw_snapper', weight: 52, xp: 88 },
-          { itemId: 'raw_barracuda', weight: 48, xp: 132 }
+          { itemId: 'raw_snapper', weight: 45, xp: 80 },
+          { itemId: 'raw_grouper', weight: 55, xp: 118 }
         ],
-        specialItemId: 'sunken_astrolabe', specialRatePct: 3.2
+        specialItemId: 'sunken_astrolabe', specialRatePct: 1.2
       }
     ]
   },
   {
-    id: 'monsoon_straits', name: 'Monsoon Straits', levelReq: 60,
+    id: 'monsoon_straits', name: 'Monsoon Straits', levelReq: 68,
     skyTop: '#2d4066', skyHorizon: '#8ca0bd', waterTop: '#1b5073', waterDeep: '#0a2033',
     spots: [
       {
-        id: 'outer_current', name: 'Outer Trade Current', levelReq: 60,
-        minMs: 6000, maxMs: 9200, fishChancePct: 85, specialChancePct: 15, baseXp: 152,
+        id: 'outer_current', name: 'Outer Trade Current', levelReq: 68,
+        minMs: 6800, maxMs: 10200, fishChancePct: 90, specialChancePct: 10, baseXp: 158,
         catches: [
-          { itemId: 'raw_barracuda', weight: 100, xp: 158 }
+          { itemId: 'raw_barracuda', weight: 65, xp: 152 },
+          { itemId: 'raw_swordfish', weight: 35, xp: 245 }
         ],
-        specialItemId: 'sunken_astrolabe', specialRatePct: 5.5
+        specialItemId: 'sunken_astrolabe', specialRatePct: 1.8
       }
     ]
   }
@@ -285,63 +305,85 @@ export const ARTISAN_RECIPES: ArtisanRecipeDef[] = [
   { id: 'smelt_bronze', skill: 'smithing', category: 'Smelting', subGroup: 'Ingots', name: 'Bronze Ingot', levelReq: 1, intervalMs: 1800, xp: 16, masteryTokens: 2, inputs: [{ itemId: 'copper_ore', qty: 1 }, { itemId: 'tin_ore', qty: 1 }], outputItemId: 'bronze_bar', outputQty: 1 },
   { id: 'smelt_iron', skill: 'smithing', category: 'Smelting', subGroup: 'Ingots', name: 'Iron Ingot', levelReq: 10, intervalMs: 2000, xp: 28, masteryTokens: 3, inputs: [{ itemId: 'iron_ore', qty: 1 }], outputItemId: 'iron_bar', outputQty: 1 },
   { id: 'smelt_steel', skill: 'smithing', category: 'Smelting', subGroup: 'Ingots', name: 'Steel Ingot', levelReq: 20, intervalMs: 2200, xp: 48, masteryTokens: 4, inputs: [{ itemId: 'iron_ore', qty: 1 }, { itemId: 'coal_ore', qty: 2 }], outputItemId: 'steel_bar', outputQty: 1 },
-  { id: 'smelt_silver', skill: 'smithing', category: 'Smelting', subGroup: 'Ingots', name: 'Silver Ingot', levelReq: 25, intervalMs: 2100, xp: 52, masteryTokens: 4, inputs: [{ itemId: 'silver_ore', qty: 1 }], outputItemId: 'silver_bar', outputQty: 1 },
-  { id: 'smelt_damascus', skill: 'smithing', category: 'Smelting', subGroup: 'Ingots', name: 'Damascus Ingot', levelReq: 42, intervalMs: 2500, xp: 98, masteryTokens: 6, inputs: [{ itemId: 'damascus_ore', qty: 1 }, { itemId: 'coal_ore', qty: 2 }], outputItemId: 'damascus_bar', outputQty: 1, cartographyGate: { chartId: 'meridian_compass', majorRequired: 1, label: 'Unlock Meridian Major Node 1 in Cartography' } },
-  { id: 'smelt_cobalt', skill: 'smithing', category: 'Smelting', subGroup: 'Ingots', name: 'Cobalt Ingot', levelReq: 62, intervalMs: 2800, xp: 168, masteryTokens: 8, inputs: [{ itemId: 'cobalt_ore', qty: 1 }, { itemId: 'charcoal', qty: 3 }], outputItemId: 'cobalt_bar', outputQty: 1, cartographyGate: { chartId: 'trade_winds', majorRequired: 1, label: 'Unlock Trade Winds Major Node 1 in Cartography' } },
+  { id: 'smelt_silver', skill: 'smithing', category: 'Smelting', subGroup: 'Ingots', name: 'Silver Ingot', levelReq: 25, intervalMs: 2200, xp: 48, masteryTokens: 4, inputs: [{ itemId: 'silver_ore', qty: 1 }], outputItemId: 'silver_bar', outputQty: 1 },
+  { id: 'smelt_gold', skill: 'smithing', category: 'Smelting', subGroup: 'Ingots', name: 'Sun-Gold Ingot', levelReq: 38, intervalMs: 2400, xp: 76, masteryTokens: 5, inputs: [{ itemId: 'gold_ore', qty: 1 }, { itemId: 'coal_ore', qty: 1 }], outputItemId: 'gold_bar', outputQty: 1 },
+  { id: 'smelt_damascus', skill: 'smithing', category: 'Smelting', subGroup: 'Ingots', name: 'Damascus Ingot', levelReq: 45, intervalMs: 2600, xp: 98, masteryTokens: 6, inputs: [{ itemId: 'damascus_ore', qty: 1 }, { itemId: 'coal_ore', qty: 2 }], outputItemId: 'damascus_bar', outputQty: 1, cartographyGate: { chartId: 'meridian_compass', majorRequired: 1, label: 'Unlock Meridian Major Node 1 in Cartography' } },
+  { id: 'smelt_cobalt', skill: 'smithing', category: 'Smelting', subGroup: 'Ingots', name: 'Cobalt Ingot', levelReq: 64, intervalMs: 2900, xp: 168, masteryTokens: 8, inputs: [{ itemId: 'cobalt_ore', qty: 1 }, { itemId: 'charcoal', qty: 3 }], outputItemId: 'cobalt_bar', outputQty: 1, cartographyGate: { chartId: 'trade_winds', majorRequired: 1, label: 'Unlock Trade Winds Major Node 1 in Cartography' } },
+  { id: 'smelt_orichalcum', skill: 'smithing', category: 'Smelting', subGroup: 'Ingots', name: 'Sun-Steel Ingot', levelReq: 82, intervalMs: 3400, xp: 295, masteryTokens: 12, inputs: [{ itemId: 'orichalcum_ore', qty: 1 }, { itemId: 'obsidian_ore', qty: 1 }, { itemId: 'charcoal', qty: 4 }], outputItemId: 'orichalcum_bar', outputQty: 1, cartographyGate: { chartId: 'trade_winds', majorRequired: 1, label: 'Unlock Trade Winds Major Node 1 in Cartography' } },
 
-  { id: 'forge_bronze_scimitar', skill: 'smithing', category: 'Bronze Gear', subGroup: 'Melee Weapons', name: 'Bronze Scimitar', levelReq: 2, intervalMs: 2100, xp: 30, masteryTokens: 3, inputs: [{ itemId: 'bronze_bar', qty: 2 }], outputItemId: 'bronze_scimitar', outputQty: 1 },
-  { id: 'forge_bronze_shield', skill: 'smithing', category: 'Bronze Gear', subGroup: 'Armour', name: 'Bronze Buckler', levelReq: 4, intervalMs: 2200, xp: 34, masteryTokens: 3, inputs: [{ itemId: 'bronze_bar', qty: 2 }], outputItemId: 'bronze_shield', outputQty: 1 },
+  { id: 'forge_bronze_scimitar', skill: 'smithing', category: 'Bronze Gear', subGroup: 'Melee Weapons', name: 'Bronze Scimitar', levelReq: 2, intervalMs: 2100, xp: 28, masteryTokens: 3, inputs: [{ itemId: 'bronze_bar', qty: 2 }], outputItemId: 'bronze_scimitar', outputQty: 1 },
+  { id: 'forge_bronze_shield', skill: 'smithing', category: 'Bronze Gear', subGroup: 'Armour', name: 'Bronze Buckler', levelReq: 4, intervalMs: 2200, xp: 32, masteryTokens: 3, inputs: [{ itemId: 'bronze_bar', qty: 2 }], outputItemId: 'bronze_shield', outputQty: 1 },
 
-  { id: 'forge_iron_helm', skill: 'smithing', category: 'Iron Gear', subGroup: 'Armour', name: 'Iron Visor Helm', levelReq: 12, intervalMs: 2200, xp: 54, masteryTokens: 4, inputs: [{ itemId: 'iron_bar', qty: 2 }], outputItemId: 'iron_helm', outputQty: 1 },
-  { id: 'forge_iron_scimitar', skill: 'smithing', category: 'Iron Gear', subGroup: 'Melee Weapons', name: 'Iron Scimitar', levelReq: 14, intervalMs: 2300, xp: 62, masteryTokens: 4, inputs: [{ itemId: 'iron_bar', qty: 2 }], outputItemId: 'iron_scimitar', outputQty: 1 },
+  { id: 'forge_iron_helm', skill: 'smithing', category: 'Iron Gear', subGroup: 'Armour', name: 'Iron Visor Helm', levelReq: 12, intervalMs: 2200, xp: 52, masteryTokens: 4, inputs: [{ itemId: 'iron_bar', qty: 2 }], outputItemId: 'iron_helm', outputQty: 1 },
+  { id: 'forge_iron_scimitar', skill: 'smithing', category: 'Iron Gear', subGroup: 'Melee Weapons', name: 'Iron Scimitar', levelReq: 14, intervalMs: 2300, xp: 58, masteryTokens: 4, inputs: [{ itemId: 'iron_bar', qty: 2 }], outputItemId: 'iron_scimitar', outputQty: 1 },
 
-  { id: 'forge_steel_shamshir', skill: 'smithing', category: 'Steel Gear', subGroup: 'Melee Weapons', name: 'Steel Shamshir', levelReq: 24, intervalMs: 2400, xp: 98, masteryTokens: 5, inputs: [{ itemId: 'steel_bar', qty: 2 }], outputItemId: 'steel_shamshir', outputQty: 1 },
-  { id: 'forge_steel_cuirass', skill: 'smithing', category: 'Steel Gear', subGroup: 'Armour', name: 'Steel Lamellar Coat', levelReq: 28, intervalMs: 2600, xp: 128, masteryTokens: 6, inputs: [{ itemId: 'steel_bar', qty: 3 }], outputItemId: 'steel_cuirass', outputQty: 1 },
+  { id: 'forge_steel_shamshir', skill: 'smithing', category: 'Steel Gear', subGroup: 'Melee Weapons', name: 'Steel Shamshir', levelReq: 24, intervalMs: 2400, xp: 94, masteryTokens: 5, inputs: [{ itemId: 'steel_bar', qty: 2 }], outputItemId: 'steel_shamshir', outputQty: 1 },
+  { id: 'forge_steel_cuirass', skill: 'smithing', category: 'Steel Gear', subGroup: 'Armour', name: 'Steel Lamellar Coat', levelReq: 28, intervalMs: 2600, xp: 122, masteryTokens: 6, inputs: [{ itemId: 'steel_bar', qty: 3 }], outputItemId: 'steel_cuirass', outputQty: 1 },
 
-  { id: 'forge_damascus_blade', skill: 'smithing', category: 'Damascus Gear', subGroup: 'Melee Weapons', name: 'Damascus Kilij', levelReq: 45, intervalMs: 2600, xp: 195, masteryTokens: 8, inputs: [{ itemId: 'damascus_bar', qty: 2 }], outputItemId: 'damascus_blade', outputQty: 1, cartographyGate: { chartId: 'meridian_compass', majorRequired: 1, label: 'Unlock Meridian Major Node 1 in Cartography' } },
-  { id: 'forge_damascus_shield', skill: 'smithing', category: 'Damascus Gear', subGroup: 'Armour', name: 'Damascus Kalkan', levelReq: 48, intervalMs: 2700, xp: 215, masteryTokens: 8, inputs: [{ itemId: 'damascus_bar', qty: 2 }, { itemId: 'turquoise_gem', qty: 1 }], outputItemId: 'damascus_shield', outputQty: 1, cartographyGate: { chartId: 'meridian_compass', majorRequired: 1, label: 'Unlock Meridian Major Node 1 in Cartography' } },
+  { id: 'forge_damascus_helm', skill: 'smithing', category: 'Damascus Gear', subGroup: 'Armour', name: 'Damascus Turban-Helm', levelReq: 44, intervalMs: 2600, xp: 180, masteryTokens: 7, inputs: [{ itemId: 'damascus_bar', qty: 2 }], outputItemId: 'damascus_helm', outputQty: 1, cartographyGate: { chartId: 'meridian_compass', majorRequired: 1, label: 'Unlock Meridian Major Node 1 in Cartography' } },
+  { id: 'forge_damascus_blade', skill: 'smithing', category: 'Damascus Gear', subGroup: 'Melee Weapons', name: 'Damascus Kilij', levelReq: 46, intervalMs: 2700, xp: 198, masteryTokens: 8, inputs: [{ itemId: 'damascus_bar', qty: 2 }], outputItemId: 'damascus_blade', outputQty: 1, cartographyGate: { chartId: 'meridian_compass', majorRequired: 1, label: 'Unlock Meridian Major Node 1 in Cartography' } },
+  { id: 'forge_damascus_cuirass', skill: 'smithing', category: 'Damascus Gear', subGroup: 'Armour', name: 'Damascus Mirror-Plate', levelReq: 48, intervalMs: 2800, xp: 235, masteryTokens: 8, inputs: [{ itemId: 'damascus_bar', qty: 3 }], outputItemId: 'damascus_cuirass', outputQty: 1, cartographyGate: { chartId: 'meridian_compass', majorRequired: 1, label: 'Unlock Meridian Major Node 1 in Cartography' } },
+  { id: 'forge_damascus_shield', skill: 'smithing', category: 'Damascus Gear', subGroup: 'Armour', name: 'Damascus Kalkan', levelReq: 50, intervalMs: 2800, xp: 225, masteryTokens: 8, inputs: [{ itemId: 'damascus_bar', qty: 2 }, { itemId: 'turquoise_gem', qty: 1 }], outputItemId: 'damascus_shield', outputQty: 1, cartographyGate: { chartId: 'meridian_compass', majorRequired: 1, label: 'Unlock Meridian Major Node 1 in Cartography' } },
 
-  { id: 'forge_cobalt_halberd', skill: 'smithing', category: 'Cobalt Gear', subGroup: 'Melee Weapons', name: 'Cobalt Spear-Blade', levelReq: 65, intervalMs: 2900, xp: 340, masteryTokens: 10, inputs: [{ itemId: 'cobalt_bar', qty: 3 }], outputItemId: 'cobalt_halberd', outputQty: 1, cartographyGate: { chartId: 'trade_winds', majorRequired: 1, label: 'Unlock Trade Winds Major Node 1 in Cartography' } },
+  { id: 'forge_cobalt_helm', skill: 'smithing', category: 'Cobalt Gear', subGroup: 'Armour', name: 'Cobalt Aegis Helm', levelReq: 64, intervalMs: 2900, xp: 310, masteryTokens: 9, inputs: [{ itemId: 'cobalt_bar', qty: 2 }], outputItemId: 'cobalt_helm', outputQty: 1, cartographyGate: { chartId: 'trade_winds', majorRequired: 1, label: 'Unlock Trade Winds Major Node 1 in Cartography' } },
+  { id: 'forge_cobalt_greaves', skill: 'smithing', category: 'Cobalt Gear', subGroup: 'Armour', name: 'Cobalt Plate Greaves', levelReq: 66, intervalMs: 3000, xp: 330, masteryTokens: 9, inputs: [{ itemId: 'cobalt_bar', qty: 2 }], outputItemId: 'cobalt_greaves', outputQty: 1, cartographyGate: { chartId: 'trade_winds', majorRequired: 1, label: 'Unlock Trade Winds Major Node 1 in Cartography' } },
+  { id: 'forge_cobalt_halberd', skill: 'smithing', category: 'Cobalt Gear', subGroup: 'Melee Weapons', name: 'Cobalt Spear-Blade', levelReq: 68, intervalMs: 3000, xp: 350, masteryTokens: 10, inputs: [{ itemId: 'cobalt_bar', qty: 3 }], outputItemId: 'cobalt_halberd', outputQty: 1, cartographyGate: { chartId: 'trade_winds', majorRequired: 1, label: 'Unlock Trade Winds Major Node 1 in Cartography' } },
+  { id: 'forge_cobalt_shield', skill: 'smithing', category: 'Cobalt Gear', subGroup: 'Armour', name: 'Cobalt Bastion Shield', levelReq: 70, intervalMs: 3100, xp: 365, masteryTokens: 10, inputs: [{ itemId: 'cobalt_bar', qty: 3 }], outputItemId: 'cobalt_shield', outputQty: 1, cartographyGate: { chartId: 'trade_winds', majorRequired: 1, label: 'Unlock Trade Winds Major Node 1 in Cartography' } },
+  { id: 'forge_cobalt_cuirass', skill: 'smithing', category: 'Cobalt Gear', subGroup: 'Armour', name: 'Cobalt Vanguard Plate', levelReq: 72, intervalMs: 3200, xp: 410, masteryTokens: 11, inputs: [{ itemId: 'cobalt_bar', qty: 4 }], outputItemId: 'cobalt_cuirass', outputQty: 1, cartographyGate: { chartId: 'trade_winds', majorRequired: 1, label: 'Unlock Trade Winds Major Node 1 in Cartography' } },
+
+  { id: 'forge_sunsteel_sword', skill: 'smithing', category: 'Sun-Steel Gear', subGroup: 'Melee Weapons', name: 'Sun-Steel Sovereign Blade', levelReq: 84, intervalMs: 3500, xp: 620, masteryTokens: 14, inputs: [{ itemId: 'orichalcum_bar', qty: 3 }, { itemId: 'ruby_gem', qty: 1 }], outputItemId: 'sunsteel_greatsword', outputQty: 1, cartographyGate: { chartId: 'trade_winds', majorRequired: 1, label: 'Unlock Trade Winds Major Node 1 in Cartography' } },
+  { id: 'forge_sunsteel_cuirass', skill: 'smithing', category: 'Sun-Steel Gear', subGroup: 'Armour', name: 'Sun-Steel Sanctum Plate', levelReq: 88, intervalMs: 3800, xp: 740, masteryTokens: 16, inputs: [{ itemId: 'orichalcum_bar', qty: 4 }, { itemId: 'lapis_gem', qty: 1 }], outputItemId: 'sunsteel_cuirass', outputQty: 1, cartographyGate: { chartId: 'trade_winds', majorRequired: 1, label: 'Unlock Trade Winds Major Node 1 in Cartography' } },
 
   // --- FLETCHING ---
-  { id: 'fletch_olive_bow', skill: 'fletching', category: 'Bows', name: 'Olive Recurve Bow', levelReq: 1, intervalMs: 2000, xp: 24, masteryTokens: 3, inputs: [{ itemId: 'olive_log', qty: 2 }, { itemId: 'linen_twine', qty: 1 }], outputItemId: 'olive_bow', outputQty: 1 },
-  { id: 'fletch_cedar_bow', skill: 'fletching', category: 'Bows', name: 'Cedar Composite Bow', levelReq: 20, intervalMs: 2100, xp: 56, masteryTokens: 5, inputs: [{ itemId: 'cedar_log', qty: 2 }, { itemId: 'linen_twine', qty: 1 }], outputItemId: 'cedar_bow', outputQty: 1 },
-  { id: 'fletch_ironwood_bow', skill: 'fletching', category: 'Bows', name: 'Ironwood Warbow', levelReq: 45, intervalMs: 2400, xp: 145, masteryTokens: 8, inputs: [{ itemId: 'ironwood_log', qty: 2 }, { itemId: 'linen_twine', qty: 2 }], outputItemId: 'ironwood_bow', outputQty: 1 },
-  { id: 'fletch_bronze_arrows', skill: 'fletching', category: 'Arrows', name: 'Bronze Arrows (x15)', levelReq: 1, intervalMs: 1700, xp: 18, masteryTokens: 2, inputs: [{ itemId: 'bronze_bar', qty: 1 }, { itemId: 'palm_log', qty: 1 }], outputItemId: 'bronze_arrows', outputQty: 15 },
-  { id: 'fletch_steel_arrows', skill: 'fletching', category: 'Arrows', name: 'Steel Arrows (x15)', levelReq: 22, intervalMs: 1900, xp: 48, masteryTokens: 4, inputs: [{ itemId: 'steel_bar', qty: 1 }, { itemId: 'cedar_log', qty: 1 }], outputItemId: 'steel_arrows', outputQty: 15 },
+  { id: 'fletch_olive_bow', skill: 'fletching', category: 'Bows', name: 'Olive Recurve Bow', levelReq: 1, intervalMs: 2100, xp: 22, masteryTokens: 3, inputs: [{ itemId: 'olive_log', qty: 2 }, { itemId: 'linen_twine', qty: 1 }], outputItemId: 'olive_bow', outputQty: 1 },
+  { id: 'fletch_cedar_bow', skill: 'fletching', category: 'Bows', name: 'Cedar Composite Bow', levelReq: 22, intervalMs: 2300, xp: 52, masteryTokens: 5, inputs: [{ itemId: 'cedar_log', qty: 2 }, { itemId: 'linen_twine', qty: 1 }], outputItemId: 'cedar_bow', outputQty: 1 },
+  { id: 'fletch_ironwood_bow', skill: 'fletching', category: 'Bows', name: 'Ironwood Warbow', levelReq: 48, intervalMs: 2600, xp: 140, masteryTokens: 8, inputs: [{ itemId: 'ironwood_log', qty: 2 }, { itemId: 'linen_twine', qty: 2 }], outputItemId: 'ironwood_bow', outputQty: 1 },
+  { id: 'fletch_ebony_bow', skill: 'fletching', category: 'Bows', name: 'Ebony Horizon Warbow', levelReq: 76, intervalMs: 3000, xp: 340, masteryTokens: 12, inputs: [{ itemId: 'ebony_log', qty: 2 }, { itemId: 'cobalt_bar', qty: 1 }, { itemId: 'linen_twine', qty: 2 }], outputItemId: 'ebony_longbow', outputQty: 1 },
+  { id: 'fletch_bronze_arrows', skill: 'fletching', category: 'Arrows', name: 'Bronze Arrows (x15)', levelReq: 1, intervalMs: 1800, xp: 16, masteryTokens: 2, inputs: [{ itemId: 'bronze_bar', qty: 1 }, { itemId: 'palm_log', qty: 1 }], outputItemId: 'bronze_arrows', outputQty: 15 },
+  { id: 'fletch_steel_arrows', skill: 'fletching', category: 'Arrows', name: 'Steel Arrows (x15)', levelReq: 24, intervalMs: 2000, xp: 44, masteryTokens: 4, inputs: [{ itemId: 'steel_bar', qty: 1 }, { itemId: 'cedar_log', qty: 1 }], outputItemId: 'steel_arrows', outputQty: 15 },
+  { id: 'fletch_damascus_arrows', skill: 'fletching', category: 'Arrows', name: 'Damascus Arrows (x15)', levelReq: 48, intervalMs: 2200, xp: 96, masteryTokens: 6, inputs: [{ itemId: 'damascus_bar', qty: 1 }, { itemId: 'ironwood_log', qty: 1 }], outputItemId: 'damascus_arrows', outputQty: 15 },
+  { id: 'fletch_sunsteel_arrows', skill: 'fletching', category: 'Arrows', name: 'Sun-Steel Arrows (x15)', levelReq: 78, intervalMs: 2600, xp: 240, masteryTokens: 10, inputs: [{ itemId: 'orichalcum_bar', qty: 1 }, { itemId: 'ebony_log', qty: 1 }], outputItemId: 'sunsteel_arrows', outputQty: 15 },
 
   // --- COOKING ---
-  { id: 'cook_sardine', skill: 'cooking', category: 'Hearth Fish', name: 'Spiced Sardines', levelReq: 1, intervalMs: 1900, xp: 20, masteryTokens: 2, inputs: [{ itemId: 'raw_sardine', qty: 1 }], outputItemId: 'roasted_sardine', outputQty: 1 },
-  { id: 'cook_mullet', skill: 'cooking', category: 'Hearth Fish', name: 'Cedar-Grilled Mullet', levelReq: 12, intervalMs: 2100, xp: 36, masteryTokens: 3, inputs: [{ itemId: 'raw_mullet', qty: 1 }], outputItemId: 'grilled_mullet', outputQty: 1 },
-  { id: 'cook_bream', skill: 'cooking', category: 'Tagines', name: 'Saffron Bream Tagine', levelReq: 25, intervalMs: 2400, xp: 68, masteryTokens: 5, inputs: [{ itemId: 'raw_bream', qty: 1 }, { itemId: 'saffron_thread', qty: 1 }], outputItemId: 'saffron_bream', outputQty: 1 },
-  { id: 'cook_snapper', skill: 'cooking', category: 'Tagines', name: 'Sunspire Snapper Feast', levelReq: 38, intervalMs: 2700, xp: 112, masteryTokens: 6, inputs: [{ itemId: 'raw_snapper', qty: 1 }], outputItemId: 'harbor_snapper', outputQty: 1 },
-  { id: 'cook_bread', skill: 'cooking', category: 'Caravan Rations', name: 'Caravan Date Bread', levelReq: 15, intervalMs: 2100, xp: 44, masteryTokens: 4, inputs: [{ itemId: 'wild_mint', qty: 1 }, { itemId: 'ochre_clay', qty: 1 }], outputItemId: 'caravan_ration', outputQty: 2 },
+  { id: 'cook_sardine', skill: 'cooking', category: 'Hearth Fish', name: 'Spiced Sardines', levelReq: 1, intervalMs: 2000, xp: 18, masteryTokens: 2, inputs: [{ itemId: 'raw_sardine', qty: 1 }], outputItemId: 'roasted_sardine', outputQty: 1 },
+  { id: 'cook_mullet', skill: 'cooking', category: 'Hearth Fish', name: 'Cedar-Grilled Mullet', levelReq: 12, intervalMs: 2200, xp: 34, masteryTokens: 3, inputs: [{ itemId: 'raw_mullet', qty: 1 }], outputItemId: 'grilled_mullet', outputQty: 1 },
+  { id: 'cook_bream', skill: 'cooking', category: 'Tagines', name: 'Saffron Bream Tagine', levelReq: 26, intervalMs: 2500, xp: 64, masteryTokens: 5, inputs: [{ itemId: 'raw_bream', qty: 1 }, { itemId: 'saffron_thread', qty: 1 }], outputItemId: 'saffron_bream', outputQty: 1 },
+  { id: 'cook_snapper', skill: 'cooking', category: 'Tagines', name: 'Sunspire Snapper Feast', levelReq: 40, intervalMs: 2800, xp: 108, masteryTokens: 6, inputs: [{ itemId: 'raw_snapper', qty: 1 }], outputItemId: 'harbor_snapper', outputQty: 1 },
+  { id: 'cook_grouper', skill: 'cooking', category: 'Royal Feasts', name: 'Herb-Crusted Grouper', levelReq: 54, intervalMs: 3100, xp: 168, masteryTokens: 8, inputs: [{ itemId: 'raw_grouper', qty: 1 }, { itemId: 'wild_mint', qty: 1 }], outputItemId: 'grouper_roast', outputQty: 1 },
+  { id: 'cook_barracuda', skill: 'cooking', category: 'Royal Feasts', name: 'Spiced Barracuda Platter', levelReq: 68, intervalMs: 3400, xp: 248, masteryTokens: 10, inputs: [{ itemId: 'raw_barracuda', qty: 1 }, { itemId: 'saffron_thread', qty: 1 }], outputItemId: 'barracuda_platter', outputQty: 1 },
+  { id: 'cook_banquet', skill: 'cooking', category: 'Royal Feasts', name: 'Royal Swordfish Banquet', levelReq: 82, intervalMs: 3800, xp: 390, masteryTokens: 14, inputs: [{ itemId: 'raw_swordfish', qty: 1 }, { itemId: 'desert_truffle', qty: 1 }], outputItemId: 'royal_banquet', outputQty: 1 },
+  { id: 'cook_bread', skill: 'cooking', category: 'Caravan Rations', name: 'Caravan Date Bread', levelReq: 16, intervalMs: 2200, xp: 42, masteryTokens: 4, inputs: [{ itemId: 'wild_mint', qty: 1 }, { itemId: 'ochre_clay', qty: 1 }], outputItemId: 'caravan_ration', outputQty: 2 },
 
   // --- CRAFTING ---
-  { id: 'craft_twine', skill: 'crafting', category: 'Materials', name: 'Woven Bowstring', levelReq: 1, intervalMs: 1500, xp: 14, masteryTokens: 2, inputs: [{ itemId: 'palm_log', qty: 1 }], outputItemId: 'linen_twine', outputQty: 2 },
-  { id: 'craft_bait', skill: 'crafting', category: 'Expedition Gear', name: 'Aromatic Reef Bait', levelReq: 5, intervalMs: 1700, xp: 20, masteryTokens: 2, inputs: [{ itemId: 'wild_mint', qty: 1 }, { itemId: 'raw_sardine', qty: 1 }], outputItemId: 'spice_bait', outputQty: 4 },
-  { id: 'craft_satchel', skill: 'crafting', category: 'Expedition Gear', name: 'Woven Harvest Satchel', levelReq: 10, intervalMs: 2200, xp: 42, masteryTokens: 4, inputs: [{ itemId: 'linen_twine', qty: 2 }, { itemId: 'olive_log', qty: 1 }], outputItemId: 'expedition_satchel', outputQty: 1 },
-  { id: 'craft_cloak', skill: 'crafting', category: 'Garments', name: 'Sunspire Cloak', levelReq: 12, intervalMs: 2300, xp: 52, masteryTokens: 4, inputs: [{ itemId: 'linen_twine', qty: 3 }, { itemId: 'saffron_thread', qty: 1 }], outputItemId: 'caravan_cloak', outputQty: 1 },
-  { id: 'craft_gloves', skill: 'crafting', category: 'Garments', name: 'Forge Gauntlets', levelReq: 16, intervalMs: 2300, xp: 62, masteryTokens: 5, inputs: [{ itemId: 'iron_bar', qty: 1 }, { itemId: 'linen_twine', qty: 2 }], outputItemId: 'artisan_gloves', outputQty: 1 },
-  { id: 'craft_greaves', skill: 'crafting', category: 'Garments', name: 'Reinforced Greaves', levelReq: 18, intervalMs: 2400, xp: 68, masteryTokens: 5, inputs: [{ itemId: 'iron_bar', qty: 2 }, { itemId: 'linen_twine', qty: 2 }], outputItemId: 'leather_greaves', outputQty: 1 },
-  { id: 'craft_boots', skill: 'crafting', category: 'Garments', name: 'Frontier Striders', levelReq: 14, intervalMs: 2200, xp: 54, masteryTokens: 4, inputs: [{ itemId: 'linen_twine', qty: 2 }, { itemId: 'copper_ore', qty: 1 }], outputItemId: 'expedition_boots', outputQty: 1 },
-  { id: 'craft_amber_ring', skill: 'crafting', category: 'Jewellery', name: 'Sun-Amber Signet', levelReq: 25, intervalMs: 2500, xp: 94, masteryTokens: 6, inputs: [{ itemId: 'silver_bar', qty: 1 }, { itemId: 'amber_gem', qty: 1 }], outputItemId: 'amber_ring', outputQty: 1 },
-  { id: 'craft_turquoise_amulet', skill: 'crafting', category: 'Jewellery', name: 'Mariner Medallion', levelReq: 35, intervalMs: 2700, xp: 140, masteryTokens: 7, inputs: [{ itemId: 'silver_bar', qty: 1 }, { itemId: 'turquoise_gem', qty: 1 }], outputItemId: 'turquoise_amulet', outputQty: 1 },
+  { id: 'craft_twine', skill: 'crafting', category: 'Materials', name: 'Woven Bowstring', levelReq: 1, intervalMs: 1600, xp: 12, masteryTokens: 2, inputs: [{ itemId: 'palm_log', qty: 1 }], outputItemId: 'linen_twine', outputQty: 2 },
+  { id: 'craft_bait', skill: 'crafting', category: 'Expedition Gear', name: 'Aromatic Reef Bait', levelReq: 5, intervalMs: 1800, xp: 18, masteryTokens: 2, inputs: [{ itemId: 'wild_mint', qty: 1 }, { itemId: 'raw_sardine', qty: 1 }], outputItemId: 'spice_bait', outputQty: 4 },
+  { id: 'craft_satchel', skill: 'crafting', category: 'Expedition Gear', name: 'Woven Harvest Satchel', levelReq: 10, intervalMs: 2200, xp: 38, masteryTokens: 4, inputs: [{ itemId: 'linen_twine', qty: 2 }, { itemId: 'olive_log', qty: 1 }], outputItemId: 'expedition_satchel', outputQty: 1 },
+  { id: 'craft_cloak', skill: 'crafting', category: 'Garments', name: 'Sunspire Cloak', levelReq: 12, intervalMs: 2300, xp: 48, masteryTokens: 4, inputs: [{ itemId: 'linen_twine', qty: 3 }, { itemId: 'saffron_thread', qty: 1 }], outputItemId: 'caravan_cloak', outputQty: 1 },
+  { id: 'craft_gloves', skill: 'crafting', category: 'Garments', name: 'Forge Gauntlets', levelReq: 16, intervalMs: 2300, xp: 58, masteryTokens: 5, inputs: [{ itemId: 'iron_bar', qty: 1 }, { itemId: 'linen_twine', qty: 2 }], outputItemId: 'artisan_gloves', outputQty: 1 },
+  { id: 'craft_greaves', skill: 'crafting', category: 'Garments', name: 'Reinforced Greaves', levelReq: 18, intervalMs: 2400, xp: 64, masteryTokens: 5, inputs: [{ itemId: 'iron_bar', qty: 2 }, { itemId: 'linen_twine', qty: 2 }], outputItemId: 'leather_greaves', outputQty: 1 },
+  { id: 'craft_boots', skill: 'crafting', category: 'Garments', name: 'Frontier Striders', levelReq: 14, intervalMs: 2200, xp: 50, masteryTokens: 4, inputs: [{ itemId: 'linen_twine', qty: 2 }, { itemId: 'copper_ore', qty: 1 }], outputItemId: 'expedition_boots', outputQty: 1 },
+  { id: 'craft_amber_ring', skill: 'crafting', category: 'Jewellery', name: 'Sun-Amber Signet', levelReq: 25, intervalMs: 2500, xp: 88, masteryTokens: 6, inputs: [{ itemId: 'silver_bar', qty: 1 }, { itemId: 'amber_gem', qty: 1 }], outputItemId: 'amber_ring', outputQty: 1 },
+  { id: 'craft_turquoise_amulet', skill: 'crafting', category: 'Jewellery', name: 'Mariner Medallion', levelReq: 35, intervalMs: 2700, xp: 132, masteryTokens: 7, inputs: [{ itemId: 'silver_bar', qty: 1 }, { itemId: 'turquoise_gem', qty: 1 }], outputItemId: 'turquoise_amulet', outputQty: 1 },
+  { id: 'craft_emerald_ring', skill: 'crafting', category: 'Jewellery', name: 'Oasis Emerald Ring', levelReq: 48, intervalMs: 2900, xp: 215, masteryTokens: 9, inputs: [{ itemId: 'gold_bar', qty: 1 }, { itemId: 'emerald_gem', qty: 1 }], outputItemId: 'emerald_ring', outputQty: 1 },
+  { id: 'craft_ruby_amulet', skill: 'crafting', category: 'Jewellery', name: 'Crucible Ruby Medallion', levelReq: 62, intervalMs: 3200, xp: 340, masteryTokens: 11, inputs: [{ itemId: 'gold_bar', qty: 2 }, { itemId: 'ruby_gem', qty: 1 }], outputItemId: 'ruby_amulet', outputQty: 1 },
 
   // --- HERBALISM ---
-  { id: 'brew_mint', skill: 'herbalism', category: 'Skilling Tonics', name: 'Mint Focus Tonic', levelReq: 1, intervalMs: 2000, xp: 24, masteryTokens: 3, inputs: [{ itemId: 'wild_mint', qty: 2 }], outputItemId: 'mint_infusion', outputQty: 2 },
-  { id: 'brew_saffron', skill: 'herbalism', category: 'Skilling Tonics', name: 'Saffron Swiftness Brew', levelReq: 18, intervalMs: 2300, xp: 56, masteryTokens: 5, inputs: [{ itemId: 'saffron_thread', qty: 2 }, { itemId: 'amber_nectar', qty: 1 }], outputItemId: 'saffron_elixir', outputQty: 2 },
-  { id: 'brew_myrrh', skill: 'herbalism', category: 'Combat Tonics', name: 'Ironbark Vigor Tonic', levelReq: 32, intervalMs: 2500, xp: 92, masteryTokens: 6, inputs: [{ itemId: 'myrrh_resin', qty: 2 }, { itemId: 'desert_truffle', qty: 1 }], outputItemId: 'myrrh_draught', outputQty: 2 }
+  { id: 'brew_mint', skill: 'herbalism', category: 'Skilling Tonics', name: 'Mint Focus Tonic', levelReq: 1, intervalMs: 2100, xp: 22, masteryTokens: 3, inputs: [{ itemId: 'wild_mint', qty: 2 }], outputItemId: 'mint_infusion', outputQty: 2 },
+  { id: 'brew_saffron', skill: 'herbalism', category: 'Skilling Tonics', name: 'Saffron Swiftness Brew', levelReq: 20, intervalMs: 2400, xp: 52, masteryTokens: 5, inputs: [{ itemId: 'saffron_thread', qty: 2 }, { itemId: 'amber_nectar', qty: 1 }], outputItemId: 'saffron_elixir', outputQty: 2 },
+  { id: 'brew_myrrh', skill: 'herbalism', category: 'Combat Tonics', name: 'Ironbark Vigor Tonic', levelReq: 34, intervalMs: 2600, xp: 88, masteryTokens: 6, inputs: [{ itemId: 'myrrh_resin', qty: 2 }, { itemId: 'desert_truffle', qty: 1 }], outputItemId: 'myrrh_draught', outputQty: 2 },
+  { id: 'brew_zenith', skill: 'herbalism', category: 'Skilling Tonics', name: 'Zenith Clarity Elixir', levelReq: 58, intervalMs: 3000, xp: 185, masteryTokens: 9, inputs: [{ itemId: 'amber_nectar', qty: 2 }, { itemId: 'emerald_gem', qty: 1 }], outputItemId: 'zenith_elixir', outputQty: 3 },
+  { id: 'brew_solar', skill: 'herbalism', category: 'Combat Tonics', name: 'Sun-Gold Champion Draught', levelReq: 74, intervalMs: 3400, xp: 310, masteryTokens: 12, inputs: [{ itemId: 'desert_truffle', qty: 2 }, { itemId: 'ruby_gem', qty: 1 }], outputItemId: 'solar_vigor', outputQty: 3 }
 ];
 
 // === FIREMAKING LOGS ===
 export const FIREMAKING_LOGS: FiremakingLogDef[] = [
-  { id: 'burn_palm', logItemId: 'palm_log', name: 'Palm Timber', levelReq: 1, burnMs: 2400, xp: 22, charcoalQty: 1, globalXpBonusPct: 1, flameColor: '#f59f36' },
-  { id: 'burn_olive', logItemId: 'olive_log', name: 'Olive Wood', levelReq: 10, burnMs: 2900, xp: 40, charcoalQty: 1, globalXpBonusPct: 1.5, flameColor: '#f0862e' },
-  { id: 'burn_cedar', logItemId: 'cedar_log', name: 'Cedar Timber', levelReq: 22, burnMs: 3500, xp: 72, charcoalQty: 2, globalXpBonusPct: 2, flameColor: '#e8682c' },
-  { id: 'burn_cypress', logItemId: 'cypress_log', name: 'Cypress Timber', levelReq: 35, burnMs: 4200, xp: 118, charcoalQty: 2, globalXpBonusPct: 2.5, flameColor: '#d94e2a' },
-  { id: 'burn_sandalwood', logItemId: 'sandalwood_log', name: 'Sandalwood', levelReq: 50, burnMs: 5000, xp: 188, charcoalQty: 3, globalXpBonusPct: 3, flameColor: '#f2b838' },
-  { id: 'burn_ironwood', logItemId: 'ironwood_log', name: 'Ironwood Timber', levelReq: 65, burnMs: 6000, xp: 295, charcoalQty: 4, globalXpBonusPct: 4, flameColor: '#48b8d6' }
+  { id: 'burn_palm', logItemId: 'palm_log', name: 'Palm Timber', levelReq: 1, burnMs: 2500, xp: 20, charcoalQty: 1, globalXpBonusPct: 1, flameColor: '#f59f36' },
+  { id: 'burn_olive', logItemId: 'olive_log', name: 'Olive Wood', levelReq: 12, burnMs: 3000, xp: 36, charcoalQty: 1, globalXpBonusPct: 1.5, flameColor: '#f0862e' },
+  { id: 'burn_cedar', logItemId: 'cedar_log', name: 'Cedar Timber', levelReq: 25, burnMs: 3600, xp: 66, charcoalQty: 2, globalXpBonusPct: 2, flameColor: '#e8682c' },
+  { id: 'burn_cypress', logItemId: 'cypress_log', name: 'Cypress Timber', levelReq: 40, burnMs: 4300, xp: 110, charcoalQty: 2, globalXpBonusPct: 2.5, flameColor: '#d94e2a' },
+  { id: 'burn_sandalwood', logItemId: 'sandalwood_log', name: 'Sandalwood', levelReq: 56, burnMs: 5200, xp: 178, charcoalQty: 3, globalXpBonusPct: 3, flameColor: '#f2b838' },
+  { id: 'burn_ironwood', logItemId: 'ironwood_log', name: 'Ironwood Timber', levelReq: 72, burnMs: 6200, xp: 280, charcoalQty: 4, globalXpBonusPct: 4, flameColor: '#48b8d6' },
+  { id: 'burn_ebony', logItemId: 'ebony_log', name: 'Ebony Heartwood', levelReq: 85, burnMs: 7200, xp: 430, charcoalQty: 6, globalXpBonusPct: 5, flameColor: '#a66bff' }
 ];
 
 // === CARTOGRAPHY CHARTS (Astrolabe & Coastal Navigation — replaces Astrology!) ===
@@ -461,122 +503,331 @@ export const EXPEDITION_REGIONS: ExpeditionRegionDef[] = [
   }
 ];
 
-// === TRADING DISTRICTS (Melvor Idle 2 4-Column Board — replaces Thieving!) ===
+// === TRADING DISTRICTS (Melvor Idle 2 4-Column Board — Balanced Scarce-GP Economy) ===
 export const TRADING_DISTRICTS: TradingDistrictDef[] = [
   {
     id: 'sunspire_bazaar', name: 'Sunspire Bazaar', levelReq: 1,
     description: 'Bustling terraced spice & artisan markets along the lower harbor.',
     targets: [
-      { id: 'tr_artisan', districtId: 'sunspire_bazaar', column: 'merchants', name: 'Guild Craftsman', levelReq: 1, intervalMs: 2800, xp: 24, baseSuccessPct: 86, maxHit: 18, perception: 12, fortune: 18, gpMin: 18, gpMax: 42, drops: [{ itemId: 'linen_twine', chancePct: 28, qty: 2 }, { itemId: 'bronze_bar', chancePct: 16, qty: 1 }] },
-      { id: 'tr_mariner', districtId: 'sunspire_bazaar', column: 'merchants', name: 'Harbor Skipper', levelReq: 10, intervalMs: 3000, xp: 42, baseSuccessPct: 78, maxHit: 32, perception: 24, fortune: 30, gpMin: 35, gpMax: 78, drops: [{ itemId: 'raw_bream', chancePct: 25, qty: 2 }, { itemId: 'pearl_shell', chancePct: 8, qty: 1 }] },
-      { id: 'tr_spice_stall', districtId: 'sunspire_bazaar', column: 'stalls', name: 'Saffron & Tea Stall', levelReq: 5, intervalMs: 4500, xp: 58, baseSuccessPct: 90, maxHit: 22, perception: 15, fortune: 26, gpMin: 40, gpMax: 85, drops: [{ itemId: 'saffron_thread', chancePct: 35, qty: 2 }, { itemId: 'caravan_ration', chancePct: 30, qty: 1 }] },
-      { id: 'tr_ore_contract', districtId: 'sunspire_bazaar', column: 'contracts', name: 'Foundry Ledger', levelReq: 18, intervalMs: 5200, xp: 88, baseSuccessPct: 74, maxHit: 46, perception: 36, fortune: 44, gpMin: 80, gpMax: 165, drops: [{ itemId: 'iron_bar', chancePct: 30, qty: 2 }, { itemId: 'steel_bar', chancePct: 18, qty: 1 }] },
-      { id: 'tr_caravan_venture', districtId: 'sunspire_bazaar', column: 'ventures', name: 'Coastal Dhow Charter', levelReq: 30, intervalMs: 6500, xp: 155, baseSuccessPct: 68, maxHit: 68, perception: 54, fortune: 68, gpMin: 180, gpMax: 340, drops: [{ itemId: 'amber_gem', chancePct: 24, qty: 1 }, { itemId: 'turquoise_gem', chancePct: 14, qty: 1 }] }
+      { id: 'tr_artisan', districtId: 'sunspire_bazaar', column: 'merchants', name: 'Guild Craftsman', levelReq: 1, intervalMs: 3100, xp: 24, baseSuccessPct: 84, maxHit: 20, perception: 12, fortune: 18, gpMin: 8, gpMax: 20, drops: [{ itemId: 'linen_twine', chancePct: 24, qty: 2 }, { itemId: 'bronze_bar', chancePct: 12, qty: 1 }] },
+      { id: 'tr_mariner', districtId: 'sunspire_bazaar', column: 'merchants', name: 'Harbor Skipper', levelReq: 10, intervalMs: 3300, xp: 42, baseSuccessPct: 76, maxHit: 36, perception: 24, fortune: 30, gpMin: 18, gpMax: 42, drops: [{ itemId: 'raw_bream', chancePct: 24, qty: 2 }, { itemId: 'pearl_shell', chancePct: 6, qty: 1 }] },
+      { id: 'tr_spice_stall', districtId: 'sunspire_bazaar', column: 'stalls', name: 'Saffron & Tea Stall', levelReq: 5, intervalMs: 4700, xp: 56, baseSuccessPct: 86, maxHit: 24, perception: 15, fortune: 26, gpMin: 20, gpMax: 48, drops: [{ itemId: 'saffron_thread', chancePct: 30, qty: 2 }, { itemId: 'caravan_ration', chancePct: 24, qty: 1 }] },
+      { id: 'tr_ore_contract', districtId: 'sunspire_bazaar', column: 'contracts', name: 'Foundry Ledger', levelReq: 18, intervalMs: 5400, xp: 88, baseSuccessPct: 72, maxHit: 52, perception: 36, fortune: 44, gpMin: 42, gpMax: 92, drops: [{ itemId: 'iron_bar', chancePct: 28, qty: 2 }, { itemId: 'steel_bar', chancePct: 14, qty: 1 }] },
+      { id: 'tr_caravan_venture', districtId: 'sunspire_bazaar', column: 'ventures', name: 'Coastal Dhow Charter', levelReq: 30, intervalMs: 6800, xp: 155, baseSuccessPct: 66, maxHit: 76, perception: 54, fortune: 68, gpMin: 95, gpMax: 195, drops: [{ itemId: 'amber_gem', chancePct: 20, qty: 1 }, { itemId: 'turquoise_gem', chancePct: 12, qty: 1 }] }
     ]
   },
   {
     id: 'citadel_exchange', name: 'Citadel Exchange', levelReq: 25,
     description: 'High-stakes guild chambers trading Damascus steel and fine jewels.',
     targets: [
-      { id: 'tr_smithmaster', districtId: 'citadel_exchange', column: 'merchants', name: 'Crucible Broker', levelReq: 25, intervalMs: 3200, xp: 92, baseSuccessPct: 74, maxHit: 54, perception: 48, fortune: 56, gpMin: 95, gpMax: 195, drops: [{ itemId: 'steel_bar', chancePct: 28, qty: 2 }, { itemId: 'damascus_ore', chancePct: 14, qty: 1 }] },
-      { id: 'tr_gem_stall', districtId: 'citadel_exchange', column: 'stalls', name: 'Lapidary Pavilion', levelReq: 32, intervalMs: 4800, xp: 132, baseSuccessPct: 78, maxHit: 60, perception: 55, fortune: 70, gpMin: 135, gpMax: 270, drops: [{ itemId: 'turquoise_gem', chancePct: 22, qty: 1 }, { itemId: 'lapis_gem', chancePct: 10, qty: 1 }] },
-      { id: 'tr_silk_contract', districtId: 'citadel_exchange', column: 'contracts', name: 'Silk-Road Manifest', levelReq: 42, intervalMs: 5600, xp: 185, baseSuccessPct: 70, maxHit: 82, perception: 70, fortune: 86, gpMin: 220, gpMax: 420, drops: [{ itemId: 'damascus_bar', chancePct: 22, qty: 1 }, { itemId: 'sunken_astrolabe', chancePct: 8, qty: 1 }] },
-      { id: 'tr_grand_venture', districtId: 'citadel_exchange', column: 'ventures', name: 'Grand Oasis Syndicate', levelReq: 55, intervalMs: 7000, xp: 280, baseSuccessPct: 64, maxHit: 110, perception: 88, fortune: 110, gpMin: 380, gpMax: 720, drops: [{ itemId: 'cobalt_ore', chancePct: 20, qty: 2 }, { itemId: 'lapis_gem', chancePct: 24, qty: 1 }] }
+      { id: 'tr_smithmaster', districtId: 'citadel_exchange', column: 'merchants', name: 'Crucible Broker', levelReq: 25, intervalMs: 3500, xp: 92, baseSuccessPct: 72, maxHit: 62, perception: 48, fortune: 56, gpMin: 52, gpMax: 115, drops: [{ itemId: 'steel_bar', chancePct: 26, qty: 2 }, { itemId: 'damascus_ore', chancePct: 12, qty: 1 }] },
+      { id: 'tr_gem_stall', districtId: 'citadel_exchange', column: 'stalls', name: 'Lapidary Pavilion', levelReq: 35, intervalMs: 5000, xp: 136, baseSuccessPct: 74, maxHit: 74, perception: 55, fortune: 70, gpMin: 78, gpMax: 165, drops: [{ itemId: 'turquoise_gem', chancePct: 20, qty: 1 }, { itemId: 'emerald_gem', chancePct: 10, qty: 1 }] },
+      { id: 'tr_silk_contract', districtId: 'citadel_exchange', column: 'contracts', name: 'Silk-Road Manifest', levelReq: 48, intervalMs: 5800, xp: 195, baseSuccessPct: 68, maxHit: 98, perception: 70, fortune: 86, gpMin: 130, gpMax: 270, drops: [{ itemId: 'damascus_bar', chancePct: 20, qty: 1 }, { itemId: 'ruby_gem', chancePct: 10, qty: 1 }] },
+      { id: 'tr_grand_venture', districtId: 'citadel_exchange', column: 'ventures', name: 'Grand Oasis Syndicate', levelReq: 62, intervalMs: 7200, xp: 310, baseSuccessPct: 62, maxHit: 135, perception: 88, fortune: 110, gpMin: 240, gpMax: 460, drops: [{ itemId: 'cobalt_ore', chancePct: 22, qty: 2 }, { itemId: 'lapis_gem', chancePct: 18, qty: 1 }] }
     ]
   }
 ];
 
-// === COMBAT AREAS & CONSTRUCT/ARMORED ENEMIES (100% Faceless / Zero Taswir) ===
+// === 7 COMBAT ZONES (21 ENEMIES + 7 UNIQUE ZONE BOSSES — 100% Faceless Constructs!) ===
 export const COMBAT_AREAS: CombatAreaDef[] = [
   {
     id: 'sandstone_pass', name: 'Sandstone Pass', recommendedLevel: 5, biome: 'Sunlit Canyon',
     enemies: [
       {
         id: 'clockwork_scarab', areaId: 'sandstone_pass', name: 'Brass Automaton Drone',
-        combatLevel: 6, maxHp: 90, attackName: 'Pincer Strike', attackMs: 2600,
-        style: 'melee', stance: 'stab', minHit: 2, maxHit: 14, accuracyRating: 1100,
-        evasionStab: 950, evasionSlash: 1050, evasionBlock: 900, resistancePct: 5,
-        xpReward: 48, gpMin: 22, gpMax: 48, archetype: 'scarab',
+        combatLevel: 5, maxHp: 115, attackName: 'Pincer Strike', attackMs: 2600,
+        style: 'melee', stance: 'stab', minHit: 4, maxHit: 18, accuracyRating: 1250,
+        evasionStab: 1100, evasionSlash: 1200, evasionBlock: 1050, resistancePct: 6,
+        xpReward: 42, gpMin: 12, gpMax: 26, archetype: 'scarab',
         colors: ['#c78b3b', '#754c19', '#ffe194'],
         drops: [
-          { itemId: 'copper_ore', chancePct: 48, minQty: 1, maxQty: 3 },
-          { itemId: 'bronze_arrows', chancePct: 30, minQty: 5, maxQty: 12 },
-          { itemId: 'amber_gem', chancePct: 8, minQty: 1, maxQty: 1 }
+          { itemId: 'copper_ore', chancePct: 45, minQty: 1, maxQty: 2 },
+          { itemId: 'bronze_arrows', chancePct: 28, minQty: 5, maxQty: 10 },
+          { itemId: 'amber_gem', chancePct: 4, minQty: 1, maxQty: 1 }
         ]
       },
       {
         id: 'sandstone_sentinel', areaId: 'sandstone_pass', name: 'Sandstone Sentinel',
-        combatLevel: 14, maxHp: 185, attackName: 'Quarry Slam', attackMs: 2800,
-        style: 'melee', stance: 'slash', minHit: 4, maxHit: 26, accuracyRating: 2150,
-        evasionStab: 1900, evasionSlash: 2200, evasionBlock: 2000, resistancePct: 10,
-        xpReward: 95, gpMin: 45, gpMax: 92, archetype: 'sentinel',
+        combatLevel: 10, maxHp: 210, attackName: 'Quarry Slam', attackMs: 2800,
+        style: 'melee', stance: 'slash', minHit: 7, maxHit: 30, accuracyRating: 2250,
+        evasionStab: 2000, evasionSlash: 2300, evasionBlock: 2100, resistancePct: 10,
+        xpReward: 84, gpMin: 24, gpMax: 52, archetype: 'sentinel',
         colors: ['#c9a66b', '#7d5f34', '#40bfb5'],
         drops: [
-          { itemId: 'iron_ore', chancePct: 45, minQty: 1, maxQty: 3 },
-          { itemId: 'roasted_sardine', chancePct: 35, minQty: 1, maxQty: 3 },
-          { itemId: 'iron_helm', chancePct: 9, minQty: 1, maxQty: 1 }
+          { itemId: 'iron_ore', chancePct: 44, minQty: 1, maxQty: 3 },
+          { itemId: 'roasted_sardine', chancePct: 32, minQty: 1, maxQty: 2 },
+          { itemId: 'iron_helm', chancePct: 6, minQty: 1, maxQty: 1 }
+        ]
+      },
+      {
+        id: 'boss_dune_warden', areaId: 'sandstone_pass', name: 'Dune-Hammer Warden', isBoss: true,
+        specialAttackName: 'Quake Slam (1.6x)', specialDamageMult: 1.6,
+        combatLevel: 15, maxHp: 390, attackName: 'Sandstone Cleave', attackMs: 2700,
+        style: 'melee', stance: 'block', minHit: 12, maxHit: 44, accuracyRating: 3200,
+        evasionStab: 2850, evasionSlash: 3100, evasionBlock: 3200, resistancePct: 14,
+        xpReward: 195, gpMin: 95, gpMax: 185, archetype: 'colossus',
+        colors: ['#d99638', '#6b4212', '#ffcf66'],
+        drops: [
+          { itemId: 'iron_bar', chancePct: 55, minQty: 2, maxQty: 4 },
+          { itemId: 'amber_gem', chancePct: 24, minQty: 1, maxQty: 2 },
+          { itemId: 'warden_maul', chancePct: 12, minQty: 1, maxQty: 1 }
         ]
       }
     ]
   },
   {
-    id: 'towering_divide', name: 'Towering Divide', recommendedLevel: 26, biome: 'Misty Oasis Gorge',
+    id: 'coral_causeway', name: 'Coral Reef Causeway', recommendedLevel: 18, biome: 'Tidal Sea-Arches',
+    enemies: [
+      {
+        id: 'tide_sentry', areaId: 'coral_causeway', name: 'Tide-Iron Skiff Sentry',
+        combatLevel: 18, maxHp: 320, attackName: 'Anchor Hook', attackMs: 2550,
+        style: 'melee', stance: 'stab', minHit: 11, maxHit: 42, accuracyRating: 3600,
+        evasionStab: 3300, evasionSlash: 3600, evasionBlock: 3400, resistancePct: 12,
+        xpReward: 145, gpMin: 48, gpMax: 95, archetype: 'scarab',
+        colors: ['#2b9eb3', '#134752', '#70f0e8'],
+        drops: [
+          { itemId: 'raw_bream', chancePct: 42, minQty: 1, maxQty: 3 },
+          { itemId: 'silver_ore', chancePct: 30, minQty: 1, maxQty: 2 },
+          { itemId: 'pearl_shell', chancePct: 10, minQty: 1, maxQty: 1 }
+        ]
+      },
+      {
+        id: 'reef_shell_golem', areaId: 'coral_causeway', name: 'Barnacle Shell-Golem',
+        combatLevel: 23, maxHp: 440, attackName: 'Coral Bash', attackMs: 2850,
+        style: 'melee', stance: 'block', minHit: 15, maxHit: 54, accuracyRating: 4500,
+        evasionStab: 4200, evasionSlash: 4650, evasionBlock: 4800, resistancePct: 16,
+        xpReward: 215, gpMin: 72, gpMax: 135, archetype: 'golem',
+        colors: ['#28998d', '#114742', '#94fff4'],
+        drops: [
+          { itemId: 'turquoise_gem', chancePct: 14, minQty: 1, maxQty: 1 },
+          { itemId: 'grilled_mullet', chancePct: 38, minQty: 1, maxQty: 3 },
+          { itemId: 'steel_bar', chancePct: 26, minQty: 1, maxQty: 2 }
+        ]
+      },
+      {
+        id: 'boss_abyssal_construct', areaId: 'coral_causeway', name: 'Abyssal Pearl Construct', isBoss: true,
+        specialAttackName: 'Riptide Crush (1.65x)', specialDamageMult: 1.65,
+        combatLevel: 28, maxHp: 720, attackName: 'Trident Surge', attackMs: 2650,
+        style: 'melee', stance: 'slash', minHit: 20, maxHit: 68, accuracyRating: 5800,
+        evasionStab: 5300, evasionSlash: 5700, evasionBlock: 5600, resistancePct: 18,
+        xpReward: 420, gpMin: 210, gpMax: 380, archetype: 'colossus',
+        colors: ['#24ccb9', '#0c4f48', '#a3fff5'],
+        drops: [
+          { itemId: 'turquoise_gem', chancePct: 35, minQty: 1, maxQty: 2 },
+          { itemId: 'sunken_astrolabe', chancePct: 18, minQty: 1, maxQty: 1 },
+          { itemId: 'abyssal_aegis', chancePct: 11, minQty: 1, maxQty: 1 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'towering_divide', name: 'Towering Divide', recommendedLevel: 32, biome: 'Misty Oasis Gorge',
     enemies: [
       {
         id: 'ironclad_raider', areaId: 'towering_divide', name: 'Iron-Visor Outrider',
-        combatLevel: 28, maxHp: 340, attackName: 'Curved Slash', attackMs: 2400,
-        style: 'melee', stance: 'slash', minHit: 8, maxHit: 52, accuracyRating: 4800,
-        evasionStab: 4400, evasionSlash: 5100, evasionBlock: 4600, resistancePct: 12,
-        xpReward: 195, gpMin: 110, gpMax: 210, archetype: 'raider',
+        combatLevel: 32, maxHp: 560, attackName: 'Curved Slash', attackMs: 2400,
+        style: 'melee', stance: 'slash', minHit: 18, maxHit: 68, accuracyRating: 6400,
+        evasionStab: 5900, evasionSlash: 6500, evasionBlock: 6100, resistancePct: 16,
+        xpReward: 295, gpMin: 110, gpMax: 210, archetype: 'raider',
         colors: ['#63707d', '#2b333b', '#d97736'],
         drops: [
-          { itemId: 'steel_bar', chancePct: 32, minQty: 1, maxQty: 2 },
-          { itemId: 'caravan_ration', chancePct: 40, minQty: 1, maxQty: 2 },
+          { itemId: 'steel_bar', chancePct: 36, minQty: 1, maxQty: 3 },
+          { itemId: 'caravan_ration', chancePct: 38, minQty: 1, maxQty: 2 },
           { itemId: 'steel_shamshir', chancePct: 6, minQty: 1, maxQty: 1 }
         ]
       },
       {
         id: 'basalt_golem', areaId: 'towering_divide', name: 'Basalt Monolith',
-        combatLevel: 40, maxHp: 520, attackName: 'Crag Crush', attackMs: 3000,
-        style: 'melee', stance: 'block', minHit: 12, maxHit: 76, accuracyRating: 7200,
-        evasionStab: 6800, evasionSlash: 7900, evasionBlock: 7400, resistancePct: 18,
-        xpReward: 340, gpMin: 185, gpMax: 340, archetype: 'golem',
+        combatLevel: 38, maxHp: 740, attackName: 'Crag Crush', attackMs: 2950,
+        style: 'melee', stance: 'block', minHit: 24, maxHit: 86, accuracyRating: 7800,
+        evasionStab: 7400, evasionSlash: 8100, evasionBlock: 8200, resistancePct: 20,
+        xpReward: 410, gpMin: 155, gpMax: 280, archetype: 'golem',
         colors: ['#474c57', '#23262e', '#38c7b9'],
         drops: [
-          { itemId: 'coal_ore', chancePct: 52, minQty: 2, maxQty: 5 },
-          { itemId: 'turquoise_gem', chancePct: 18, minQty: 1, maxQty: 1 },
-          { itemId: 'damascus_ore', chancePct: 22, minQty: 1, maxQty: 2 }
+          { itemId: 'coal_ore', chancePct: 50, minQty: 2, maxQty: 5 },
+          { itemId: 'damascus_ore', chancePct: 24, minQty: 1, maxQty: 2 },
+          { itemId: 'emerald_gem', chancePct: 12, minQty: 1, maxQty: 1 }
+        ]
+      },
+      {
+        id: 'boss_monolith_tyrant', areaId: 'towering_divide', name: 'Basalt Monolith Tyrant', isBoss: true,
+        specialAttackName: 'Crag Shatter (1.7x)', specialDamageMult: 1.7,
+        combatLevel: 44, maxHp: 1180, attackName: 'Tectonic Hammer', attackMs: 2800,
+        style: 'melee', stance: 'block', minHit: 32, maxHit: 108, accuracyRating: 9400,
+        evasionStab: 8800, evasionSlash: 9500, evasionBlock: 9800, resistancePct: 23,
+        xpReward: 780, gpMin: 420, gpMax: 740, archetype: 'colossus',
+        colors: ['#5c6678', '#222630', '#4ce8d8'],
+        drops: [
+          { itemId: 'damascus_bar', chancePct: 40, minQty: 1, maxQty: 3 },
+          { itemId: 'emerald_gem', chancePct: 28, minQty: 1, maxQty: 2 },
+          { itemId: 'monolith_gauntlets', chancePct: 10, minQty: 1, maxQty: 1 }
         ]
       }
     ]
   },
   {
-    id: 'citadel_vaults', name: 'Sun-Forged Ruins', recommendedLevel: 54, biome: 'Ancient Crucible',
+    id: 'saffron_badlands', name: 'Saffron Badlands', recommendedLevel: 48, biome: 'Wind-Carved Mesas',
     enemies: [
       {
-        id: 'obsidian_automaton', areaId: 'citadel_vaults', name: 'Crucible Automaton',
-        combatLevel: 56, maxHp: 780, attackName: 'Forge Cleave', attackMs: 2500,
-        style: 'melee', stance: 'slash', minHit: 18, maxHit: 108, accuracyRating: 10600,
-        evasionStab: 9800, evasionSlash: 11200, evasionBlock: 10400, resistancePct: 22,
-        xpReward: 580, gpMin: 340, gpMax: 620, archetype: 'automaton',
-        colors: ['#2b394a', '#16202e', '#f0a830'],
+        id: 'mirage_lancer', areaId: 'saffron_badlands', name: 'Mirage Brass-Lancer',
+        combatLevel: 48, maxHp: 880, attackName: 'Gale Thrust', attackMs: 2300,
+        style: 'melee', stance: 'stab', minHit: 28, maxHit: 98, accuracyRating: 10400,
+        evasionStab: 9800, evasionSlash: 10200, evasionBlock: 9600, resistancePct: 18,
+        xpReward: 520, gpMin: 210, gpMax: 390, archetype: 'raider',
+        colors: ['#e07b2b', '#75390e', '#ffd470'],
         drops: [
-          { itemId: 'damascus_bar', chancePct: 32, minQty: 1, maxQty: 2 },
-          { itemId: 'lapis_gem', chancePct: 16, minQty: 1, maxQty: 1 },
-          { itemId: 'cobalt_ore', chancePct: 25, minQty: 1, maxQty: 2 }
+          { itemId: 'saffron_thread', chancePct: 48, minQty: 2, maxQty: 5 },
+          { itemId: 'gold_ore', chancePct: 35, minQty: 2, maxQty: 4 },
+          { itemId: 'damascus_arrows', chancePct: 25, minQty: 8, maxQty: 16 }
         ]
       },
       {
-        id: 'sun_colossus', areaId: 'citadel_vaults', name: 'Sunspire Colossus',
-        combatLevel: 72, maxHp: 1180, attackName: 'Solar Hammer', attackMs: 2900,
-        style: 'melee', stance: 'block', minHit: 26, maxHit: 148, accuracyRating: 14800,
-        evasionStab: 13600, evasionSlash: 15200, evasionBlock: 14500, resistancePct: 28,
-        xpReward: 980, gpMin: 620, gpMax: 1150, archetype: 'colossus',
-        colors: ['#d9a234', '#704d10', '#54a6ff'],
+        id: 'sandstorm_turbine', areaId: 'saffron_badlands', name: 'Sandstorm Turbine-Core',
+        combatLevel: 54, maxHp: 1080, attackName: 'Cyclone Shear', attackMs: 2450,
+        style: 'melee', stance: 'slash', minHit: 36, maxHit: 118, accuracyRating: 11800,
+        evasionStab: 11200, evasionSlash: 11900, evasionBlock: 11000, resistancePct: 21,
+        xpReward: 680, gpMin: 280, gpMax: 490, archetype: 'scarab',
+        colors: ['#d49838', '#664111', '#ff9d3b'],
+        drops: [
+          { itemId: 'damascus_bar', chancePct: 32, minQty: 1, maxQty: 2 },
+          { itemId: 'saffron_bream', chancePct: 34, minQty: 1, maxQty: 2 },
+          { itemId: 'ruby_gem', chancePct: 12, minQty: 1, maxQty: 1 }
+        ]
+      },
+      {
+        id: 'boss_dune_juggernaut', areaId: 'saffron_badlands', name: 'Dune-Forge Juggernaut', isBoss: true,
+        specialAttackName: 'Scorching Cyclone (1.75x)', specialDamageMult: 1.75,
+        combatLevel: 60, maxHp: 1750, attackName: 'Furnace Charge', attackMs: 2600,
+        style: 'melee', stance: 'slash', minHit: 46, maxHit: 146, accuracyRating: 13800,
+        evasionStab: 12800, evasionSlash: 13600, evasionBlock: 13200, resistancePct: 25,
+        xpReward: 1280, gpMin: 720, gpMax: 1250, archetype: 'colossus',
+        colors: ['#e0642b', '#6e2408', '#ffcf54'],
+        drops: [
+          { itemId: 'gold_bar', chancePct: 50, minQty: 2, maxQty: 4 },
+          { itemId: 'ruby_gem', chancePct: 26, minQty: 1, maxQty: 2 },
+          { itemId: 'juggernaut_cloak', chancePct: 10, minQty: 1, maxQty: 1 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'citadel_vaults', name: 'Obsidian Crucible', recommendedLevel: 64, biome: 'Volcanic Foundry',
+    enemies: [
+      {
+        id: 'obsidian_automaton', areaId: 'citadel_vaults', name: 'Crucible Automaton',
+        combatLevel: 64, maxHp: 1380, attackName: 'Forge Cleave', attackMs: 2500,
+        style: 'melee', stance: 'slash', minHit: 48, maxHit: 148, accuracyRating: 14800,
+        evasionStab: 13800, evasionSlash: 14900, evasionBlock: 14200, resistancePct: 24,
+        xpReward: 940, gpMin: 410, gpMax: 720, archetype: 'automaton',
+        colors: ['#2b394a', '#16202e', '#f0a830'],
+        drops: [
+          { itemId: 'cobalt_ore', chancePct: 38, minQty: 2, maxQty: 4 },
+          { itemId: 'obsidian_ore', chancePct: 30, minQty: 1, maxQty: 3 },
+          { itemId: 'lapis_gem', chancePct: 14, minQty: 1, maxQty: 1 }
+        ]
+      },
+      {
+        id: 'molten_slag_colossus', areaId: 'citadel_vaults', name: 'Molten Slag-Sentinel',
+        combatLevel: 69, maxHp: 1680, attackName: 'Magma Anvil', attackMs: 2750,
+        style: 'melee', stance: 'block', minHit: 58, maxHit: 174, accuracyRating: 16400,
+        evasionStab: 15600, evasionSlash: 16800, evasionBlock: 17000, resistancePct: 27,
+        xpReward: 1180, gpMin: 520, gpMax: 920, archetype: 'golem',
+        colors: ['#8c2b23', '#3b0e0a', '#ff9d2e'],
         drops: [
           { itemId: 'cobalt_bar', chancePct: 28, minQty: 1, maxQty: 2 },
-          { itemId: 'sunken_astrolabe', chancePct: 20, minQty: 1, maxQty: 1 },
+          { itemId: 'harbor_snapper', chancePct: 36, minQty: 1, maxQty: 3 },
+          { itemId: 'ruby_gem', chancePct: 22, minQty: 1, maxQty: 2 }
+        ]
+      },
+      {
+        id: 'boss_kiln_lord', areaId: 'citadel_vaults', name: 'Kiln-Lord Magma Sentinel', isBoss: true,
+        specialAttackName: 'Crucible Eruption (1.8x)', specialDamageMult: 1.8,
+        combatLevel: 74, maxHp: 2650, attackName: 'Volcanic Sunder', attackMs: 2650,
+        style: 'melee', stance: 'block', minHit: 72, maxHit: 215, accuracyRating: 18600,
+        evasionStab: 17400, evasionSlash: 18400, evasionBlock: 18800, resistancePct: 30,
+        xpReward: 2150, gpMin: 1200, gpMax: 2100, archetype: 'colossus',
+        colors: ['#d43b2c', '#54120b', '#ffd04d'],
+        drops: [
+          { itemId: 'cobalt_bar', chancePct: 48, minQty: 2, maxQty: 4 },
+          { itemId: 'obsidian_ore', chancePct: 55, minQty: 3, maxQty: 6 },
+          { itemId: 'crucible_boots', chancePct: 9, minQty: 1, maxQty: 1 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'meridian_observatory', name: 'Meridian Observatory', recommendedLevel: 78, biome: 'Starlit Spire', permitShopId: 'permit_sanctum',
+    enemies: [
+      {
+        id: 'astrolabe_keeper', areaId: 'meridian_observatory', name: 'Astrolabe Ring-Keeper',
+        combatLevel: 78, maxHp: 2150, attackName: 'Meridian Arc', attackMs: 2400,
+        style: 'melee', stance: 'stab', minHit: 76, maxHit: 220, accuracyRating: 20200,
+        evasionStab: 19400, evasionSlash: 20200, evasionBlock: 19600, resistancePct: 28,
+        xpReward: 1650, gpMin: 780, gpMax: 1380, archetype: 'scarab',
+        colors: ['#4a8cf0', '#182f66', '#94c6ff'],
+        drops: [
+          { itemId: 'lapis_gem', chancePct: 28, minQty: 1, maxQty: 2 },
+          { itemId: 'orichalcum_ore', chancePct: 30, minQty: 1, maxQty: 3 },
+          { itemId: 'zenith_elixir', chancePct: 18, minQty: 1, maxQty: 2 }
+        ]
+      },
+      {
+        id: 'cobalt_vanguard', areaId: 'meridian_observatory', name: 'Star-Cobalt Vanguard',
+        combatLevel: 83, maxHp: 2580, attackName: 'Azure Lance', attackMs: 2500,
+        style: 'melee', stance: 'slash', minHit: 88, maxHit: 252, accuracyRating: 22400,
+        evasionStab: 21600, evasionSlash: 22800, evasionBlock: 22000, resistancePct: 31,
+        xpReward: 2100, gpMin: 980, gpMax: 1750, archetype: 'automaton',
+        colors: ['#3d72eb', '#152861', '#70e0ff'],
+        drops: [
+          { itemId: 'cobalt_bar', chancePct: 45, minQty: 2, maxQty: 3 },
+          { itemId: 'barracuda_platter', chancePct: 35, minQty: 1, maxQty: 3 },
           { itemId: 'cobalt_halberd', chancePct: 5, minQty: 1, maxQty: 1 }
+        ]
+      },
+      {
+        id: 'boss_zenith_sovereign', areaId: 'meridian_observatory', name: 'Zenith Astrolabe Sovereign', isBoss: true,
+        specialAttackName: 'Celestial Alignment (1.85x)', specialDamageMult: 1.85,
+        combatLevel: 88, maxHp: 4200, attackName: 'Orbit Cleave', attackMs: 2550,
+        style: 'melee', stance: 'stab', minHit: 108, maxHit: 305, accuracyRating: 25600,
+        evasionStab: 24400, evasionSlash: 25200, evasionBlock: 24800, resistancePct: 34,
+        xpReward: 3900, gpMin: 2200, gpMax: 3800, archetype: 'colossus',
+        colors: ['#5485ff', '#182b66', '#ffd24d'],
+        drops: [
+          { itemId: 'orichalcum_bar', chancePct: 42, minQty: 1, maxQty: 3 },
+          { itemId: 'lapis_gem', chancePct: 45, minQty: 2, maxQty: 3 },
+          { itemId: 'zenith_signet', chancePct: 9, minQty: 1, maxQty: 1 }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'sunspire_sanctum', name: 'Sunspire Grand Sanctum', recommendedLevel: 92, biome: 'Gilded Summit', permitShopId: 'permit_sanctum',
+    enemies: [
+      {
+        id: 'sanctum_praetorian', areaId: 'sunspire_sanctum', name: 'Gilded Sanctum Praetorian',
+        combatLevel: 92, maxHp: 3400, attackName: 'Sun-Steel Thrust', attackMs: 2350,
+        style: 'melee', stance: 'slash', minHit: 118, maxHit: 328, accuracyRating: 27800,
+        evasionStab: 26600, evasionSlash: 27900, evasionBlock: 27200, resistancePct: 35,
+        xpReward: 3200, gpMin: 1600, gpMax: 2800, archetype: 'automaton',
+        colors: ['#f0b232', '#70490a', '#fff0a8'],
+        drops: [
+          { itemId: 'orichalcum_ore', chancePct: 50, minQty: 2, maxQty: 4 },
+          { itemId: 'royal_banquet', chancePct: 34, minQty: 1, maxQty: 2 },
+          { itemId: 'solar_vigor', chancePct: 22, minQty: 1, maxQty: 2 }
+        ]
+      },
+      {
+        id: 'sun_colossus', areaId: 'sunspire_sanctum', name: 'Sunspire Prime Colossus', isBoss: true,
+        specialAttackName: 'Solar Judgment (2.0x)', specialDamageMult: 2.0,
+        combatLevel: 99, maxHp: 6800, attackName: 'Solar Hammer', attackMs: 2650,
+        style: 'melee', stance: 'block', minHit: 145, maxHit: 410, accuracyRating: 33500,
+        evasionStab: 31500, evasionSlash: 32800, evasionBlock: 34000, resistancePct: 40,
+        xpReward: 7500, gpMin: 4800, gpMax: 8500, archetype: 'colossus',
+        colors: ['#ffd04d', '#704d10', '#54a6ff'],
+        drops: [
+          { itemId: 'orichalcum_bar', chancePct: 68, minQty: 2, maxQty: 5 },
+          { itemId: 'sunsteel_greatsword', chancePct: 8, minQty: 1, maxQty: 1 },
+          { itemId: 'colossus_crown', chancePct: 7, minQty: 1, maxQty: 1 }
         ]
       }
     ]
@@ -592,7 +843,7 @@ export const QUESTS: QuestDef[] = [
       { id: 's1', description: 'Quarry and deliver Sandstone to the Harbor Guild.', kind: 'deliver', targetId: 'sandstone', requiredQty: 12 },
       { id: 's2', description: 'Smelt and deliver Bronze Ingots for garrison toolmaking.', kind: 'deliver', targetId: 'bronze_bar', requiredQty: 4 }
     ],
-    rewards: { gp: 1000, items: [{ itemId: 'bronze_arrows', qty: 60 }, { itemId: 'roasted_sardine', qty: 25 }], xp: { skill: 'smithing', amount: 240 } },
+    rewards: { gp: 350, items: [{ itemId: 'bronze_arrows', qty: 45 }, { itemId: 'roasted_sardine', qty: 18 }], xp: { skill: 'smithing', amount: 240 } },
     dialoguePages: [
       [
         { speaker: 'Narrator', side: 'center', text: 'Morning light spills across the whitewashed arches of Sunspire Harbor. Carts of raw cedar and desert ore creak toward the main foundry while gulls wheel over the calm turquoise bay.' },
@@ -614,7 +865,7 @@ export const QUESTS: QuestDef[] = [
       { id: 's1', description: 'Cook and deliver Spiced Sardines for the caravan crates.', kind: 'deliver', targetId: 'roasted_sardine', requiredQty: 15 },
       { id: 's2', description: 'Burn Palm Timber to produce Kiln Charcoal.', kind: 'deliver', targetId: 'charcoal', requiredQty: 10 }
     ],
-    rewards: { gp: 1800, items: [{ itemId: 'spice_bait', qty: 25 }, { itemId: 'caravan_cloak', qty: 1 }], xp: { skill: 'cooking', amount: 420 } },
+    rewards: { gp: 700, items: [{ itemId: 'spice_bait', qty: 20 }, { itemId: 'caravan_cloak', qty: 1 }], xp: { skill: 'cooking', amount: 420 } },
     dialoguePages: [
       [
         { speaker: 'Narrator', side: 'center', text: 'Beside the pier, woven fishing baskets glisten with sea spray. The warm scent of cedar smoke and cumin drifts out from the hearth terrace.' },
@@ -631,7 +882,7 @@ export const QUESTS: QuestDef[] = [
       { id: 's1', description: 'Reach Cartography Level 5 by studying the Sunspire Coastline.', kind: 'level', targetId: 'cartography', requiredQty: 5 },
       { id: 's2', description: 'Dismantle Brass Automaton Drones in Sandstone Pass.', kind: 'kill', targetId: 'clockwork_scarab', requiredQty: 8 }
     ],
-    rewards: { gp: 3200, items: [{ itemId: 'iron_scimitar', qty: 1 }, { itemId: 'mint_infusion', qty: 10 }], xp: { skill: 'combat', amount: 650 } },
+    rewards: { gp: 1400, items: [{ itemId: 'iron_scimitar', qty: 1 }, { itemId: 'mint_infusion', qty: 8 }], xp: { skill: 'combat', amount: 650 } },
     dialoguePages: [
       [
         { speaker: 'Narrator', side: 'center', text: 'High inside the Cartographer\'s Spire, brass rings rotate slowly in shafts of golden dust. Detailed parchment routes blanket every cedar desk.' },
@@ -648,7 +899,7 @@ export const QUESTS: QuestDef[] = [
       { id: 's1', description: 'Harvest and deliver Oasis Mint from Expedition.', kind: 'deliver', targetId: 'wild_mint', requiredQty: 16 },
       { id: 's2', description: 'Deliver Iron Ingots to the Citadel Forgemaster.', kind: 'deliver', targetId: 'iron_bar', requiredQty: 12 }
     ],
-    rewards: { gp: 5500, items: [{ itemId: 'amber_ring', qty: 1 }, { itemId: 'grilled_mullet', qty: 30 }], xp: { skill: 'expedition', amount: 920 } },
+    rewards: { gp: 2800, items: [{ itemId: 'amber_ring', qty: 1 }, { itemId: 'grilled_mullet', qty: 24 }], xp: { skill: 'expedition', amount: 920 } },
     dialoguePages: [
       [
         { speaker: 'Guildmaster Tariq', side: 'left', text: 'With Sandstone Pass open, merchants from the Citadel Exchange are placing orders for highland botanicals and ironwork.' },
@@ -664,7 +915,7 @@ export const QUESTS: QuestDef[] = [
       { id: 's1', description: 'Defeat Sandstone Sentinels in Sandstone Pass.', kind: 'kill', targetId: 'sandstone_sentinel', requiredQty: 10 },
       { id: 's2', description: 'Reach Smithing Level 20 to master Steelwork.', kind: 'level', targetId: 'smithing', requiredQty: 20 }
     ],
-    rewards: { gp: 12000, items: [{ itemId: 'turquoise_amulet', qty: 1 }, { itemId: 'saffron_bream', qty: 25 }], xp: { skill: 'cartography', amount: 1500 } },
+    rewards: { gp: 5500, items: [{ itemId: 'turquoise_amulet', qty: 1 }, { itemId: 'saffron_bream', qty: 20 }], xp: { skill: 'cartography', amount: 1500 } },
     dialoguePages: [
       [
         { speaker: 'Narrator', side: 'center', text: 'From the highest battlement of Sunspire, the golden dunes stretch to the horizon. Every furnace, harbor dock, and bazaar tent hums with purpose.' },
@@ -680,7 +931,7 @@ export const QUESTS: QuestDef[] = [
       { id: 's1', description: 'Craft and deliver Woven Harvest Satchels to the Bazaar Guild.', kind: 'deliver', targetId: 'expedition_satchel', requiredQty: 3 },
       { id: 's2', description: 'Reach Trading Level 15 by closing bazaar deals.', kind: 'level', targetId: 'trading', requiredQty: 15 }
     ],
-    rewards: { gp: 16500, items: [{ itemId: 'damascus_shield', qty: 1 }, { itemId: 'saffron_elixir', qty: 12 }], xp: { skill: 'trading', amount: 2200 } },
+    rewards: { gp: 9000, items: [{ itemId: 'damascus_shield', qty: 1 }, { itemId: 'saffron_elixir', qty: 10 }], xp: { skill: 'trading', amount: 2200 } },
     dialoguePages: [
       [
         { speaker: 'Narrator', side: 'center', text: 'Lanterns sway over the spice canopies of Sunspire Bazaar as brass scales ring with golden dinars.' },
@@ -697,11 +948,28 @@ export const QUESTS: QuestDef[] = [
       { id: 's1', description: 'Brew and deliver Mint Focus Tonics to the Vanguard Apothecary.', kind: 'deliver', targetId: 'mint_infusion', requiredQty: 10 },
       { id: 's2', description: 'Defeat Iron-Visor Outriders in Towering Divide.', kind: 'kill', targetId: 'ironclad_raider', requiredQty: 10 }
     ],
-    rewards: { gp: 28000, items: [{ itemId: 'damascus_blade', qty: 1 }, { itemId: 'lapis_gem', qty: 4 }], xp: { skill: 'combat', amount: 4200 } },
+    rewards: { gp: 16000, items: [{ itemId: 'damascus_blade', qty: 1 }, { itemId: 'emerald_gem', qty: 3 }], xp: { skill: 'combat', amount: 4200 } },
     dialoguePages: [
       [
         { speaker: 'Guildmaster Tariq', side: 'left', text: 'You have risen from harbor apprentice to master artisan. Now the deep crucible beckons — stock your toolbelt with fresh tonics and break the outrider vanguard in Towering Divide.' },
         { speaker: 'You', side: 'right', text: 'With Damascus steel in hand and Sunspire behind me, no construct will stand in the road.' }
+      ]
+    ]
+  },
+  {
+    id: 'act1_sanctum_sovereign', act: 1, title: 'Sovereign of the Grand Sanctum',
+    synopsis: 'Vanquish the volcanic guardians of Obsidian Crucible and earn the right to challenge the Level 99 Sunspire Prime Colossus.',
+    prerequisiteQuestId: 'act1_colossus_trial',
+    steps: [
+      { id: 's1', description: 'Defeat the Kiln-Lord Magma Sentinel Boss in Obsidian Crucible.', kind: 'kill', targetId: 'boss_kiln_lord', requiredQty: 2 },
+      { id: 's2', description: 'Smelt and deliver Sun-Steel Ingots forged from Orichalcum.', kind: 'deliver', targetId: 'orichalcum_bar', requiredQty: 5 }
+    ],
+    rewards: { gp: 45000, items: [{ itemId: 'royal_banquet', qty: 15 }, { itemId: 'solar_vigor', qty: 8 }], xp: { skill: 'combat', amount: 14000 } },
+    dialoguePages: [
+      [
+        { speaker: 'Narrator', side: 'center', text: 'Above the volcanic foundry rises the gilded dome of the Grand Sanctum — sealed behind an ancient guild charter and guarded by towering brass colossi.' },
+        { speaker: 'Guildmaster Tariq', side: 'left', text: 'Only masters who break the Kiln-Lord and smelt true Sun-Steel can withstand Solar Judgment at the summit. Acquire your Sanctum Charter from the Guild Outfitter when ready.' },
+        { speaker: 'You', side: 'right', text: 'My forge is lit and my rations are packed. The summit belongs to Sunspire.' }
       ]
     ]
   }
@@ -772,21 +1040,29 @@ export const MASTERY_TASKS: MasteryTaskDef[] = [
   { id: 'm_cmb_4', skill: 'combat', tier: 'Hard', points: 15, label: 'Defeat 250 Frontier Foes', metricKey: 'skill_actions:combat', target: 250 }
 ];
 
-// === SHOP UPGRADES ===
+// === TIERED SHOP GOLD SINKS (Healthy Challenging Economy from 350 GP -> 500,000 GP!) ===
 export const SHOP_ITEMS: ShopItemDef[] = [
-  { id: 'bank_slot_20', name: 'Vault Expansion (+20 Slots)', description: 'Expand your Sunspire Bank vault by 20 permanent slots.', category: 'bank', costGp: 500, maxPurchases: 10, icon: 'vault', effectText: '+20 Bank Slots' },
-  { id: 'pickaxe_bronze', name: 'Tempered Steel Pickaxe', description: 'Speeds up all Mining swings by 12% and boosts vein damage.', category: 'tools', costGp: 1200, maxPurchases: 1, icon: 'pickaxe', effectText: '-12% Mining Interval' },
-  { id: 'axe_cedar', name: 'Sunspire Felling Axe', description: 'Cuts all Woodcutting intervals by 12%.', category: 'tools', costGp: 1200, maxPurchases: 1, icon: 'axe', effectText: '-12% Woodcutting Interval' },
-  { id: 'rod_brass', name: 'Brass-Reel Fishing Pole', description: 'Trims Fishing catch times by 12% across every harbor.', category: 'tools', costGp: 1500, maxPurchases: 1, icon: 'anchor', effectText: '-12% Fishing Interval' },
-  { id: 'auto_eat_t1', name: 'Caravan Auto-Eat Satchel', description: 'Automatically consumes equipped Food when HP drops below 40% in Combat or Trading.', category: 'upgrades', costGp: 2500, maxPurchases: 1, icon: 'shield', effectText: 'Auto-Eat at 40% HP' },
-  { id: 'double_loot_charm', name: 'Guild Surveyor\'s Ledger', description: 'Grants +8% chance to double outputs across all gathering and artisan skills.', category: 'upgrades', costGp: 4500, maxPurchases: 1, icon: 'book', effectText: '+8% Global Doubling' },
-  { id: 'preservation_bench', name: 'Masterwork Artisan Bench', description: 'Grants +10% resource preservation when Smithing, Fletching, Cooking, or Crafting.', category: 'upgrades', costGp: 5500, maxPurchases: 1, icon: 'hammer', effectText: '+10% Input Preservation' },
-  { id: 'pack_rations', name: 'Harbor Provision Crate', description: 'Instantly stocks 20 Spiced Sardines in your Bank.', category: 'supplies', costGp: 350, maxPurchases: 99, icon: 'food', effectText: '+20 Spiced Sardines' }
+  { id: 'bank_slot_20', name: 'Vault Expansion (+16 Slots)', description: 'Expand your Sunspire Bank vault by 16 permanent slots. Cost scales per expansion.', category: 'bank', costGp: 400, maxPurchases: 12, icon: 'vault', effectText: '+16 Bank Slots' },
+  { id: 'pickaxe_bronze', name: 'Steel Quarry Pickaxe', description: 'Speeds up all Mining swings by 10% across every cavern vein.', category: 'tools', costGp: 2200, maxPurchases: 1, icon: 'pickaxe', effectText: '-10% Mining Interval' },
+  { id: 'pickaxe_damascus', name: 'Damascus Master Pickaxe', description: 'Stacks an additional 14% faster Mining speed for late-game Obsidian & Sun-Steel veins.', category: 'tools', costGp: 28000, maxPurchases: 1, icon: 'pickaxe', effectText: '-14% Mining Interval' },
+  { id: 'axe_cedar', name: 'Sunspire Felling Axe', description: 'Cuts all Woodcutting intervals by 10%.', category: 'tools', costGp: 2200, maxPurchases: 1, icon: 'axe', effectText: '-10% Woodcutting Interval' },
+  { id: 'axe_damascus', name: 'Cobalt Timber Cleaver', description: 'Stacks an additional 14% faster Woodcutting for Ironwood & Ebony trees.', category: 'tools', costGp: 28000, maxPurchases: 1, icon: 'axe', effectText: '-14% Woodcutting Interval' },
+  { id: 'rod_brass', name: 'Brass-Reel Fishing Pole', description: 'Trims Fishing catch times by 10% across every harbor.', category: 'tools', costGp: 2600, maxPurchases: 1, icon: 'anchor', effectText: '-10% Fishing Interval' },
+  { id: 'rod_cobalt', name: 'Deepwater Mariner Winch', description: 'Stacks an additional 14% faster Fishing for Monsoon Straits swordfish.', category: 'tools', costGp: 32000, maxPurchases: 1, icon: 'anchor', effectText: '-14% Fishing Interval' },
+  { id: 'auto_eat_t1', name: 'Auto-Eat Satchel Tier I', description: 'Automatically consumes equipped Food when HP drops below 28% in Combat or Trading.', category: 'upgrades', costGp: 3500, maxPurchases: 1, icon: 'shield', effectText: 'Auto-Eat at 28% HP' },
+  { id: 'auto_eat_t2', name: 'Auto-Eat Satchel Tier II', description: 'Upgrades Auto-Eat threshold to 48% HP — vital for surviving Mid-Game Boss Specials.', category: 'upgrades', costGp: 24000, maxPurchases: 1, icon: 'shield', effectText: 'Auto-Eat at 48% HP' },
+  { id: 'auto_eat_t3', name: 'Auto-Eat Satchel Tier III', description: 'Elite 68% HP Auto-Eat trigger required for Meridian Observatory & Grand Sanctum Bosses.', category: 'upgrades', costGp: 135000, maxPurchases: 1, icon: 'shield', effectText: 'Auto-Eat at 68% HP' },
+  { id: 'double_loot_charm', name: 'Guild Surveyor\'s Ledger', description: 'Grants +8% chance to double outputs across all gathering and artisan skills.', category: 'upgrades', costGp: 18500, maxPurchases: 1, icon: 'book', effectText: '+8% Global Doubling' },
+  { id: 'preservation_bench', name: 'Masterwork Artisan Bench', description: 'Grants +10% resource preservation when Smithing, Fletching, Cooking, or Crafting.', category: 'upgrades', costGp: 26000, maxPurchases: 1, icon: 'hammer', effectText: '+10% Input Preservation' },
+  { id: 'combat_tactics_manual', name: 'Vanguard War-Tactics Tome', description: 'Permanently boosts Combat Accuracy & Max Damage by +12% against all enemies & bosses.', category: 'upgrades', costGp: 65000, maxPurchases: 1, icon: 'book', effectText: '+12% Combat Power' },
+  { id: 'permit_sanctum', name: 'Grand Sanctum Expedition Charter', description: 'Official Guild Seal granting combat access to Meridian Observatory (Lv 78) & Sunspire Grand Sanctum (Lv 99 Boss).', category: 'upgrades', costGp: 180000, maxPurchases: 1, icon: 'vault', effectText: 'Unlocks Endgame Zones' },
+  { id: 'sunspire_grand_seal', name: 'Sovereign Sunspire Guild Seal', description: 'Ultimate prestige investment granting +15% Global XP & +10% Global Doubling across all 13 skills.', category: 'upgrades', costGp: 500000, maxPurchases: 1, icon: 'vault', effectText: '+15% Global XP & +10% Dbl' },
+  { id: 'pack_rations', name: 'Harbor Provision Crate', description: 'Instantly stocks 20 Spiced Sardines in your Bank for emergency combat healing.', category: 'supplies', costGp: 480, maxPurchases: 99, icon: 'food', effectText: '+20 Spiced Sardines' }
 ];
 
 // === CONTRACT MASTERS (Replaces Slayer Masters with Frontier Guild Wardens) ===
 export const CONTRACT_MASTERS = [
-  { id: 'warden_kuren', name: 'Warden Kuren', tier: 'Novice', minCombat: 1, areaIds: ['sandstone_pass'], rewardGp: 450, accent: '#3e9960' },
-  { id: 'warden_alfvin', name: 'Captain Rashid', tier: 'Adept', minCombat: 20, areaIds: ['sandstone_pass', 'towering_divide'], rewardGp: 1400, accent: '#4da8d6' },
-  { id: 'warden_galon', name: 'Marshal Idris', tier: 'Veteran', minCombat: 45, areaIds: ['towering_divide', 'citadel_vaults'], rewardGp: 3600, accent: '#d98a36' }
+  { id: 'warden_kuren', name: 'Warden Kuren', tier: 'Novice', minCombat: 1, areaIds: ['sandstone_pass', 'coral_causeway'], rewardGp: 220, accent: '#3e9960' },
+  { id: 'warden_alfvin', name: 'Captain Rashid', tier: 'Adept', minCombat: 28, areaIds: ['towering_divide', 'saffron_badlands'], rewardGp: 950, accent: '#4da8d6' },
+  { id: 'warden_galon', name: 'Marshal Idris', tier: 'Veteran', minCombat: 60, areaIds: ['citadel_vaults', 'meridian_observatory', 'sunspire_sanctum'], rewardGp: 3200, accent: '#d98a36' }
 ];

@@ -18,21 +18,46 @@ interface MiningScreenProps {
 }
 
 function getOreSpriteConfig(node: MiningNodeDef): { src: string; filter: string } {
-  if (node.id === 'damascus_vein' || node.id === 'cobalt_vein' || node.id === 'lapis_vein') {
+  if (node.id === 'damascus_vein' || node.id === 'cobalt_vein' || node.id === 'lapis_vein' || node.id === 'emerald_vein') {
     return {
       src: './art/ore_cluster_crystal.png',
-      filter: node.id === 'lapis_vein' ? 'hue-rotate(18deg) saturate(1.25)' : 'none'
+      filter:
+        node.id === 'lapis_vein'
+          ? 'hue-rotate(18deg) saturate(1.25)'
+          : node.id === 'emerald_vein'
+            ? 'hue-rotate(-58deg) saturate(1.35) brightness(1.05)'
+            : 'none'
     };
   }
-  if (node.id === 'copper_vein' || node.id === 'gold_vein' || node.id === 'amber_vein' || node.id === 'sandstone_vein') {
+  if (
+    node.id === 'copper_vein' ||
+    node.id === 'gold_vein' ||
+    node.id === 'amber_vein' ||
+    node.id === 'sandstone_vein' ||
+    node.id === 'orichalcum_vein'
+  ) {
     return {
       src: './art/ore_cluster_gold.png',
-      filter: node.id === 'copper_vein' ? 'hue-rotate(-14deg) saturate(1.15)' : node.id === 'sandstone_vein' ? 'saturate(0.65) brightness(1.05)' : 'none'
+      filter:
+        node.id === 'copper_vein'
+          ? 'hue-rotate(-14deg) saturate(1.15)'
+          : node.id === 'sandstone_vein'
+            ? 'saturate(0.65) brightness(1.05)'
+            : node.id === 'orichalcum_vein'
+              ? 'saturate(1.45) brightness(1.12) contrast(1.08)'
+              : 'none'
     };
   }
   return {
     src: './art/ore_cluster_iron.png',
-    filter: node.id === 'coal_vein' ? 'brightness(0.75) contrast(1.18)' : node.id === 'silver_vein' ? 'brightness(1.15) saturate(0.4)' : 'none'
+    filter:
+      node.id === 'coal_vein'
+        ? 'brightness(0.75) contrast(1.18)'
+        : node.id === 'obsidian_vein'
+          ? 'brightness(0.65) contrast(1.32) hue-rotate(245deg) saturate(1.4)'
+          : node.id === 'silver_vein'
+            ? 'brightness(1.15) saturate(0.4)'
+            : 'none'
   };
 }
 

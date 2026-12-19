@@ -3,6 +3,7 @@ import { ITEMS } from './data/items';
 import {
   ARTISAN_RECIPES,
   CARTOGRAPHY_CHARTS,
+  COMBAT_AREAS,
   EXPEDITION_REGIONS,
   FIREMAKING_LOGS,
   FISHING_LOCATIONS,
@@ -16,7 +17,7 @@ import {
 import { ACHIEVEMENTS, DAILY_REWARD_SCHEDULE } from './engine/achievements';
 import { audioEngine } from './engine/audio';
 import { crazyGames } from './engine/crazygames';
-import { computePlayerCombatStats, findEnemyById, levelForXp } from './engine/formulas';
+import { computePlayerCombatStats, findEnemyById, getShopItemCost, levelForXp } from './engine/formulas';
 import {
   createInitialState,
   importSaveString,
@@ -95,6 +96,7 @@ export const App: React.FC = () => {
   const [enemyHitNonce, setEnemyHitNonce] = useState(0);
   const [playerHitNonce, setPlayerHitNonce] = useState(0);
   const [lastHitCrit, setLastHitCrit] = useState(false);
+  const [lastEnemySpecial, setLastEnemySpecial] = useState(false);
   const [levelUpBanner, setLevelUpBanner] = useState<{ skill: SkillId; level: number } | null>(null);
   const [clockMinutes, setClockMinutes] = useState(12 * 60 + 35); // Starts 12:35 PM sunlit
 
@@ -158,6 +160,7 @@ export const App: React.FC = () => {
         setLastHitCrit(ev.combatStrike.crit);
       } else if (ev.combatStrike?.target === 'player') {
         setPlayerHitNonce((n) => n + 1);
+        setLastEnemySpecial(ev.combatStrike.crit);
       }
       if (ev.levelUps.length > 0) {
         crazyGames.happytime();
@@ -447,6 +450,10 @@ export const App: React.FC = () => {
   };
 
   const startCombat = (areaId: string, enemyId: string) => {
+    const area = COMBAT_AREAS.find((a) => a.id === areaId);
+    if (area?.permitShopId && (stateRef.current.shopPurchases[area.permitShopId] ?? 0) <= 0) {
+      return;
+    }
     const enemy = findEnemyById(enemyId);
     if (!enemy) return;
     audioEngine.playClick();
@@ -465,6 +472,7 @@ export const App: React.FC = () => {
         enemyMaxHp: enemy.maxHp,
         playerAttackElapsedMs: 0,
         enemyAttackElapsedMs: 0,
+        enemyAttackCount: 0,
         combatPaused: false
       };
     });
@@ -579,11 +587,11 @@ export const App: React.FC = () => {
     commitState((s) => {
       const owned = s.shopPurchases[shopId] ?? 0;
       if (owned >= def.maxPurchases) return;
-      const cost = shopId === 'bank_slot_20' ? def.costGp + owned * 350 : def.costGp;
+      const cost = getShopItemCost(shopId, def.costGp, owned);
       if (s.gp < cost) return;
       s.gp -= cost;
       s.shopPurchases[shopId] = owned + 1;
-      if (shopId === 'bank_slot_20') s.bankMaxSlots += 20;
+      if (shopId === 'bank_slot_20') s.bankMaxSlots += 16;
       if (shopId === 'pack_rations') s.bank.roasted_sardine = (s.bank.roasted_sardine ?? 0) + 20;
       audioEngine.playMilestone();
     });
@@ -816,6 +824,11 @@ export const App: React.FC = () => {
             enemyHitNonce={enemyHitNonce}
             playerHitNonce={playerHitNonce}
             lastHitCrit={lastHitCrit}
+            lastEnemySpecial={lastEnemySpecial}
+            onOpenShop={() => {
+              audioEngine.playClick();
+              setActiveScreen('shop');
+            }}
             onSelectAreaEnemy={(aId, eId) =>
               commitState((s) => {
                 s.selectedCombatAreaId = aId;

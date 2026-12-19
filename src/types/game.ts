@@ -274,6 +274,9 @@ export interface EnemyDef {
   id: string;
   areaId: string;
   name: string;
+  isBoss?: boolean;
+  specialAttackName?: string;
+  specialDamageMult?: number;
   combatLevel: number;
   maxHp: number;
   attackName: string;
@@ -300,6 +303,7 @@ export interface CombatAreaDef {
   name: string;
   recommendedLevel: number;
   biome: string;
+  permitShopId?: string;
   enemies: EnemyDef[];
 }
 
@@ -380,6 +384,7 @@ export interface ActiveAction {
   enemyAttackElapsedMs?: number;
   playerStrikeHoldMs?: number;
   enemyStrikeHoldMs?: number;
+  enemyAttackCount?: number;
   enemyRespawnMs?: number;
   enemyRespawnMaxMs?: number;
   combatPaused?: boolean;
