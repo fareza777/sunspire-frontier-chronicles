@@ -1,0 +1,342 @@
+import React, { useState } from 'react';
+import {
+  Check,
+  Coins,
+  Pin,
+  Search,
+  ShieldCheck,
+  ShoppingBag,
+  Sparkles,
+  Tv
+} from 'lucide-react';
+import { ITEM_LIST, ITEMS } from '../../data/items';
+import { SHOP_ITEMS, SKILL_ORDER, SKILLS } from '../../data/skills';
+import {
+  formatNumber,
+  getBankSlotsUsed,
+  getTotalBankValue,
+  getTotalSkillLevel
+} from '../../engine/formulas';
+import { GameState } from '../../types/game';
+import { ItemIconSvg } from '../ui/ItemArtwork';
+
+// === BANK VAULT SCREEN ===
+export const BankScreen: React.FC<{
+  state: GameState;
+  onSellItem: (itemId: string, qty: number) => void;
+  onEquipItem: (itemId: string) => void;
+  onTogglePlaceholder: (itemId: string) => void;
+  onSelectFood: (itemId: string) => void;
+}> = ({ state, onSellItem, onEquipItem, onTogglePlaceholder, onSelectFood }) => {
+  const [search, setSearch] = useState('');
+  const [tab, setTab] = useState<'all' | 'materials' | 'gear' | 'food' | 'relics'>('all');
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  const bankKeys = Array.from(
+    new Set([
+      ...Object.keys(state.bank).filter((k) => (state.bank[k] ?? 0) > 0),
+      ...Object.keys(state.bankPlaceholders).filter((k) => state.bankPlaceholders[k])
+    ])
+  ).filter((id) => {
+    const it = ITEMS[id];
+    if (!it) return false;
+    if (search && !it.name.toLowerCase().includes(search.toLowerCase())) return false;
+    if (tab === 'materials') return ['ore', 'bar', 'log', 'fish', 'herb', 'botanical', 'component'].includes(it.category);
+    if (tab === 'gear') return ['weapon', 'armour', 'ammo', 'tool'].includes(it.category);
+    if (tab === 'food') return ['food', 'tonic'].includes(it.category);
+    if (tab === 'relics') return ['gem', 'relic'].includes(it.category);
+    return true;
+  });
+
+  const activeId = selectedId && ITEMS[selectedId] ? selectedId : bankKeys[0] ?? null;
+  const activeItem = activeId ? ITEMS[activeId] : null;
+  const activeQty = activeId ? state.bank[activeId] ?? 0 : 0;
+
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 290px', gap: 12, height: '100%', alignItems: 'start' }}>
+      <div className="m-panel" style={{ padding: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+          <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
+            {(['all', 'materials', 'gear', 'food', 'relics'] as const).map((t) => (
+              <button
+                key={t}
+                className={`filter-pill ${tab === t ? 'active' : ''}`}
+                onClick={() => setTab(t)}
+                style={{ textTransform: 'capitalize' }}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span className="telemetry-chip gold">
+              <Coins size={12} /> Vault Value: {formatNumber(getTotalBankValue(state.bank))} GP
+            </span>
+            <span className="telemetry-chip">
+              {getBankSlotsUsed(state.bank, state.bankPlaceholders)} / {state.bankMaxSlots} Slots
+            </span>
+          </div>
+        </div>
+
+        <div style={{ position: 'relative' }}>
+          <Search size={14} style={{ position: 'absolute', left: 10, top: 9, color: 'var(--text-muted)' }} />
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search bank items..."
+            style={{
+              width: '100%',
+              padding: '7px 10px 7px 30px',
+              borderRadius: 7,
+              border: '1px solid var(--border-subtle)',
+              background: 'var(--bg-card)',
+              color: 'var(--text-primary)',
+              fontSize: 12
+            }}
+          />
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(76px, 1fr))', gap: 8 }}>
+          {bankKeys.map((id) => {
+            const qty = state.bank[id] ?? 0;
+            const isSel = id === activeId;
+            return (
+              <button
+                key={id}
+                className={`m-card ${isSel ? 'active-gold' : ''}`}
+                style={{
+                  padding: 6,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: 3,
+                  opacity: qty > 0 ? 1 : 0.45,
+                  cursor: 'pointer'
+                }}
+                onClick={() => setSelectedId(id)}
+                title={ITEMS[id]?.name}
+              >
+                <ItemIconSvg itemId={id} size={34} />
+                <span className="font-mono" style={{ fontSize: 10.5, fontWeight: 800 }}>
+                  {formatNumber(qty)}
+                </span>
+              </button>
+            );
+          })}
+          {bankKeys.length === 0 && (
+            <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: 28, color: 'var(--text-muted)', fontSize: 12 }}>
+              No matching items in vault. Gather resources or craft gear to fill your Bank!
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Right Selected Item Inspector */}
+      <div className="m-panel" style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div style={{ textAlign: 'center' }}><span className="m-pill-header">Item Inspector</span></div>
+        {activeItem ? (
+          <>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <ItemIconSvg itemId={activeItem.id} size={48} />
+              <div>
+                <div style={{ fontWeight: 800, fontSize: 14 }}>{activeItem.name}</div>
+                <div style={{ fontSize: 11, color: 'var(--text-muted)', textTransform: 'capitalize' }}>
+                  {activeItem.category} • {activeItem.value} GP each
+                </div>
+              </div>
+            </div>
+            <p className="narrative-text" style={{ fontSize: 12, margin: 0, color: 'var(--text-secondary)' }}>
+              {activeItem.description}
+            </p>
+            <div className="telemetry-chip gold" style={{ justifyContent: 'space-between' }}>
+              <span>Stack Value ({activeQty.toLocaleString()})</span>
+              <strong>{formatNumber(activeItem.value * activeQty)} GP</strong>
+            </div>
+
+            {activeItem.equipSlot && activeQty > 0 && (
+              <button className="btn btn-green btn-full" onClick={() => onEquipItem(activeItem.id)}>
+                Equip ({activeItem.equipSlot})
+              </button>
+            )}
+
+            {activeItem.healAmount && activeQty > 0 && (
+              <button className="btn btn-green btn-full" onClick={() => onSelectFood(activeItem.id)}>
+                Set as Active Food (+{activeItem.healAmount} HP)
+              </button>
+            )}
+
+            <button
+              className="btn btn-neutral btn-sm btn-full"
+              onClick={() => onTogglePlaceholder(activeItem.id)}
+            >
+              <Pin size={12} /> {state.bankPlaceholders[activeItem.id] ? 'Remove Placeholder' : 'Pin Placeholder Slot'}
+            </button>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6, marginTop: 4 }}>
+              <button className="btn btn-red btn-sm" disabled={activeQty < 1} onClick={() => onSellItem(activeItem.id, 1)}>
+                Sell 1
+              </button>
+              <button className="btn btn-red btn-sm" disabled={activeQty < 2} onClick={() => onSellItem(activeItem.id, Math.floor(activeQty / 2))}>
+                Sell ½
+              </button>
+              <button className="btn btn-red btn-sm" disabled={activeQty < 1} onClick={() => onSellItem(activeItem.id, activeQty)}>
+                Sell All
+              </button>
+            </div>
+          </>
+        ) : (
+          <div style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: 12, padding: 20 }}>
+            Select any item to inspect, equip, or sell.
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+// === SHOP & UPGRADES SCREEN ===
+export const ShopScreen: React.FC<{
+  state: GameState;
+  onBuyShopItem: (id: string) => void;
+  onTriggerRewardedBoost: () => void;
+  onTriggerRemoveAds: () => void;
+}> = ({ state, onBuyShopItem, onTriggerRewardedBoost, onTriggerRemoveAds }) => {
+  const boostActive = state.boostExpiresAt > Date.now();
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div className="m-panel" style={{ padding: '12px 16px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+        <div>
+          <div className="font-display" style={{ fontSize: 17, fontWeight: 700 }}>Sunspire Guild Outfitter</div>
+          <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+            Invest your Gold Pieces into permanent tools, vault capacity, and Caravan Auto-Eat.
+          </div>
+        </div>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+          <span className="telemetry-chip gold" style={{ fontSize: 13, padding: '5px 12px' }}>
+            <Coins size={14} /> {state.gp.toLocaleString()} GP
+          </span>
+          <button className="btn btn-green btn-sm" onClick={onTriggerRewardedBoost}>
+            <Tv size={13} /> {boostActive ? 'Extend +20% XP Boost' : 'Rewarded Boost (+20% XP / 10m)'}
+          </button>
+          <button
+            className={`btn btn-sm ${state.adsRemoved ? 'btn-neutral' : 'btn-gold'}`}
+            disabled={state.adsRemoved}
+            onClick={onTriggerRemoveAds}
+          >
+            <ShieldCheck size={13} /> {state.adsRemoved ? 'Ads Removed ✓' : 'Remove Ads ($4.99)'}
+          </button>
+        </div>
+      </div>
+
+      <div className="mining-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(245px, 1fr))' }}>
+        {SHOP_ITEMS.map((item) => {
+          const owned = state.shopPurchases[item.id] ?? 0;
+          const maxed = owned >= item.maxPurchases;
+          const cost = item.id === 'bank_slot_20' ? item.costGp + owned * 350 : item.costGp;
+          const canAfford = state.gp >= cost && !maxed;
+          return (
+            <div key={item.id} className="m-card" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span className="telemetry-chip" style={{ textTransform: 'uppercase' }}>{item.category}</span>
+                <span className="telemetry-chip positive">{item.effectText}</span>
+              </div>
+              <div style={{ fontWeight: 800, fontSize: 14 }}>{item.name}</div>
+              <p className="narrative-text" style={{ fontSize: 11.5, color: 'var(--text-secondary)', margin: 0, flex: 1 }}>
+                {item.description}
+              </p>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: 'var(--text-muted)' }}>
+                <span>Owned: {owned} / {item.maxPurchases}</span>
+                <strong style={{ color: 'var(--accent-gold)' }}>{cost.toLocaleString()} GP</strong>
+              </div>
+              <button
+                className={`btn btn-sm btn-full ${maxed ? 'btn-neutral' : 'btn-green'}`}
+                disabled={!canAfford}
+                onClick={() => onBuyShopItem(item.id)}
+              >
+                {maxed ? <><Check size={13} /> Maxed</> : <><ShoppingBag size={13} /> Purchase ({cost.toLocaleString()} GP)</>}
+              </button>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+// === COMPLETION LOG SCREEN ===
+export const CompletionScreen: React.FC<{ state: GameState }> = ({ state }) => {
+  const discoveredCount = Object.keys(state.discoveredItems).length;
+  const totalItems = ITEM_LIST.length;
+  const totalLv = getTotalSkillLevel(state);
+  const maxLv = SKILL_ORDER.length * 99;
+  const pct = Math.round(((discoveredCount / totalItems) * 0.5 + (totalLv / maxLv) * 0.5) * 100);
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div className="m-panel" style={{ padding: 14, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
+        <div className="m-card">
+          <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>Overall Completion</div>
+          <div style={{ fontSize: 22, fontWeight: 800, color: 'var(--accent-teal)' }}>{pct}%</div>
+        </div>
+        <div className="m-card">
+          <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>Total Skill Level</div>
+          <div style={{ fontSize: 22, fontWeight: 800 }}>{totalLv} / {maxLv}</div>
+        </div>
+        <div className="m-card">
+          <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>Items Discovered</div>
+          <div style={{ fontSize: 22, fontWeight: 800, color: 'var(--accent-gold)' }}>{discoveredCount} / {totalItems}</div>
+        </div>
+        <div className="m-card">
+          <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>Total Actions / Kills</div>
+          <div style={{ fontSize: 22, fontWeight: 800 }}>{state.totalActions.toLocaleString()} / {state.totalKills}</div>
+        </div>
+      </div>
+
+      <div className="m-panel" style={{ padding: 14 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
+          <Sparkles size={15} color="var(--accent-gold)" />
+          <strong style={{ fontSize: 14 }}>Sunspire Item Collection Log</strong>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(115px, 1fr))', gap: 8 }}>
+          {ITEM_LIST.map((it) => {
+            const found = Boolean(state.discoveredItems[it.id]);
+            return (
+              <div
+                key={it.id}
+                className="m-card"
+                style={{
+                  padding: 8,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: 4,
+                  opacity: found ? 1 : 0.35,
+                  textAlign: 'center'
+                }}
+              >
+                <ItemIconSvg itemId={it.id} size={32} />
+                <div style={{ fontSize: 10.5, fontWeight: 700, lineHeight: 1.2 }}>{it.name}</div>
+                {found && <span style={{ fontSize: 9.5, color: 'var(--cta-green)', fontWeight: 800 }}>Discovered ✓</span>}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="m-panel" style={{ padding: 14 }}>
+        <strong style={{ fontSize: 14 }}>Skill Levels Overview</strong>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 8, marginTop: 10 }}>
+          {SKILL_ORDER.map((id) => (
+            <div key={id} className="m-card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span style={{ fontWeight: 700, fontSize: 12 }}>{SKILLS[id].name}</span>
+              <span className="font-mono" style={{ fontWeight: 800, color: SKILLS[id].ringColor }}>
+                {state.skills[id].level} / 99
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};

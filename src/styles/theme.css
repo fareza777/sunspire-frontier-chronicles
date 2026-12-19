@@ -1,0 +1,1270 @@
+:root,
+[data-theme='light'] {
+  --bg-app: #efe9dc;
+  --bg-chrome: rgba(248, 244, 235, 0.94);
+  --bg-panel: rgba(252, 249, 242, 0.92);
+  --bg-panel-solid: #faf6ed;
+  --bg-card: rgba(255, 253, 248, 0.94);
+  --bg-card-hover: #ffffff;
+  --bg-inset: rgba(235, 227, 211, 0.78);
+  --bg-active-tint: rgba(34, 138, 128, 0.14);
+  --border-subtle: rgba(130, 108, 76, 0.24);
+  --border-strong: rgba(156, 120, 62, 0.48);
+  --border-gold: #c9963b;
+  --border-teal: #1f8a80;
+  --text-primary: #1f1b17;
+  --text-secondary: #5a5045;
+  --text-muted: #7d7163;
+  --accent-gold: #b88224;
+  --accent-teal: #1b8278;
+  --cta-green: #268755;
+  --cta-green-hover: #1f7347;
+  --cta-red: #c23930;
+  --cta-red-hover: #a62b23;
+  --xp-bar: linear-gradient(90deg, #279964, #40b87d);
+  --hp-bar: linear-gradient(90deg, #cf3c32, #e8584d);
+  --speed-bar: linear-gradient(90deg, #3389b8, #4db3d9);
+  --shadow-panel: 0 10px 28px rgba(48, 35, 18, 0.14);
+  --shadow-card: 0 4px 14px rgba(48, 35, 18, 0.08);
+  --backdrop-overlay: linear-gradient(180deg, rgba(245, 238, 224, 0.56), rgba(237, 228, 210, 0.74));
+  --parchment-bg: linear-gradient(135deg, #f7eedc 0%, #ede0c5 100%);
+  --parchment-cover: #5e442c;
+}
+
+[data-theme='dark'] {
+  --bg-app: #14171c;
+  --bg-chrome: rgba(23, 27, 33, 0.96);
+  --bg-panel: rgba(28, 32, 39, 0.92);
+  --bg-panel-solid: #1e2229;
+  --bg-card: rgba(34, 39, 47, 0.94);
+  --bg-card-hover: #2a303a;
+  --bg-inset: rgba(19, 22, 27, 0.85);
+  --bg-active-tint: rgba(31, 138, 128, 0.22);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(217, 166, 72, 0.36);
+  --border-gold: #d9a648;
+  --border-teal: #24a89b;
+  --text-primary: #f2efe9;
+  --text-secondary: #b5b0a6;
+  --text-muted: #828791;
+  --accent-gold: #e8b856;
+  --accent-teal: #2ec2b3;
+  --cta-green: #2c8f58;
+  --cta-green-hover: #35a868;
+  --cta-red: #b8332a;
+  --cta-red-hover: #cf3d33;
+  --xp-bar: linear-gradient(90deg, #2b9e66, #43c485);
+  --hp-bar: linear-gradient(90deg, #c9382e, #e8564a);
+  --speed-bar: linear-gradient(90deg, #2d87b8, #4dbde8);
+  --shadow-panel: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 6px 16px rgba(0, 0, 0, 0.3);
+  --backdrop-overlay: linear-gradient(180deg, rgba(16, 19, 24, 0.62), rgba(14, 17, 22, 0.8));
+  --parchment-bg: linear-gradient(135deg, #2c2822 0%, #211e1a 100%);
+  --parchment-cover: #3d2c1e;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-feature-settings: 'tnum' 1;
+}
+
+.font-display {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.narrative-text {
+  text-align: justify;
+  line-height: 1.58;
+}
+
+/* === GLOBAL MELVOR 2 PERSISTENT SHELL === */
+.game-shell {
+  display: grid;
+  grid-template-rows: 52px 1fr 38px;
+  grid-template-columns: 50px 1fr;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Top Bar */
+.top-nav {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  background: var(--bg-chrome);
+  border-bottom: 1px solid var(--border-subtle);
+  z-index: 30;
+  gap: 8px;
+  backdrop-filter: blur(10px);
+}
+
+.top-nav-left,
+.top-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.top-quick-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  min-width: 54px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  position: relative;
+}
+
+.top-quick-btn:hover {
+  background: var(--bg-inset);
+  border-color: var(--border-subtle);
+}
+
+.top-quick-btn:active {
+  transform: scale(0.96);
+}
+
+.top-quick-btn.active {
+  background: var(--bg-active-tint);
+  border-color: var(--border-teal);
+}
+
+.top-quick-btn .btn-label {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-top: 1px;
+}
+
+.top-quick-btn .btn-sub {
+  font-size: 9px;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Center Beveled Melvor 2 Skill Pill */
+.center-skill-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 14px;
+  border-radius: 10px;
+  background: var(--bg-panel-solid);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+  min-width: 280px;
+  max-width: 440px;
+  flex: 0 1 380px;
+}
+
+.center-skill-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 118px;
+}
+
+.center-skill-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.center-skill-name {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+.center-skill-ver {
+  font-size: 9px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.center-xp-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.center-xp-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.xp-bar-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--bg-inset);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.xp-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--xp-bar);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.level-ring-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-teal);
+  background: var(--bg-inset);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.level-ring-badge strong {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.level-ring-badge span {
+  font-size: 8px;
+  color: var(--text-muted);
+}
+
+.clock-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 99px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  font-size: 11px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-primary);
+}
+
+/* Left Collapsed Skill Rail */
+.skill-rail {
+  grid-column: 1;
+  grid-row: 2;
+  background: var(--bg-chrome);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 0;
+  gap: 5px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 25;
+}
+
+.skill-rail::-webkit-scrollbar {
+  width: 0;
+}
+
+.rail-skill-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--ring-color, #4da8d6);
+  background: var(--bg-panel-solid);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, box-shadow 0.2s ease, background 0.15s ease;
+}
+
+.rail-skill-btn:hover {
+  transform: scale(1.09);
+  background: var(--bg-card-hover);
+}
+
+.rail-skill-btn.selected {
+  box-shadow: 0 0 0 2px var(--bg-app), 0 0 0 4px var(--ring-color);
+  background: var(--bg-active-tint);
+}
+
+.rail-skill-btn.running::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--cta-green);
+  border-right-color: var(--accent-gold);
+  animation: railSpin 1.6s linear infinite;
+}
+
+@keyframes railSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rail-lvl-tag {
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+  font-size: 8px;
+  font-weight: 800;
+  padding: 1px 3px;
+  border-radius: 4px;
+  background: var(--bg-panel-solid);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.notif-dot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 14px;
+  height: 14px;
+  border-radius: 99px;
+  background: var(--cta-red);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+  box-shadow: 0 2px 6px rgba(194, 57, 48, 0.5);
+}
+
+/* Main Stage Viewport */
+.stage-viewport {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.stage-backdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+  transition: opacity 0.35s ease;
+}
+
+.stage-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop-overlay);
+}
+
+.stage-content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 48px 12px 14px;
+}
+
+.stage-content.no-pad {
+  padding: 0;
+  overflow: hidden;
+}
+
+.stage-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.stage-content::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 99px;
+}
+
+/* Right Floating Micro-Dock */
+.right-micro-dock {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 22;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px 4px;
+  border-radius: 12px;
+  background: var(--bg-chrome);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(8px);
+}
+
+.dock-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.14s ease;
+}
+
+.dock-icon-btn:hover {
+  background: var(--bg-inset);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+/* Bottom Telemetry Footer (Melvor Idle 2 Signature!) */
+.telemetry-footer {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  background: var(--bg-chrome);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  font-size: 11px;
+  gap: 10px;
+  z-index: 30;
+  overflow: hidden;
+}
+
+.telemetry-left,
+.telemetry-center,
+.telemetry-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.telemetry-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.telemetry-chip.positive {
+  color: var(--cta-green);
+}
+
+.telemetry-chip.negative {
+  color: var(--cta-red);
+}
+
+.telemetry-chip.gold {
+  color: var(--accent-gold);
+}
+
+/* Floating Loot Toasts (Bottom Right) */
+.toast-stack {
+  position: absolute;
+  right: 54px;
+  bottom: 62px;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  pointer-events: none;
+  max-width: 240px;
+}
+
+.loot-toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--bg-panel-solid);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow-panel);
+  animation: toastSlideIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Floating XP Texts */
+.floating-xp-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 28;
+  overflow: hidden;
+}
+
+.floating-xp-badge {
+  position: absolute;
+  top: 42%;
+  font-weight: 800;
+  font-size: 13px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  animation: floatUpFade 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes floatUpFade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -56px) scale(0.95);
+  }
+}
+
+/* Shared Panel & Card Primitives */
+.m-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(10px);
+}
+
+.m-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 9px;
+  padding: 10px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.m-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.m-card.active-gold {
+  border-color: var(--border-gold);
+  box-shadow: 0 0 0 1px var(--border-gold), 0 8px 20px rgba(201, 150, 59, 0.22);
+}
+
+.m-card.active-teal {
+  border-color: var(--border-teal);
+  background: linear-gradient(180deg, var(--bg-active-tint), var(--bg-card));
+  box-shadow: 0 0 0 1px var(--border-teal), 0 8px 22px rgba(31, 138, 128, 0.2);
+}
+
+.m-card.locked {
+  opacity: 0.62;
+  filter: grayscale(0.35);
+}
+
+.m-pill-header {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 14px;
+  border-radius: 6px;
+  background: var(--bg-panel-solid);
+  border: 1px solid var(--border-strong);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-gold);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.11s ease, filter 0.15s ease, background 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-green {
+  background: var(--cta-green);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(38, 135, 85, 0.3);
+}
+
+.btn-green:hover:not(:disabled) {
+  background: var(--cta-green-hover);
+}
+
+.btn-red {
+  background: var(--cta-red);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(194, 57, 48, 0.3);
+}
+
+.btn-red:hover:not(:disabled) {
+  background: var(--cta-red-hover);
+}
+
+.btn-neutral {
+  background: var(--bg-inset);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+.btn-neutral:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #d69f3a, #b57e1f);
+  color: #fff;
+}
+
+.btn-sm {
+  padding: 4px 9px;
+  font-size: 11px;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* Progress Bars */
+.bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  position: relative;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 99px;
+}
+
+.bar-fill.speed {
+  background: var(--speed-bar);
+}
+
+.bar-fill.hp {
+  background: var(--hp-bar);
+  transition: width 0.22s ease;
+}
+
+.bar-fill.vein {
+  background: linear-gradient(90deg, #d97736, #f0a830);
+  transition: width 0.18s ease;
+}
+
+/* === MINING LAYOUT === */
+.mining-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(270px, 0.85fr);
+  gap: 14px;
+  height: 100%;
+  align-items: start;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.filter-pill {
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-pill.active {
+  background: var(--accent-teal);
+  color: #fff;
+  border-color: var(--accent-teal);
+}
+
+.mining-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 8px;
+}
+
+.mining-right-stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.three-stage-canvas {
+  width: 100%;
+  height: 250px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* === 4-COLUMN ARTISAN LAYOUT (Smithing, Fletching, Cooking, Crafting, Herbalism) === */
+.artisan-layout {
+  display: grid;
+  grid-template-columns: 185px minmax(260px, 1.3fr) minmax(240px, 1fr) minmax(225px, 0.9fr);
+  gap: 10px;
+  height: 100%;
+  min-height: 460px;
+  align-items: stretch;
+}
+
+.artisan-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  overflow-y: auto;
+  max-height: calc(100vh - 118px);
+}
+
+.artisan-tier-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.14s ease;
+}
+
+.artisan-tier-btn.active {
+  border-color: var(--cta-green);
+  background: rgba(38, 135, 85, 0.16);
+}
+
+.artisan-recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.recipe-tile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.14s ease;
+}
+
+.recipe-tile.selected {
+  border-color: var(--cta-green);
+  background: rgba(38, 135, 85, 0.13);
+}
+
+.recipe-tile.locked {
+  opacity: 0.55;
+}
+
+.radial-ring-wrap {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  margin: 10px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radial-ring-svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+/* === FISHING DIORAMA === */
+.fishing-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.fishing-diorama-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.fishing-loc-strip {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  gap: 8px;
+  padding: 10px 52px 8px 12px;
+  overflow-x: auto;
+}
+
+.fishing-loc-card {
+  min-width: 165px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-panel);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-primary);
+  transition: transform 0.14s ease, border-color 0.15s ease;
+}
+
+.fishing-loc-card.active {
+  border-color: var(--border-teal);
+  box-shadow: 0 0 0 1px var(--border-teal);
+}
+
+.fishing-float-card {
+  position: absolute;
+  right: 54px;
+  top: 96px;
+  width: 310px;
+  z-index: 5;
+  padding: 12px;
+}
+
+/* === CARTOGRAPHY ASTROLABE SCREEN === */
+.cartography-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 60% 35%, #16243d 0%, #0b111e 72%);
+  overflow: hidden;
+  color: #f2efe9;
+}
+
+.cartography-float-left {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  width: 280px;
+  z-index: 6;
+  background: rgba(20, 27, 40, 0.92);
+  border: 1.5px solid rgba(91, 114, 214, 0.45);
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* === EXPEDITION LEATHER JOURNAL (Melvor Idle 2 Hunting Book!) === */
+.journal-book-shell {
+  background: var(--parchment-cover);
+  padding: 10px;
+  border-radius: 14px;
+  box-shadow: 0 16px 36px rgba(32, 20, 10, 0.35);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.journal-pages {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 8px;
+  background: var(--parchment-bg);
+  border-radius: 9px;
+  padding: 12px;
+  border: 1px solid rgba(120, 88, 48, 0.35);
+}
+
+.pipeline-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+.pipeline-step.active {
+  border-color: var(--border-teal);
+  background: var(--bg-active-tint);
+}
+
+/* === COMBAT ARENA (Melvor Idle 2 Split Layout!) === */
+.combat-screen {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.combat-top-bars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.combat-main-grid {
+  display: grid;
+  grid-template-columns: minmax(290px, 340px) minmax(240px, 1fr) minmax(240px, 285px);
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+  align-items: start;
+}
+
+.paperdoll-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  gap: 5px;
+  justify-content: center;
+  padding: 6px;
+  background: var(--bg-inset);
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+}
+
+.equip-slot-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+}
+
+.equip-slot-box.filled {
+  border-color: var(--border-gold);
+}
+
+.combat-center-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 330px;
+}
+
+.combat-three-host {
+  width: 100%;
+  height: 320px;
+}
+
+/* Classic RuneScape / Melvor Spiky Hitsplats */
+.hitsplat {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  min-width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 16px;
+  color: #fff;
+  pointer-events: none;
+  z-index: 15;
+  animation: hitsplatPop 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+}
+
+.hitsplat.hit {
+  background: #cf342b;
+  clip-path: polygon(50% 0%, 64% 18%, 88% 12%, 82% 36%, 100% 50%, 82% 64%, 88% 88%, 64% 82%, 50% 100%, 36% 82%, 12% 88%, 18% 64%, 0% 50%, 18% 36%, 12% 12%, 36% 18%);
+}
+
+.hitsplat.crit {
+  background: #e89b1e;
+  clip-path: polygon(50% 0%, 64% 18%, 88% 12%, 82% 36%, 100% 50%, 82% 64%, 88% 88%, 64% 82%, 50% 100%, 36% 82%, 12% 88%, 18% 64%, 0% 50%, 18% 36%, 12% 12%, 36% 18%);
+  font-size: 18px;
+}
+
+.hitsplat.miss {
+  background: #337ab8;
+  border-radius: 50%;
+}
+
+.hitsplat.heal {
+  background: #27995f;
+  border-radius: 99px;
+  padding: 0 10px;
+}
+
+@keyframes hitsplatPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.4);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -12px) scale(1.18);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -26px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -46px) scale(0.85);
+  }
+}
+
+.combat-bottom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+/* === TRADING 4-COL BOARD === */
+.trading-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* === QUESTS 3-COL LAYOUT === */
+.quests-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(260px, 1fr) minmax(280px, 1.15fr);
+  gap: 12px;
+  height: 100%;
+  min-height: 460px;
+}
+
+/* === MODAL OVERLAY === */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 14, 18, 0.68);
+  backdrop-filter: blur(6px);
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeIn 0.18s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-box {
+  background: var(--bg-panel-solid);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  max-width: 960px;
+  width: 100%;
+  max-height: 88vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-inset);
+}
+
+.modal-body {
+  padding: 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* === DUAL SPLASH SCREENS === */
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #07060c;
+  color: #fff;
+  cursor: pointer;
+}
+
+.splash-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  animation: slowZoom 4.2s ease-out forwards;
+}
+
+@keyframes slowZoom {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+
+.ambient-particles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 1080px) {
+  .artisan-layout {
+    grid-template-columns: 160px 1fr 1fr;
+  }
+  .combat-main-grid {
+    grid-template-columns: 280px 1fr;
+  }
+  .trading-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .quests-layout {
+    grid-template-columns: 200px 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .game-shell {
+    grid-template-columns: 44px 1fr;
+  }
+  .center-skill-pill {
+    min-width: 0;
+    padding: 4px 8px;
+  }
+  .mining-layout,
+  .artisan-layout,
+  .combat-main-grid,
+  .journal-pages,
+  .trading-board,
+  .quests-layout {
+    grid-template-columns: 1fr;
+  }
+  .fishing-float-card {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: auto;
+    margin: 8px 12px;
+  }
+  .hide-mobile {
+    display: none !important;
+  }
+}
