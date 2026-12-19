@@ -65,15 +65,15 @@ export const DualSplashScreen: React.FC<{ onFinished: () => void }> = ({ onFinis
           </h1>
           <div
             style={{
-              fontSize: 14,
-              fontWeight: 700,
-              letterSpacing: '0.24em',
+              fontSize: 15,
+              fontWeight: 800,
+              letterSpacing: '0.28em',
               color: '#f0c465',
               textTransform: 'uppercase',
               marginTop: 4
             }}
           >
-            Frontier Chronicles
+            IDLE RPG
           </div>
           <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.78)', marginTop: 18 }}>
             Click or press any key to continue
