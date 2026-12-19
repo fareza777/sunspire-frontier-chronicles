@@ -236,12 +236,15 @@ export const CombatScreen: React.FC<CombatScreenProps> = ({
             <span className="font-mono" style={{ fontSize: 12.5, color: isRespawning ? 'var(--accent-gold)' : 'var(--text-secondary)', minWidth: 136 }}>
               {isRespawning ? 'Respawning...' : `${(enemy.attackMs / 1000).toFixed(2)}s ${enemy.attackName}`}
             </span>
-            <div className="bar-track" style={{ height: 8, flex: 1 }}>
+            <div className="bar-track" style={{ height: 9, flex: 1 }}>
               <div
-                className={isRespawning ? 'xp-bar-fill' : 'bar-fill vein'}
+                className={
+                  isRespawning
+                    ? 'bar-fill respawn-speed'
+                    : `bar-fill enemy-speed ${eAtkPct >= 80 ? 'telegraph' : ''}`
+                }
                 style={{
-                  width: `${isRespawning ? respawnPct : eAtkPct}%`,
-                  filter: !isRespawning && eAtkPct >= 99 ? 'brightness(1.45)' : undefined
+                  width: `${isRespawning ? respawnPct : eAtkPct}%`
                 }}
               />
             </div>
@@ -439,12 +442,18 @@ export const CombatScreen: React.FC<CombatScreenProps> = ({
               ambientActive={isFighting && !active?.combatPaused && !isRespawning}
             />
 
-            {/* Animated Equipped Weapon Swing + Slash Arc on Player Strike */}
+            {/* Animated Equipped Weapon Swing / Arrow Projectile + Slash Arc on Player Strike */}
             {slashKey > 0 && (
               <>
-                <div key={`w_${slashKey}`} className="weapon-swing-fx">
-                  <ItemIconSvg itemId={equippedWeaponId} size={74} />
-                </div>
+                {pStats.style === 'ranged' ? (
+                  <div key={`a_${slashKey}`} className="combat-arrow-fx">
+                    <ItemIconSvg itemId={state.equipped.quiver ?? 'bronze_arrows'} size={54} />
+                  </div>
+                ) : (
+                  <div key={`w_${slashKey}`} className="weapon-swing-fx">
+                    <ItemIconSvg itemId={equippedWeaponId} size={74} />
+                  </div>
+                )}
                 <svg key={`s_${slashKey}`} className="combat-slash-arc" viewBox="0 0 120 120" fill="none">
                   <path
                     d="M16,96 Q58,34 106,18 Q68,54 24,104 Z"
@@ -466,6 +475,22 @@ export const CombatScreen: React.FC<CombatScreenProps> = ({
           <div className="m-pill-header" style={{ marginTop: 4 }}>
             {currentArea.name} • {currentArea.biome}
           </div>
+          {hitsplats.length > 0 && (() => {
+            const latest = hitsplats[hitsplats.length - 1];
+            const msg =
+              latest.kind === 'heal'
+                ? `Ate rations: +${latest.amount} HP restored`
+                : latest.target === 'enemy'
+                  ? latest.kind === 'miss'
+                    ? `${enemy.name} evaded your strike!`
+                    : latest.kind === 'crit'
+                      ? `CRITICAL STRIKE! ${latest.amount} damage to ${enemy.name}!`
+                      : `You struck ${enemy.name} for ${latest.amount} damage`
+                  : latest.kind === 'miss'
+                    ? `Blocked ${enemy.name}'s ${enemy.attackName}!`
+                    : `${enemy.name} hit you with ${enemy.attackName} (-${latest.amount} HP)`;
+            return <div className="combat-feed-pill">{msg}</div>;
+          })()}
         </div>
 
         {/* RIGHT CARD: Enemy Stats & Drops */}

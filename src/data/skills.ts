@@ -671,6 +671,39 @@ export const QUESTS: QuestDef[] = [
         { speaker: 'Navigator Zayd', side: 'left', text: 'Master Steelwork and clear the canyon sentinels. Beyond Towering Divide lie the legendary Wootz veins of Damascus.' }
       ]
     ]
+  },
+  {
+    id: 'act1_bazaar_charter', act: 1, title: 'Silk-Road Bazaar Syndicate',
+    synopsis: 'Supply woven field gear to Sunspire Bazaar and prove your negotiating prowess across the coastal merchant stalls.',
+    prerequisiteQuestId: 'act1_damascus_horizon',
+    steps: [
+      { id: 's1', description: 'Craft and deliver Woven Harvest Satchels to the Bazaar Guild.', kind: 'deliver', targetId: 'expedition_satchel', requiredQty: 3 },
+      { id: 's2', description: 'Reach Trading Level 15 by closing bazaar deals.', kind: 'level', targetId: 'trading', requiredQty: 15 }
+    ],
+    rewards: { gp: 16500, items: [{ itemId: 'damascus_shield', qty: 1 }, { itemId: 'saffron_elixir', qty: 12 }], xp: { skill: 'trading', amount: 2200 } },
+    dialoguePages: [
+      [
+        { speaker: 'Narrator', side: 'center', text: 'Lanterns sway over the spice canopies of Sunspire Bazaar as brass scales ring with golden dinars.' },
+        { speaker: 'Quartermaster Layla', side: 'left', text: 'Our field caravans need sturdy satchels and sharp negotiators. Craft three Woven Harvest Satchels and build your reputation to Trading Level 15.' },
+        { speaker: 'You', side: 'right', text: 'The workshop looms and merchant ledgers will be humming before sundown.' }
+      ]
+    ]
+  },
+  {
+    id: 'act1_colossus_trial', act: 1, title: 'Trial of the Sunspire Colossus',
+    synopsis: 'Distill invigorating herbal tonics and march into the ancient crucible vaults to test your steel against the Basalt Monoliths.',
+    prerequisiteQuestId: 'act1_bazaar_charter',
+    steps: [
+      { id: 's1', description: 'Brew and deliver Mint Focus Tonics to the Vanguard Apothecary.', kind: 'deliver', targetId: 'mint_infusion', requiredQty: 10 },
+      { id: 's2', description: 'Defeat Iron-Visor Outriders in Towering Divide.', kind: 'kill', targetId: 'ironclad_raider', requiredQty: 10 }
+    ],
+    rewards: { gp: 28000, items: [{ itemId: 'damascus_blade', qty: 1 }, { itemId: 'lapis_gem', qty: 4 }], xp: { skill: 'combat', amount: 4200 } },
+    dialoguePages: [
+      [
+        { speaker: 'Guildmaster Tariq', side: 'left', text: 'You have risen from harbor apprentice to master artisan. Now the deep crucible beckons — stock your toolbelt with fresh tonics and break the outrider vanguard in Towering Divide.' },
+        { speaker: 'You', side: 'right', text: 'With Damascus steel in hand and Sunspire behind me, no construct will stand in the road.' }
+      ]
+    ]
   }
 ];
 

@@ -18,7 +18,14 @@ import {
   getTotalSkillLevel
 } from '../../engine/formulas';
 import { GameState } from '../../types/game';
-import { ItemIconSvg } from '../ui/ItemArtwork';
+import { ItemIconSvg, SkillIconSvg, UiEmblemIcon } from '../ui/ItemArtwork';
+
+function getRarityClass(value: number): string {
+  if (value >= 300) return 'rarity-epic';
+  if (value >= 100) return 'rarity-rare';
+  if (value >= 35) return 'rarity-uncommon';
+  return 'rarity-common';
+}
 
 // === BANK VAULT SCREEN ===
 export const BankScreen: React.FC<{
@@ -30,6 +37,7 @@ export const BankScreen: React.FC<{
 }> = ({ state, onSellItem, onEquipItem, onTogglePlaceholder, onSelectFood }) => {
   const [search, setSearch] = useState('');
   const [tab, setTab] = useState<'all' | 'materials' | 'gear' | 'food' | 'relics'>('all');
+  const [sortByValue, setSortByValue] = useState(true);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const bankKeys = Array.from(
@@ -46,6 +54,9 @@ export const BankScreen: React.FC<{
     if (tab === 'food') return ['food', 'tonic'].includes(it.category);
     if (tab === 'relics') return ['gem', 'relic'].includes(it.category);
     return true;
+  }).sort((a, b) => {
+    if (!sortByValue) return (ITEMS[a]?.name ?? a).localeCompare(ITEMS[b]?.name ?? b);
+    return ((ITEMS[b]?.value ?? 0) * (state.bank[b] ?? 0)) - ((ITEMS[a]?.value ?? 0) * (state.bank[a] ?? 0));
   });
 
   const activeId = selectedId && ITEMS[selectedId] ? selectedId : bankKeys[0] ?? null;
@@ -70,11 +81,14 @@ export const BankScreen: React.FC<{
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <button className="btn btn-neutral btn-sm" onClick={() => setSortByValue((v) => !v)}>
+              Sort: {sortByValue ? 'Value' : 'A–Z'}
+            </button>
             <span className="telemetry-chip gold">
-              <Coins size={12} /> Vault Value: {formatNumber(getTotalBankValue(state.bank))} GP
+              <Coins size={13} /> Vault: {formatNumber(getTotalBankValue(state.bank))} GP
             </span>
             <span className="telemetry-chip">
-              {getBankSlotsUsed(state.bank, state.bankPlaceholders)} / {state.bankMaxSlots} Slots
+              {getBankSlotsUsed(state.bank, state.bankPlaceholders)} / {state.bankMaxSlots}
             </span>
           </div>
         </div>
@@ -97,28 +111,29 @@ export const BankScreen: React.FC<{
           />
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(76px, 1fr))', gap: 8 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(88px, 1fr))', gap: 9 }}>
           {bankKeys.map((id) => {
             const qty = state.bank[id] ?? 0;
             const isSel = id === activeId;
+            const rarity = getRarityClass(ITEMS[id]?.value ?? 0);
             return (
               <button
                 key={id}
-                className={`m-card ${isSel ? 'active-gold' : ''}`}
+                className={`m-card ${isSel ? 'active-gold' : rarity}`}
                 style={{
-                  padding: 6,
+                  padding: 8,
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
-                  gap: 3,
+                  gap: 4,
                   opacity: qty > 0 ? 1 : 0.45,
                   cursor: 'pointer'
                 }}
                 onClick={() => setSelectedId(id)}
-                title={ITEMS[id]?.name}
+                title={`${ITEMS[id]?.name} (${ITEMS[id]?.value} GP)`}
               >
-                <ItemIconSvg itemId={id} size={34} />
-                <span className="font-mono" style={{ fontSize: 10.5, fontWeight: 800 }}>
+                <ItemIconSvg itemId={id} size={44} />
+                <span className="font-mono" style={{ fontSize: 12, fontWeight: 800 }}>
                   {formatNumber(qty)}
                 </span>
               </button>
@@ -346,13 +361,19 @@ export const CompletionScreen: React.FC<{ state: GameState }> = ({ state }) => {
         </div>
       </div>
 
-      <div className="m-panel" style={{ padding: 14 }}>
-        <strong style={{ fontSize: 14 }}>Skill Levels Overview</strong>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 8, marginTop: 10 }}>
+      <div className="m-panel ornate-panel" style={{ padding: 15 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+          <UiEmblemIcon kind="trophy" size={24} />
+          <strong className="font-display" style={{ fontSize: 16 }}>Skill Levels Overview</strong>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(190px, 1fr))', gap: 9, marginTop: 10 }}>
           {SKILL_ORDER.map((id) => (
-            <div key={id} className="m-card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontWeight: 700, fontSize: 12 }}>{SKILLS[id].name}</span>
-              <span className="font-mono" style={{ fontWeight: 800, color: SKILLS[id].ringColor }}>
+            <div key={id} className="m-card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+              <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 800, fontSize: 13 }}>
+                <SkillIconSvg skill={id} size={24} />
+                {SKILLS[id].name}
+              </span>
+              <span className="font-mono" style={{ fontWeight: 800, fontSize: 13, color: SKILLS[id].ringColor }}>
                 {state.skills[id].level} / 99
               </span>
             </div>

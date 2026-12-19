@@ -22,7 +22,7 @@ import {
 } from '../../engine/formulas';
 import { exportSaveString, OfflineSummary } from '../../engine/gameEngine';
 import { EventLogEntry, GameState, SkillId } from '../../types/game';
-import { ItemIconSvg } from '../ui/ItemArtwork';
+import { ItemIconSvg, UiEmblemIcon } from '../ui/ItemArtwork';
 
 // === 1. MASTERY GUILD MODAL (Exact Melvor Idle 2 Screenshot #8 Layout!) ===
 export const MasteryGuildModal: React.FC<{
@@ -62,7 +62,7 @@ export const MasteryGuildModal: React.FC<{
                 <circle cx="60" cy="60" r={radius} fill="none" stroke="var(--bg-inset)" strokeWidth="8" />
                 <circle cx="60" cy="60" r={radius} fill="none" stroke="var(--accent-gold)" strokeWidth="8" strokeDasharray={circ} strokeDashoffset={offset} strokeLinecap="round" />
               </svg>
-              <Trophy size={42} color="var(--accent-gold)" />
+              <UiEmblemIcon kind="trophy" size={56} />
             </div>
             <div className="font-mono" style={{ fontWeight: 800, fontSize: 14 }}>{rank.pct.toFixed(1)}%</div>
             <div style={{ fontWeight: 800, color: 'var(--accent-gold)', fontSize: 14 }}>

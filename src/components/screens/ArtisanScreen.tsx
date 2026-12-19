@@ -4,6 +4,7 @@ import { ITEMS } from '../../data/items';
 import { ARTISAN_RECIPES } from '../../data/skills';
 import { computeModifiers } from '../../engine/formulas';
 import { ArtisanRecipeDef, GameState } from '../../types/game';
+import { ArtisanWorkstationCanvas } from '../three/SkillAnimationCanvases';
 import { ItemIconSvg } from '../ui/ItemArtwork';
 
 interface ArtisanScreenProps {
@@ -300,9 +301,10 @@ export const ArtisanScreen: React.FC<ArtisanScreenProps> = ({
               Value: {ITEMS[activeRecipe.outputItemId]?.value ?? 0} • +{activeRecipe.xp} XP
             </div>
 
-            {/* Smooth 60fps Radial Progress Ring + Live Skill Workstation Tool Animation */}
-            <div className="radial-ring-wrap">
-              <svg className="radial-ring-svg" width="142" height="142" viewBox="0 0 132 132">
+            {/* Smooth 60fps Radial Progress Ring + Live 60fps Skill Workstation Particle Canvas */}
+            <div className="radial-ring-wrap" style={{ width: 165, height: 165 }}>
+              <ArtisanWorkstationCanvas skill={skill} active={true} progressRatio={radialPct} />
+              <svg className="radial-ring-svg" width="146" height="146" viewBox="0 0 132 132" style={{ left: 9, top: 9 }}>
                 <circle
                   cx="66"
                   cy="66"

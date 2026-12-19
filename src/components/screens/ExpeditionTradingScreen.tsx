@@ -3,6 +3,7 @@ import { CheckCircle2, Coins, Heart, Lock, Play, Square } from 'lucide-react';
 import { ITEMS } from '../../data/items';
 import { EXPEDITION_REGIONS, TRADING_DISTRICTS } from '../../data/skills';
 import { GameState } from '../../types/game';
+import { ExpeditionTrailCanvas, TradingCoinCanvas } from '../three/SkillAnimationCanvases';
 import { ItemIconSvg } from '../ui/ItemArtwork';
 
 // === EXPEDITION SCREEN (Exact Melvor Idle 2 Hunting Leather-and-Parchment Book!) ===
@@ -169,6 +170,7 @@ export const ExpeditionScreen: React.FC<{
                 </div>
               </div>
             </div>
+            <ExpeditionTrailCanvas phase={phase} active={Boolean(active)} />
             {(['surveying', 'tracking', 'harvesting'] as const).map((step, idx) => {
               const order = { surveying: 0, tracking: 1, harvesting: 2 };
               const isDone = active && order[phase] > idx;
@@ -243,6 +245,7 @@ export const TradingScreen: React.FC<{
             className={active ? 'trade-coin-pulse' : ''}
             style={{ width: 38, height: 38, filter: 'drop-shadow(0 3px 6px rgba(0,0,0,0.4))' }}
           />
+          <TradingCoinCanvas active={Boolean(active)} />
           <span style={{ fontSize: 13.5, fontWeight: 800 }}>District:</span>
           <select
             className="rpg-select"

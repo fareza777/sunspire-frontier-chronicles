@@ -651,6 +651,7 @@ export const App: React.FC = () => {
     if (activeScreen === 'fishing' || activeScreen === 'cartography') return undefined;
     if (activeScreen === 'mining') return './art/bg_cavern.jpg';
     if (activeScreen === 'combat') return './art/bg_canyon.jpg';
+    if (activeScreen === 'woodcutting' || activeScreen === 'trading') return './art/splash_hero.jpg';
     if (activeScreen === 'quests' || activeScreen === 'completion' || activeScreen === 'expedition') return './art/bg_archive.jpg';
     return './art/bg_workshop.jpg';
   };
@@ -846,7 +847,14 @@ export const App: React.FC = () => {
         )}
 
         {activeScreen === 'quests' && (
-          <QuestsScreen state={state} onAdvanceQuestStep={handleAdvanceQuestStep} />
+          <QuestsScreen
+            state={state}
+            onAdvanceQuestStep={handleAdvanceQuestStep}
+            onJumpToScreen={(sc) => {
+              audioEngine.playClick();
+              setActiveScreen(sc);
+            }}
+          />
         )}
 
         {activeScreen === 'bank' && (

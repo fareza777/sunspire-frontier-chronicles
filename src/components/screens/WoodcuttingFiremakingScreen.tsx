@@ -5,6 +5,7 @@ import { FIREMAKING_LOGS, WOODCUTTING_TREES } from '../../data/skills';
 import { computeModifiers } from '../../engine/formulas';
 import { GameState } from '../../types/game';
 import { AmbientParticlesCanvas } from '../three/AmbientParticlesCanvas';
+import { FiremakingKilnCanvas, WoodcuttingForestCanvas } from '../three/SkillAnimationCanvases';
 import { ItemIconSvg } from '../ui/ItemArtwork';
 
 // Animated 60fps Woodcutting Tree Clearing Stage (swaying tree, swinging axe, flying woodchips & leaves!)
@@ -300,7 +301,7 @@ export const WoodcuttingScreen: React.FC<{
           <div style={{ textAlign: 'center', marginBottom: 4 }}>
             <span className="m-pill-header">{activeTree.biome}</span>
           </div>
-          <WoodcuttingAnimationStage
+          <WoodcuttingForestCanvas
             foliageColor={activeTree.foliageColor}
             trunkColor={activeTree.trunkColor}
             isChopping={Boolean(active)}
@@ -475,7 +476,7 @@ export const FiremakingScreen: React.FC<{
         </div>
 
         <div style={{ position: 'relative', zIndex: 2, textAlign: 'center', padding: '10px 0' }}>
-          <KilnFlameCanvas flameColor={activeLog.flameColor} active={Boolean(active)} />
+          <FiremakingKilnCanvas flameColor={activeLog.flameColor} active={Boolean(active)} />
           <div style={{ fontWeight: 800, fontSize: 17, marginTop: 4 }}>
             {active ? `Burning ${activeLog.name}` : 'Kiln Hearth Smoldering — Select Timber'}
           </div>
